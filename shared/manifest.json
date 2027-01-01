@@ -1,0 +1,8 @@
+{
+  "sound/sound.py":   ["sound-effects/scripts"],
+  "sound/sfx.py":     ["sound-effects/scripts"],
+  "sound/beds.py":    ["sound-effects/scripts"],
+  "sound/balance.py": ["sound-effects/scripts"],
+  "sound/studio.py":  ["sound-effects/scripts"],
+  "sound/board.html": ["sound-effects/scripts"]
+}

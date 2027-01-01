@@ -1,0 +1,39 @@
+{
+  "name": "knowmotion",
+  "owner": {
+    "name": "Knowmotion"
+  },
+  "metadata": {
+    "description": "Design skills for coding agents: what they make looks made by an agency."
+  },
+  "plugins": [
+    {
+      "name": "graphic-design",
+      "description": "Design posters, flyers, social media posts, carousels, adverts, event and job announcements and covers that look like an agency made them - one idea, a photoreal picture from an image maker such as ChatGPT (or the user's own photo), and live typography, message cards, real screens and logo set on top.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/graphic-design"
+      ]
+    },
+    {
+      "name": "sound-effects",
+      "description": "Design, make and mix sound effects and music for videos, motion graphics, app interactions and web pages.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/sound-effects"
+      ]
+    },
+    {
+      "name": "everything",
+      "description": "All the Knowmotion skills at once.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/graphic-design",
+        "./skills/sound-effects"
+      ]
+    }
+  ]
+}
