@@ -171,9 +171,9 @@ BEDS = {
 }
 
 
-def bed(m, name, start=0.0, drop=None, end=None, gap=0.45, key=0, intro=None):
+def bed(m, name, start=0.0, drop=None, end=None, gap=0.45, key=0, intro=None, close=True):
     spec, B = BEDS[name], m.beat
-    opening, groove, close = spec['make']()
+    opening, groove, last = spec['make']()
     p, end = _Band(m, key), m.length - 3.2 if end is None else end
     def passage(a, z, first, full):
         s, i, stop = a / B, 0, z / B
@@ -186,5 +186,5 @@ def bed(m, name, start=0.0, drop=None, end=None, gap=0.45, key=0, intro=None):
     if drop is None: passage(start, end, first, False)
     else:
         passage(start, drop - gap, first, False); m.rest(max(0, drop - gap), drop, .05, .004); passage(drop, end, 0, True)
-    if end < m.length: close(p, end / B)
+    if close and end < m.length: last(p, end / B)
     p.flush()

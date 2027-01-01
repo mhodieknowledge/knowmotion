@@ -4,10 +4,10 @@
 //   film.mjs new <folder> [--from <example>] [--size 1080x1920]    start a film; `new` alone lists the examples
 //   film.mjs sheet <folder> [out.png] [--every 0.5] [--from 0] [--to 8] [--at 1,2.5,4] [--cols 8]     frames side by side: look at it often
 //   film.mjs still <folder> <second> [out.png]     one frame, full size
-//   film.mjs video <folder> [--fps 60] [--from 0] [--to 8] [--workers 4]     silent.mp4
+//   film.mjs video <folder> [--fps 60] [--from 0] [--to 8] [--workers 4]     silent.mp4; with --patch only these seconds are drawn again, inside it
 //   film.mjs sound <folder>                        what the film asks for with hear(), the bed and the voice in sound.json: film.wav
 //   film.mjs join <folder>                         silent.mp4 and film.wav: film.mp4
-//   film.mjs make <folder>                         video, sound, join and check
+//   film.mjs make <folder>                         sound, video, join and check
 //   film.mjs check <folder or film.mp4>            length, loudness, peaks, frozen, black and silent stretches
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, writeFileSync, rmSync, readFileSync, cpSync, mkdirSync, readdirSync, statSync } from 'node:fs'
@@ -35,7 +35,7 @@ async function open(file) {
   p.on('pageerror', (e) => bad.push(String(e))); p.on('requestfailed', (r) => bad.push('missing: ' + r.url()))
   const stop = async (when = '') => { await b.close(); throw new Error(when + bad.join('\n')) }
   await p.goto(pathToFileURL(resolve(file)).href + '#still'); if (bad.length) await stop()
-  const size = await p.evaluate(async () => { await document.fonts.ready; await window.film?.ready?.(); await Promise.all([...document.images].map((i) => i.decode().catch(() => { throw new Error('picture: ' + i.src) }))); await film.seek(0); await document.fonts.ready; return { width: F.W, height: F.H } }); if (bad.length) await stop()
+  const size = await p.evaluate(async () => { await document.fonts.ready; await window.film?.ready?.(); await Promise.all([...document.images].filter((i) => i.getAttribute('src')).map((i) => i.decode().catch(() => { throw new Error('picture: ' + i.src) }))); await film.seek(0); await document.fonts.ready; return { width: F.W, height: F.H } }); if (bad.length) await stop()
   await p.setViewportSize(size); const cdp = await p.context().newCDPSession(p)
   const shot = async (t, quality = 97, format = 'jpeg') => { await p.evaluate((t) => film.seek(t), t); if (bad.length) await stop(`at ${t}: `); return Buffer.from((await cdp.send('Page.captureScreenshot', { format, ...(format === 'jpeg' ? { quality } : {}), optimizeForSpeed: true })).data, 'base64') }
   return { b, p, shot, size, length: await p.evaluate(() => film.length) }
@@ -100,13 +100,19 @@ async function sheet(f, out) {
   out ||= join(dirname(file), 'sheet.png'); await ffmpeg(['-i', join(dir, '%04d.jpg'), '-vf', `${label},scale=${num('wide', wide ? 400 : 260)}:-2,tile=${cols}x${Math.ceil(times.length / cols)}:padding=6:color=0x777799`, '-frames:v', '1', out]); rmSync(dir, { recursive: true }); console.log(out)
 }
 async function video(f) {
+  if (opt.patch && !existsSync(join(dirname(page(f)), 'silent.mp4'))) die('There is no silent.mp4 yet to draw into again. Run video without --patch once.')
   const file = page(f), fps = num('fps', 60), n = num('workers', Math.min(4, cpus().length)), started = Date.now(), pages = await Promise.all(Array.from({ length: n }, () => open(file)))
-  const a = Math.round(num('from', 0) * fps), z = Math.round(num('to', pages[0].length) * fps), dir = mkdtempSync(join(tmpdir(), 'film-')), size = 60, out = join(dirname(file), 'silent.mp4')
+  const length = pages[0].length, a = Math.round(num('from', 0) * fps), z = Math.round(num('to', length) * fps), dir = mkdtempSync(join(tmpdir(), 'film-')), size = 60, out = join(dirname(file), 'silent.mp4')
   // Short pieces handed out in turn, because some scenes are slower to draw than others.
   const pieces = Array.from({ length: Math.ceil((z - a) / size) }, (_, i) => [a + i * size, Math.min(z, a + (i + 1) * size), join(dir, `${String(i).padStart(4, '0')}.mkv`)]), todo = [...pieces]
   await Promise.all(pages.map(async (q) => { for (let job; (job = todo.shift()); ) await ffmpeg(['-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '8', '-pix_fmt', 'yuv420p', job[2]], async (s) => { for (let i = job[0]; i < job[1]; i++) await put(s, await q.shot(i / fps)) }); await q.b.close() }))
   writeFileSync(join(dir, 'list.txt'), pieces.map((x) => `file '${x[2].replaceAll('\\', '/')}'`).join('\n'))
-  await ffmpeg(['-f', 'concat', '-safe', '0', '-i', join(dir, 'list.txt'), '-c', 'copy', out]); rmSync(dir, { recursive: true }); console.log(`${out}: ${z - a} frames in ${Math.round((Date.now() - started) / 1000)} s`)
+  const part = opt.patch ? join(dir, 'part.mp4') : out; await ffmpeg(['-f', 'concat', '-safe', '0', '-i', join(dir, 'list.txt'), '-c', 'copy', part])
+  if (opt.patch) {
+    const whole = join(dir, 'whole.mp4'), cut = [a > 0 && `[0:v]trim=end_frame=${a},setpts=PTS-STARTPTS`, '[1:v]setpts=PTS-STARTPTS', z < Math.round(length * fps) && `[0:v]trim=start_frame=${z},setpts=PTS-STARTPTS`].filter(Boolean)
+    await ffmpeg(['-i', out, '-i', part, '-filter_complex', cut.map((c, i) => `${c}[p${i}];`).join('') + cut.map((_, i) => `[p${i}]`).join('') + `concat=n=${cut.length}:v=1:a=0[v]`, '-map', '[v]', '-r', String(fps), '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '8', '-pix_fmt', 'yuv420p', whole]); cpSync(whole, out)
+  }
+  rmSync(dir, { recursive: true }); console.log(`${out}: ${z - a} frames${opt.patch ? ` drawn again from ${a / fps} to ${z / fps} s` : ''} in ${Math.round((Date.now() - started) / 1000)} s`)
 }
 async function sound(f) {
   const file = page(f), dir = dirname(file), { b, p } = await open(file), own = existsSync(join(dir, 'sound.json')) ? JSON.parse(readFileSync(join(dir, 'sound.json'), 'utf8')) : {}
@@ -121,6 +127,6 @@ function check(f) {
   const freeze = [...log.matchAll(/freeze_start: ([\d.]+)[\s\S]*?freeze_duration: ([\d.]+)/g)]; for (const [, s, d] of freeze) if (+d > 2.5 && +s + +d < L - .2) ask.push(`nothing moves from ${(+s).toFixed(1)} for ${(+d).toFixed(1)} s`); for (const [, s, d] of log.matchAll(/black_start:([\d.]+).*?black_duration:([\d.]+)/g)) ask.push(`black at ${s} for ${d} s`)
   console.log([...bad.map((x) => ' x ' + x), ...ask.map((x) => ' ? ' + x)].join('\n') || ' nothing measured is wrong. Now look at a sheet of every quarter second.'); process.exitCode = bad.length ? 1 : 0
 }
-const run = { doctor, new: fresh, sheet: () => sheet(rest[0], rest[1]), still: async () => { const q = await open(page(rest[0])), out = rest[2] || join(dirname(page(rest[0])), 'still.png'); writeFileSync(out, await q.shot(+rest[1], 0, 'png')); await q.b.close(); console.log(out) }, video: () => video(rest[0]), sound: () => sound(rest[0]), join: () => joined(rest[0]), make: async () => { await video(rest[0]); await sound(rest[0]); await joined(rest[0]); check(dirname(page(rest[0]))) }, check: () => check(rest[0]) }[cmd]
+const run = { doctor, new: fresh, sheet: () => sheet(rest[0], rest[1]), still: async () => { const q = await open(page(rest[0])), out = rest[2] || join(dirname(page(rest[0])), 'still.png'); writeFileSync(out, await q.shot(+rest[1], 0, 'png')); await q.b.close(); console.log(out) }, video: () => video(rest[0]), sound: () => sound(rest[0]), join: () => joined(rest[0]), make: async () => { await sound(rest[0]); await video(rest[0]); await joined(rest[0]); check(dirname(page(rest[0]))) }, check: () => check(rest[0]) }[cmd]
 if (!run) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 12).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 1 : 0) }
 Promise.resolve(run()).catch((e) => die(e.message))

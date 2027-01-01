@@ -1,0 +1,86 @@
+<!doctype html><html lang="en" data-size="1920x1080"><meta charset="utf-8"><title>The first check</title>
+<link rel="stylesheet" href="../../kit/base.css"><link rel="stylesheet" href="../../kit/mac.css"><link rel="stylesheet" href="../../kit/code.css">
+<script src="../../kit/film.js"></script><script src="../../kit/moves.js"></script><script src="../../kit/mac.js"></script><script src="../../kit/code.js"></script><script src="clips.js"></script><script src="../../kit/player.js"></script>
+<!--
+  One sentence: a job that fails tells you nothing, so let something listen for it.
+  Cronbird is an invented service. Its pages are real ones, in app/, and rec.mjs films them: node scripts/rec.mjs film <this folder>
+  The yellow dot is the ping. It is the full stop of the first line, the dot of the question mark, and at the end it sits on the name again.
+-->
+<style>
+.stage { background: #fff; color: #0c0d10; font-family: Geist, sans-serif }
+.say { font-size: 148px; font-weight: 560; letter-spacing: -.055em; line-height: 1.04; white-space: nowrap }
+.chip { display: flex; align-items: center; gap: 22px; height: 132px; border-radius: 66px; padding: 0 56px; background: #0c0d10; color: #fff; font: 460 50px/1 'Geist Mono'; letter-spacing: -.04em; white-space: nowrap }
+.sms { width: 318px; border-radius: 26px; background: #fffffff2; box-shadow: 0 18px 40px -18px #0c0d1077; padding: 17px 19px; font-size: 18px; line-height: 1.32; letter-spacing: -.015em; color: #0c0d10 }
+.sms b { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; margin-bottom: 5px } .sms small { color: #7b8096; font-weight: 440 }
+.line { font-size: 52px; font-weight: 440; letter-spacing: -.035em; color: #6b7080; white-space: nowrap }
+</style><body><div class="stage" id="S"><canvas class="full" id="sky" width="192" height="108"></canvas></div><script>
+const S = document.getElementById('S'), sky = document.getElementById('sky'), { p, k, put, fly, el, css, clamp, mix, hear, W, H } = F
+const INK = '#0c0d10', SPOT = '#ffc53d', RED = '#e5484d'
+const LID = 4.75, LINE = 17.15, TERM = 23.5, SEEN = 27.1, SLEEP = 32.7, NIGHT = 35.0, BUZZ = 39.5, NEAR = 41.0, NAME = 43.9, END = 49.2
+
+/* ---- the question, and the dot that goes through the film */
+const q1 = el(S, 'say', 'Your backup runs at 2'), q2 = el(S, 'say', 'Did it run last night?'), w1 = F.words(q1, 'Your backup runs at 2'), w2 = F.words(q2, 'Did it run last night'), hook = el(S, '', `<svg width="67" height="74" viewBox="0 0 67 74" style="display:block;overflow:visible"><path d="M9 30C9 17 19 9 33 9s25 8 25 22c0 17-24 16-24 34" fill="none" stroke="${INK}" stroke-width="18" pathLength="1"/></svg>`)
+const ball = M.disc(S, SPOT); let at1, at2
+;[-0.12, 0.14, 0.4, 0.64, 0.84].forEach((t, i) => hear(t, 'knock', 0.4 + i * 0.04, -0.2 + i * 0.1)); hear(1.3, 'land', 0.75, 0.3); [2.5, 2.64, 2.78, 2.95, 3.12].forEach((t) => hear(t, 'knock', 0.42)); hear(2.45, 'stretch', 0.35); hear(3.35, 'mar:E5', 0.6); hear(4.55, 'suck', 0.4)
+
+/* ---- the laptop */
+const lap = el(S, 'scene')
+const mac = MAC.make(lap, {
+  lid: LID, visit: [6.25, 'cronbird.example', 24], accent: '#111318', black: true,
+  up: [['browser', 5.95, 17.6], ['editor', LINE + 1.7, TERM, { quiet: 1 }], ['terminal', TERM, SEEN], ['browser', SEEN, NAME + 1]],
+  wall: ['#f6eede', [['#ffdf94', 0.15, 0.1, 0.6, 0.1, 1], ['#ffffff', 0.9, 0.2, 0.5, 0.1, 1], ['#f7c9ae', 0.85, 1, 0.55, 0.1, 0.8], ['#cfe0f7', 0.1, 1, 0.5, 0.1, 0.9]]],
+  cam: [[0, 0.84, 'all'], [7.5, 1.35, [900, 260], 0.9], [8.85, 1.7, [700, 330], 0.8], [11.6, 1.7, [700, 430], 0.8], [13.5, 1.3, [700, 380], 0.9], [15.2, 1.75, { mark: 'make.line' }, 0.9],
+    [LINE + 1.4, 1.5, { scr: [600, 330] }, 0.4], [LINE + 2.6, 1.72, { scr: [590, 420] }, 1.1], [TERM - 0.5, 1.1, 'all', 0.8], [TERM + 0.9, 1.7, { scr: [590, 270] }, 1], [SEEN - 0.6, 1.1, 'all', 0.8], [SEEN + 0.4, 1.6, { mark: 'ran.ping' }, 0.9], [30.0, 1.3, [620, 260], 0.9],
+    [SLEEP + 1.6, 0.9, 'all', 0.5], [37.0, 1.62, [700, 250], 1.5], [BUZZ - 0.35, 0.9, 'all', 0.8]],
+  // The night goes by in a second and a half; the page is filmed again from two and a half seconds before the half hour.
+  clocks: [[0, Date.UTC(2027, 2, 9, 7, 40, 50)], [SEEN, Date.UTC(2027, 2, 9, 7, 43, 0)], [34.0, (t) => mix(Date.UTC(2027, 2, 9, 16, 5), Date.UTC(2027, 2, 10, 0, 29, 57), E.sine(clamp((t - 34.4) / 1.5)))], [35.9, Date.UTC(2027, 2, 10, 0, 29, 57, 600)]],
+  night: (t) => 0.86 * p(t, 34.4, 35.8, E.sine),
+})
+const LINES = '#!/bin/bash\n\n# Every night at 2\npg_dump shop | gzip > shop.sql.gz\nrclone copy shop.sql.gz cold:backups\n'
+CODE.editor(mac, { name: 'editor', title: 'backup.sh', files: ['backup.sh', 'crontab'], size: 23, show: [[0, 'backup.sh', CODE.doc('sh', [{ t: 0, set: LINES }, { t: 20.3, ins: '\n', cps: 12 }, { t: 20.75, ins: 'curl -fsS https://ping.cronbird.example/9kq2', paste: 1 }]), { mark: [[20.75, 6]] }]] }); hear(20.75, 'floop', 0.6); hear(20.95, 'mar:G5', 0.4)
+CODE.terminal(mac, { name: 'terminal', title: 'shop-server', size: 23, log: [{ t: 0, clear: 1 }, { t: TERM + 0.55, cmd: 'bash backup.sh', cps: 15 }, { t: TERM + 2.2, lang: '', step: 0.34, out: 'shop.sql.gz   214 MB\ncopied to cold:backups\nOK', mark: [{ t: TERM + 2.95, row: 2 }] }] }); [0, 1, 2].forEach((i) => hear(TERM + 2.2 + i * 0.34, 'mar:' + ['C5', 'E5', 'G5'][i], 0.4))
+
+/* ---- two cards between the chapters */
+const pillRow = (box) => { const e = el(box, '', `<div class="chip"><svg width="34" height="44" viewBox="0 0 34 44" fill="none" stroke="${SPOT}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l20 16L6 38"/></svg><span></span></div>`); e.sp = e.querySelector('span'); return e }
+let chip; const CURL = 'curl ping.cronbird.example/9kq2', curl = F.keys(CURL, LINE + 0.55, 40)
+const one = MAC.card(S, mac, { title: 'Now add one line.', from: LINE, to: LINE + 2.15, colour: SPOT, ink: INK, blobs: [['#fff3d1', 0.2, 0.1, 0.6, 0.1, 1], ['#eef3fb', 0.9, 0.9, 0.6, 0.1, 1]], draw: (t, box, a, b) => { chip ??= pillRow(box); const s = CURL.slice(0, F.typed(curl, t)); if (chip.sp.textContent !== s) chip.sp.textContent = s; put(chip, { y: 440, s: 0.9 + 0.1 * E.spring(clamp((t - a) / 0.5)), o: p(t, a, a + 0.15) * (1 - p(t, b, b + 0.2, E.in)) }) } })
+CODE.sound(curl, CURL, 0.3)
+const hands = (box) => { const e = el(box, '', `<svg width="300" height="300" viewBox="-150 -150 300 300" style="display:block;overflow:visible"><circle r="140" fill="#fff" stroke="${INK}" stroke-width="13"/><g stroke="${INK}" stroke-width="13" stroke-linecap="round"><path class="m" d="M0 12V-98"/><path class="h" d="M0 12V-62"/></g><circle r="15" fill="${SPOT}"/></svg>`); e.m = e.querySelector('.m'); e.h = e.querySelector('.h'); return e }
+let face; const two = MAC.card(S, mac, { title: 'Then go to sleep.', from: SLEEP, to: SLEEP + 2.1, colour: SPOT, ink: '#ffffff', ground: '#10131f', blobs: [['#2b3560', 0.15, 0.05, 0.6, 0.1, 1], ['#1c2340', 0.9, 1, 0.6, 0.1, 1]], draw: (t, box, a, b) => { face ??= hands(box); const u = mix(9.8, 26, E.io(clamp((t - a) / 1.35))); face.m.setAttribute('transform', `rotate(${((u % 1) * 360).toFixed(2)})`); face.h.setAttribute('transform', `rotate(${(u * 30).toFixed(2)})`); put(face, { y: 400, s: 0.85 + 0.15 * E.spring(clamp((t - a) / 0.5)), o: p(t, a, a + 0.15) * (1 - p(t, b, b + 0.2, E.in)) }) } })
+hear(SLEEP + 0.35, 'unwind', 0.45)
+
+/* ---- the phone beside the bed, and the end */
+const phone = MAC.phone(S, { clips: {}, wall: ['#1a2140', [['#3a4a86', 0.8, 0.15, 0.9, 0.1, 1], ['#10131f', 0.2, 0.9, 0.9, 0.1, 1]]] }); phone.clock.textContent = '02:30'; phone.s.style.color = '#fff'
+const hour = el(phone.s, '', '<div style="font-size:88px;font-weight:600;letter-spacing:-.05em;line-height:1">02:30</div>'), sms = el(phone.s, '', '<div class="sms"><b>Cronbird<small>now</small></b>Nightly backup did not run. It was due at 02:00.</div>')
+hear(BUZZ - 0.5, 'slide', 0.45, 0.4); hear(BUZZ, 'buzz', 0.8, 0.35); hear(BUZZ + 0.05, 'alert', 0.45, 0.35); hear(BUZZ + 0.95, 'buzz', 0.5, 0.35)
+const name = M.word(S, 'Cronbird', 250, { weight: 600, track: -0.06 }), last = el(S, 'line', 'Tells you when a job did not run.'), lw = F.words(last, 'Tells you when a job did not run.'); let dotAt
+hear(NEAR, 'whoosh', 0.4); hear(NAME - 0.05, 'whoosh', 0.5); hear(NAME + 0.9, 'land', 0.8); ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => hear(NAME + 0.9 + i * 0.09, 'mar:' + n, 0.45)); hear(NAME + 1, 'shimmer', 0.35)
+
+window.film = {
+  length: END,
+  ready: async () => {
+    await Promise.all(['560 40px Geist', '460 40px "Geist Mono"', '500 20px Inter'].map((f) => document.fonts.load(f))); const a = q1.offsetWidth, b = q2.offsetWidth; at1 = W / 2 + a / 2 + 26; at2 = b; M.measure(name); dotAt = name.holes?.[1]
+  },
+  seek: async (t) => {
+    const nightly = p(t, 34.4, 35.8, E.sine) * (1 - p(t, NAME - 0.3, NAME + 0.3, E.io))
+    F.light(sky, t, F.color('#ffffff', '#0e1222', nightly), nightly > 0.5 ? [['#2b3560', 0.1, 0.1, 0.6, 0.06, 1], ['#1c2340', 0.95, 0.9, 0.6, 0.06, 1]] : [['#fff6df', 0.08, 0.1, 0.5, 0.06, 0.9], ['#eef3fb', 0.94, 0.9, 0.5, 0.06, 0.9]])
+    /* words */
+    const away = p(t, 2.25, 2.55, E.in); put(q1, { x: W / 2 - 14, y: H / 2 - away * 120, o: t < 2.6 ? 1 - away : 0 }); w1.forEach((s, i) => { const a = [-0.12, 0.14, 0.4, 0.64, 0.84][i]; F.rise([s], t, a, { from: '#e0a82a', to: INK }) })
+    put(q2, { x: W / 2 - 60, y: H / 2, o: t > 2.4 && t < LID + 0.2 ? 1 - p(t, LID - 0.3, LID, E.in) : 0 }); w2.forEach((s, i) => F.rise([s], t, [2.5, 2.64, 2.78, 2.95, 3.12][i], { from: '#e0a82a', to: INK }))
+    const hx = W / 2 - 60 + at2 / 2 + 46; put(hook, { x: hx, y: H / 2 - 21, o: t > 3.0 && t < LID ? 1 - p(t, LID - 0.3, LID - 0.1, E.in) : 0 }); M.draw(hook.querySelector('path'), t, 3.0, 3.35)
+    /* the dot: full stop, question mark, then it drops to where the laptop opens */
+    const o = M.hop(t, [{ t: 0.85, x: at1, y: -80 }, { t: 1.3, x: at1, y: H / 2 + 36, h: 10 }, { t: 2.45, x: at1, y: H / 2 + 36 }, { t: 3.35, x: hx + 1, y: H / 2 + 41, h: 330 }, { t: 4.3, x: hx + 1, y: H / 2 + 41 }, { t: LID + 0.12, x: W / 2, y: 918, h: 120 }], 20), size = mix(20, 14, p(t, 2.45, 3.3, E.io))
+    const e = p(t, NAME + 0.4, NAME + 0.9, E.in)
+    if (t < LID + 0.35) { M.dot(ball, o, size * (1 - p(t, LID + 0.05, LID + 0.3, E.in)), 200, t > 0.8 ? 1 : 0) } else if (t > NAME) put(ball, { x: W / 2 + name.offsetWidth / 2 + 34, y: mix(-60, H / 2 + 20, e) - 26 * Math.sin(Math.PI * clamp((t - NAME - 0.9) / 0.3)) * (t > NAME + 0.9 ? 1 : 0), s: 0.27, o: 1 }); else put(ball, { o: 0 })
+    /* laptop, cards, phone */
+    const covered = (t > LINE + 0.62 && t < LINE + 1.7) || (t > SLEEP + 0.62 && t < SLEEP + 1.66), gone = p(t, NAME - 0.25, NAME + 0.35, E.in)
+    const near = E.ioQuint(clamp((t - NEAR + 0.1) / 0.7)), side = E.ioQuint(clamp((t - BUZZ + 0.55) / 0.8))
+    await mac.draw(t, { show: t > LID - 0.05 && !covered && near < 1 }); css(lap, { transform: `translate(${(-250 * side - 1750 * near).toFixed(1)}px,0px)` }); one(t); two(t)
+    const up = E.outExpo(clamp((t - BUZZ + 0.55) / 0.7)), shake = t > BUZZ && t < BUZZ + 0.4 ? Math.sin(t * 190) * 4 : t > BUZZ + 0.95 && t < BUZZ + 1.25 ? Math.sin(t * 190) * 3 : 0
+    fly(phone, t, (t) => { const near = E.ioQuint(clamp((t - NEAR + 0.1) / 0.7)), up = E.outExpo(clamp((t - BUZZ + 0.55) / 0.7)); return { x: mix(1650, W / 2, near) + shake, y: mix(mix(1560, 560, up), 905, near) + p(t, NAME - 0.25, NAME + 0.35, E.in) * 1400, s: mix(1.12, 2.05, near), r: mix(-4, 0, near) + F.drift(t, 3) * 0.5 } }); css(phone, { visibility: t > BUZZ - 0.6 && gone < 1 ? 'visible' : 'hidden' }); phone.light(t)
+    put(hour, { x: 175, y: 150 }); const v = E.spring(clamp((t - BUZZ) / 0.5)); put(sms, { x: 175, y: 300 - (1 - v) * 40, s: 0.86 + 0.14 * v, o: p(t, BUZZ, BUZZ + 0.1) })
+    /* the name */
+    put(name, { x: W / 2 - 10, y: H / 2 - 20, o: t > NAME ? 1 : 0 }); M.fall(name, t, (i) => NAME + 0.4 + i * 0.04); put(last, { y: H / 2 + 170, o: t > NAME ? 1 : 0 }); F.rise(lw, t, NAME + 1.25, { from: '#e0a82a', to: '#6b7080', gap: 0.05 })
+  },
+}
+</script>

@@ -88,14 +88,17 @@ def find(video, out=None):
 def mix(cues, out):
     import numpy as np
     from beds import Score, bed, BEDS, EFFECTS
-    c = json.load(open(cues)); base = os.path.dirname(os.path.abspath(cues)); b = c.get('bed') or {}
-    if isinstance(b, str): b = dict(name=b)
-    if b and b['name'] not in BEDS: die(f'No bed "{b["name"]}". There are: {", ".join(BEDS)}')
+    c = json.load(open(cues)); base = os.path.dirname(os.path.abspath(cues)); b = c.get('bed') or []
+    b = [dict(name=x) if isinstance(x, str) else dict(x) for x in (b if isinstance(b, list) else [b])]  # a long film may have one for each chapter
+    for x in b:
+        if x['name'] not in BEDS: die(f'No bed "{x["name"]}". There are: {", ".join(BEDS)}')
     heard = [[float(t), n, float(r[0]) if r else .8, float(r[1]) if len(r) > 1 else 0.0] for t, n, *r in c.get('heard', [])]
     for t, n, *_ in heard:
         if ':' not in n and n not in EFFECTS: die(f'No effect "{n}" (at {t} s). `studio.py list` shows them.')
-    m = Score(c['length'], c.get('bpm') or (BEDS[b['name']]['bpm'] if b else 120))
-    if b: bed(m, b.pop('name'), **{k: b[k] for k in ('start', 'drop', 'end', 'gap', 'key', 'intro') if k in b})
+    m = Score(c['length'], c.get('bpm') or (BEDS[b[0]['name']]['bpm'] if b else 120))
+    for i, x in enumerate(b):
+        if len(b) > 1: m.beat = 60 / BEDS[x['name']]['bpm']; x.setdefault('close', i == len(b) - 1)
+        bed(m, x['name'], **{k: x[k] for k in ('start', 'drop', 'end', 'gap', 'key', 'intro', 'close') if k in x})
     for r in c.get('rest', []): m.rest(*r)
     with tempfile.TemporaryDirectory() as d:
         say = {}

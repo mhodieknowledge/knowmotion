@@ -44,6 +44,15 @@
       ]
     },
     {
+      "name": "screen-guide",
+      "description": "Make a guide, tutorial or product tour that films the real app or website inside a drawn laptop or phone - exact 60 frames a second screen recordings with a pointer, typing, scrolling and the page's own animations, a camera that goes in to what matters, a drawn code editor, terminal and assistant window, chapter cards, voice, sound effects and music.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/screen-guide"
+      ]
+    },
+    {
       "name": "sound-effects",
       "description": "Design, make and mix sound effects and music for videos, motion graphics, app interactions and web pages.",
       "source": "./",
@@ -62,6 +71,7 @@
         "./skills/graphic-design",
         "./skills/motion-design",
         "./skills/promo-video",
+        "./skills/screen-guide",
         "./skills/sound-effects"
       ]
     }

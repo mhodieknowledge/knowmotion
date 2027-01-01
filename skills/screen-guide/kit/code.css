@@ -1,0 +1,33 @@
+/* The editor, the terminal and the assistant. mac.css comes first. */
+.win.ed,.win.tm{background:#10131c;color:#e7eaf5;box-shadow:0 0 0 .75px #ffffff26,0 40px 90px -20px #000a,0 10px 26px -12px #0008}
+.ed-top{position:absolute;left:0;right:0;top:0;height:44px;background:#1a1e2a;border-bottom:1px solid #ffffff12}
+.ed-t{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:13.5px;font-weight:560;color:#a4abc4}
+.ed-tabs{position:absolute;left:0;right:0;top:44px;height:42px;background:#151925;display:flex;font-size:14px;color:#7c849f}
+.ed-tabs span{padding:0 20px;line-height:42px;border-right:1px solid #ffffff0d}
+.ed-tabs span.on{background:#10131c;color:#f1f3fb;box-shadow:inset 0 2px 0 #8db8ee}
+.ed-b{position:absolute;left:0;right:0;top:86px;bottom:0;overflow:hidden;padding-top:18px}
+.ed-b pre,.tm-b pre{font-family:'Geist Mono',monospace;font-size:var(--fs);line-height:var(--lh);font-weight:430;font-variant-ligatures:none;white-space:pre}
+.ed-n{position:absolute;left:0;top:18px;width:50px;text-align:right;color:#4a5169}
+.ed-c{position:absolute;left:74px;top:18px;right:0}
+.ed-h{left:0;right:0;top:18px;width:100%;background:#8db8ee1f;box-shadow:inset 3px 0 0 #8db8ee}
+.tm-b{position:absolute;left:0;right:0;top:44px;bottom:0;overflow:hidden}
+.tm-b pre{position:absolute;left:24px;top:16px}
+.tm-b .ed-h{top:16px}
+pre i{font-style:normal}
+pre .c{color:#7a8099}pre .s{color:#c5e478}pre .k{color:#c3a6ff}pre .n{color:#8db8ee}pre .f{color:#8db8ee}pre .v{color:#ffb38a}pre .t{color:#7fe0c8}pre .d{color:#ffb38a}pre .u{color:#e7eaf5}pre .p{color:#8b92ab}
+pre .ps{color:#bcd62a;font-weight:600}
+pre .sel{font-weight:inherit;background:#3f8cff88;border-radius:3px}
+.win.ed .crt,.win.tm .crt{background:#8db8ee}
+.ed-w{height:7px;background:repeating-linear-gradient(135deg,transparent 0 3px,#ff6b57 3px 5.5px,transparent 5.5px 8px)}
+.win.ai{background:#fbfcff;color:#12162c}
+.ai-top{position:absolute;left:0;right:0;top:0;height:48px;border-bottom:1px solid #e8ebf3;background:#f3f5fa;text-align:center;font-size:14px;font-weight:620;line-height:48px}
+.ai-top span{position:absolute;right:16px;top:11px;height:26px;border-radius:13px;background:#e6f4ec;color:#12703a;font-size:12.5px;font-weight:600;line-height:26px;padding:0 12px;display:flex;gap:6px;align-items:center}
+.ai-top span i{width:7px;height:7px;border-radius:50%;background:#1f9d55}
+.ai-in{position:absolute;left:40px;right:40px;bottom:26px;height:62px;border-radius:31px;background:#fff;box-shadow:0 0 0 1px #0f143718,0 14px 34px -18px #0b103a55;display:flex;align-items:center;padding:0 10px 0 26px;font-size:19px;letter-spacing:-.012em;white-space:pre}
+.ai-in .go{margin-left:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.ai-said{background:#e7eefc;border-radius:24px 24px 7px 24px;padding:14px 21px;font-size:19px;letter-spacing:-.012em;white-space:nowrap}
+.ai-step{border-radius:22px;background:#fff;box-shadow:0 0 0 1px #0f143714,0 16px 34px -22px #0b103a55;padding:16px 20px;display:flex;gap:15px;align-items:center;line-height:1.25}
+.ai-step .ic{position:relative;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}
+.ai-step svg{position:absolute;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ai-step b{font-size:18px;font-weight:600;letter-spacing:-.02em}.ai-step p{font-size:15px;color:#6a7089;margin-top:2px}.ai-step .rt{font-size:20px;font-weight:620;letter-spacing:-.03em}
+.ai-out{font-size:20px;letter-spacing:-.015em;line-height:1.4;padding:0 6px}

@@ -10,7 +10,7 @@ Speech is optional. When there is one, it is made first and the picture is drawn
 |---|---|---|
 | **The owner, on a phone** | One file for each line, `voice/a.wav`, in a room with curtains, the phone a hand's width away. Then `voice.py own <film>` | The most believable, and free to use. Word times are estimated until `voice.py words` |
 | **ElevenLabs** | `lines.json`, then `voice.py make <film>` | The free plan does not allow adverts. Say so before the film is published; on a paid plan the same command makes the lines again |
-| **A presenter service** | See `references/presenter.md` | The voice is cut out of the clip |
+| **A presenter service** | The person is filmed there, `voice.py apart` cuts the voice out of the clip | The voice belongs to that clip |
 | **Any other reader** | Save the lines as `voice/<id>.mp3` and use `own` | Check its terms |
 
 ```json
@@ -34,6 +34,8 @@ Names and prices go wrong most often. Write them as they are said ("five dollars
 
 - `cues.js`, to load in `film.html` before your own script. Then `F.say('b')` is the second line b starts, `F.say('b', 'knee')` the second a word is said, `F.say('b', 'end')` the end, and `F.sayAll('b')` the start of every word. Draw with these and never with typed numbers: when a line is read again, the picture follows by itself.
 - the lines into `sound.json`, for the mixer.
+
+**A card between two chapters** stands among the lines: `{ "id": "one", "card": 2.1, "gap": 0.2 }`. Nobody speaks for 2.1 seconds, and `window.CARDS.one` is `[from, to]` for the picture.
 
 **When the picture is finished and the voice must change,** put the new reading in `<film>/new/` (its own `manifest.json`, the same words), and run `voice.py fit <film> <film>/new`. It starts every line as near as it can to where the picture has it, and bends the film's clock a little so that each word still meets its picture. Call `t = F.clock(t)` first in `seek`.
 

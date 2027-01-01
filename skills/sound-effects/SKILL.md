@@ -1,6 +1,6 @@
 ---
 name: sound-effects
-description: Design, make and mix sound effects and music for videos, motion graphics, app interactions and web pages. 49 effects worked out in code (land, knock, pop, whoosh, tear, stamp, bloom, wheel, alert and more), notes in tune with the music, six ready music beds, a tool that finds the moments in a silent video, a mixer to -14 LUFS and a checker. Use when asked for SFX, sound design, interface sounds, background music or a soundtrack without speech, or to make a silent animation or screen recording feel finished. Everything is made on the spot, so there is no licence to buy.
+description: Design, make and mix sound effects and music for videos, motion graphics, app interactions and web pages. 51 effects worked out in code (land, knock, pop, whoosh, tear, stamp, bloom, wheel, alert and more), notes in tune with the music, six ready music beds, a tool that finds the moments in a silent video, a mixer to -14 LUFS and a checker. Use when asked for SFX, sound design, interface sounds, background music or a soundtrack without speech, or to make a silent animation or screen recording feel finished. Everything is made on the spot, so there is no licence to buy.
 ---
 
 # Sound effects and score

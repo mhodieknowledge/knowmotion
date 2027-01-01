@@ -15,6 +15,7 @@
 
 lines.json: {"voice": "<voice id>", "model": "eleven_multilingual_v2", "settings": {"stability": 0.45}, "gap": 0.35,
              "lines": [{"id": "a", "text": "You have one chance.", "gap": 0.6}, ...]}          gap: the pause after a line
+A chapter card between two lines: {"id": "one", "card": 2.1, "gap": 0.2}. Nobody speaks for 2.1 s; window.CARDS.one says from when to when.
 times.json (optional): {"a": 0.4, "b": 2.95}: the second at which a line starts. A line that is not in it follows the one before.
 
 Keys: ELEVENLABS_API_KEY, or _1, _2, _3 to go on with the next when one is used up, from the environment or from a file named in
@@ -83,6 +84,7 @@ class Client:
 def load(path, other=None): return json.load(open(path)) if os.path.exists(path) else other
 def save(path, d): json.dump(d, open(path, 'w'), indent=1, ensure_ascii=False)
 def job(film): return load(f'{film}/lines.json') or sys.exit(f'{film}/lines.json is missing. Its form is at the top of voice.py.')
+def spoken(j): return [l for l in j['lines'] if 'text' in l]  # without the chapter cards
 
 
 def heard(path, sr=44100):
@@ -115,8 +117,8 @@ def words(a):
 def make(film):
     c, j, out = None, job(film), f'{film}/voice'
     os.makedirs(out, exist_ok=True); note = f'{out}/manifest.json'
-    old, made, texts = load(note, {}), {}, [l['text'] for l in j['lines']]
-    for i, l in enumerate(j['lines']):
+    old, made, texts = load(note, {}), {}, [l['text'] for l in spoken(j)]
+    for i, l in enumerate(spoken(j)):
         body = {'text': l['text'], 'model_id': j.get('model', 'eleven_multilingual_v2'), 'voice_settings': {**j.get('settings', {}), **l.get('settings', {})}}
         if j.get('context', True): body |= {'previous_text': ' '.join(texts[max(0, i - 2):i]), 'next_text': ' '.join(texts[i + 1:i + 2])}  # keeps the tone from line to line
         if 'seed' in l: body['seed'] = l['seed']
@@ -143,15 +145,16 @@ def one_take(film):
     """One reading with real pauses. Every line is then cut in the silence round it, never in a word."""
     import numpy as np
     c, j, out = Client(), job(film), f'{film}/voice'; os.makedirs(out, exist_ok=True); text = ''
-    for l in j['lines']: text += l['text'] + f' <break time="{max(.6, l.get("gap", j.get("gap", .8)))}s" /> '
+    lines = spoken(j)
+    for l in lines: text += l['text'] + f' <break time="{max(.6, l.get("gap", j.get("gap", .8)))}s" /> '
     r = c.ask('POST', f"/text-to-speech/{j['voice']}/with-timestamps?output_format=mp3_44100_128", {'text': text, 'model_id': j.get('model', 'eleven_multilingual_v2'), 'voice_settings': j.get('settings', {}), **({'seed': j['seed']} if 'seed' in j else {})})
     open(f'{out}/take.mp3', 'wb').write(base64.b64decode(r['audio_base64'])); save(f'{out}/take.json', r['alignment'])
     x, al, sr = heard(f'{out}/take.mp3'), r['alignment'], 44100; hop = sr // 100; L = len(x) / sr
     e = np.array([np.sqrt(np.mean(x[i:i + hop] ** 2)) for i in range(0, len(x) - hop, hop)]); loud = e > np.percentile(e, 95) * .03
     txt, at, said, made = ''.join(al['characters']), 0, [], {}
-    for l in j['lines']:
+    for l in lines:
         a = txt.index(l['text'], at); at = a + len(l['text']); said.append(words({k: v[a:at] for k, v in al.items()}))
-    for i, (l, w) in enumerate(zip(j['lines'], said)):
+    for i, (l, w) in enumerate(zip(lines, said)):
         lo = (said[i - 1][-1]['e'] + w[0]['s']) / 2 if i else 0; hi = (w[-1]['e'] + said[i + 1][0]['s']) / 2 if i + 1 < len(said) else L
         n = np.flatnonzero(loud[int(lo * 100):int(hi * 100)]) + int(lo * 100); a, z = max(lo, n[0] / 100 - .03), min(hi, n[-1] / 100 + .12); f = f'{l["id"]}.wav'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-t', f'{z - a:.3f}', '-i', f'{out}/take.mp3', '-af', f'afade=t=in:d=0.01,afade=t=out:st={z - a - .05:.3f}:d=0.05', f'{out}/{f}'], check=True)
@@ -173,7 +176,7 @@ def own(film):
     """Recorded lines. Where the words are is estimated from their letters and the pauses after commas."""
     import numpy as np
     made, out = {}, f'{film}/voice'
-    for l in job(film)['lines']:
+    for l in spoken(job(film)):
         f = next((p for e in ('wav', 'mp3', 'm4a', 'flac', 'ogg') for p in glob.glob(f'{out}/{l["id"]}.{e}')), None)
         if not f: raise Stop(f'There is no recording for line {l["id"]}: {out}/{l["id"]}.wav')
         x = heard(f); e = np.array([np.sqrt(np.mean(x[i:i + 441] ** 2)) for i in range(0, len(x) - 441, 441)]); n = np.flatnonzero(e > np.percentile(e, 95) * .05); a, z = n[0] / 100, n[-1] / 100 + .01
@@ -206,14 +209,19 @@ def exact(film, path, id=None):
     print(f'{len(mine)} words in time' + (f'. Heard as something else, so placed between their neighbours: {", ".join(missed)}' if missed else '')); place(film)
 
 
+def write(film, **d): open(f'{film}/cues.js', 'w').write(''.join(f'window.{k} = {json.dumps(v, ensure_ascii=False)}\n' for k, v in d.items() if v))
+def written(film): return {k: json.loads(v) for k, v in re.findall(r'^window\.(\w+) = (.*)$', open(f'{film}/cues.js').read(), re.M)}
+
+
 def place(film):
     m, t, at, j = load(f'{film}/voice/manifest.json'), load(f'{film}/times.json', {}), .4, load(f'{film}/lines.json', {})
-    gap = {l['id']: l.get('gap', j.get('gap', .35)) for l in j.get('lines', [])}; cues, end = {}, 0
-    for id, v in m.items():
-        s = t.get(id, at if id != 'all' else 0)
+    rows = j.get('lines', []) if 'all' not in m else []; gap = {l['id']: l.get('gap', j.get('gap', .35)) for l in rows}; cues, cards, end = {}, {}, 0
+    for id in [l['id'] for l in rows if 'card' in l or l['id'] in m] + [k for k in m if k not in gap]:
+        s = t.get(id, at if id != 'all' else 0); v = m.get(id)
+        if not v: z = s + next(l['card'] for l in rows if l['id'] == id); cards[id] = [round(s, 3), round(z, 3)]; at = z + gap[id]; continue
         if cues and s < end + .05: print(f'  ! {id} starts at {s:.2f}, before the line before it has ended ({end:.2f})')
         cues[id] = {**{k: v[k] for k in ('text', 'length', 'words')}, 'at': round(s, 3)}; end = s + v['length']; at = end + gap.get(id, .35)
-    open(f'{film}/cues.js', 'w').write('window.CUES = ' + json.dumps(cues, ensure_ascii=False) + '\n')
+    write(film, CUES=cues, CARDS=cards)
     s = load(f'{film}/sound.json', {}); s['say'] = [[cues[k]['at'], f"voice/{m[k]['file']}"] for k in cues]; save(f'{film}/sound.json', s)
     n = sum(len(c['words']) for c in cues.values())
     print(f'{film}/cues.js: {len(cues)} {"line" if len(cues) == 1 else "lines"}, the last word at {end:.1f} s, {n / max(end, 1) * 60:.0f} words a minute. The mixer has them too (sound.json).')
@@ -225,7 +233,7 @@ def fit(film, new):
     import numpy as np
     from scipy.interpolate import make_smoothing_spline
     from scipy.optimize import minimize
-    text = open(f'{film}/cues.js').read(); old = json.loads(text[text.index('{'):text.rindex('}') + 1].split(';window.CLOCK')[0]); m = load(f'{new}/manifest.json'); ks = sorted(old, key=lambda k: old[k]['at'])
+    was = written(film); old = was['CUES']; m = load(f'{new}/manifest.json'); ks = sorted(old, key=lambda k: old[k]['at'])
     L = load(f'{film}/cues.json', {}).get('length') or sys.exit('Run film.mjs sound first, so that the length of the film is known.')
     o = np.array([old[k]['at'] for k in ks]); l = np.array([m[k]['length'] for k in ks]); og = o[1:] - (o[:-1] + np.array([old[k]['words'][-1]['e'] for k in ks[:-1]]))
     cost = lambda s: np.sum((s - o) ** 2) * 2 + np.sum(np.maximum(0, (s[1:] - s[:-1] - l[:-1]) - np.minimum(og, 1.25)) ** 2) * .5 + 40 * (s[-1] - o[-1]) ** 2
@@ -240,7 +248,7 @@ def fit(film, new):
         sp = make_smoothing_spline(X, Y - X, w=W, lam=lam); w = t + sp(t); v = np.diff(w) / .02
         if v.min() > .38 and v.max() < 2: break
     w = np.maximum.accumulate(np.clip(w, 0, None)); off = np.abs(X + sp(X) - Y)
-    open(f'{film}/cues.js', 'w').write('window.CUES = ' + json.dumps(old, ensure_ascii=False) + ';window.CLOCK = ' + json.dumps([round(float(q), 4) for q in w]) + '\n')
+    write(film, CUES=old, CARDS=was.get('CARDS'), CLOCK=[round(float(q), 4) for q in w])
     c = load(f'{film}/sound.json', {}); rel = os.path.relpath(new, film); c['say'] = [[round(float(a), 3), f"{rel}/{m[k]['file']}"] for k, a in zip(ks, s)]; save(f'{film}/sound.json', c)
     print(f'The picture runs at {v.min():.2f} to {v.max():.2f} of its speed; a word is off by {np.median(off):.3f} s, at worst {off.max():.2f} s. Lines moved: ' + ', '.join(f'{k} {b - a:+.2f}' for k, a, b in zip(ks, o, s)))
 
@@ -252,7 +260,7 @@ def apart(clip, film):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', clip, '-vf', f'scale={size}:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt601:out_range=full,unsharp=5:5:0.35,format=yuvj420p', '-q:v', '4', f'{film}/fr/%04d.jpg'], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', clip, '-vn', '-ar', '48000', f'{film}/voice/all.wav'], check=True); n = len(glob.glob(f'{film}/fr/*.jpg'))
     open(f'{film}/footage.js', 'w').write('window.FOOTAGE = ' + json.dumps({'folder': 'fr', 'fps': fps, 'frames': n}) + '\n'); L = len(heard(f'{film}/voice/all.wav')) / 44100
-    text = ' '.join(l['text'] for l in load(f'{film}/lines.json', {}).get('lines', [])); save(f'{film}/voice/manifest.json', {'all': {'text': text, 'file': 'all.wav', 'length': round(L, 3), 'words': []}})
+    text = ' '.join(l['text'] for l in load(f'{film}/lines.json', {}).get('lines', []) if 'text' in l); save(f'{film}/voice/manifest.json', {'all': {'text': text, 'file': 'all.wav', 'length': round(L, 3), 'words': []}})
     print(f'{n} pictures at {fps} a second, {L:.1f} s of voice. Render the film with --fps {round(fps * 2)}. Next: voice.py words {film} heard.json')
 
 

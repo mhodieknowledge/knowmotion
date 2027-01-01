@@ -63,6 +63,8 @@ Times are from the moment of the hit. Levels are the gain in the cue list. Layer
 | `pulse` | 124 | Muted guitar pulse, a pad that opens, offbeat bass | Software, speed, numbers |
 | `calm` | 76 | Piano and air, hardly any drums | Care, health, a slow story |
 
+A film in chapters can have a bed for each: `"bed": [{ "name": "calm", "start": 0, "end": 41 }, { "name": "pulse", "start": 41, "end": 96 }]`. Only the last one closes; the others stop where the next begins, which wants a card or a cut. Say `"close": true` to let one come to its end anyway.
+
 `intro` is the number of thin bars before the groove starts (1 or 2 unless given), `gap` the silence before the drop (0.45 s), `key` moves it up or down by half tones.
 
 A tempo of 112.5 makes a sixteenth 0.1333 s and a bar 2.1333 s: 8 and 128 frames at 60 a second, so sounds and pictures share the same frames. 120 (7.5 frames) and 100 (9 frames) are the other easy ones.

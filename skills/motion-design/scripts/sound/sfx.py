@@ -205,6 +205,18 @@ def _roll(v):
     return norm(flt(noise(s), 'band', [140, 900]) * (0.75 + 0.25 * np.sin(pi2 * np.cumsum(34 * (1 - 0.7 * t)) / SR)) * fade(len(t), 0.05, 0.25), 0.34)
 
 
+def _space(v):
+    """The long key of a keyboard: lower and softer than the others."""
+    return norm(flt(noise(0.07), 'band', [700 + 200 * v, 3000]) * env(int(0.07 * SR), 0.0008, 0.02) + 0.9 * tone(120 + 20 * v, 0.07, 0.045), 0.5)
+
+
+def _scroll(v):
+    """Two fingers push a page up, and it runs out."""
+    s = 0.5
+    t = np.linspace(0, 1, int(s * SR))
+    return norm(flt(noise(s), 'band', [320, 1500]) * np.sin(np.pi * t ** 0.45) ** 2, 0.3)
+
+
 @functools.lru_cache(None)
 def _note(name):
     """'mar:E5', 'kal:C6', 'piz:G4', 'vib:C5', 'pno:C4': one note of an instrument, for things that move in tune with the music."""
@@ -213,7 +225,7 @@ def _note(name):
     return room(norm(x, 0.5) * np.interp(np.arange(len(x)), [len(x) - 6000, len(x)], [1, 0])[:, None], 0.12, 0.9)
 
 
-EFFECTS.update(land=_land, knock=_knock, blink=_blink, dropout=_dropout, check=_check, strike=_strike, fallin=_fallin, floop=_floop, gulp=_gulp, split=_split, suck=_suck, bloom=_bloom, zip=_zip, shrink=_shrink, shove=_shove, stretch=_stretch, creak=_creak, wind=_wind, unwind=lambda v: _wind(v, False, 0.3), tear=_tear, paper=_paper, bell=_bell, toggle=_toggle, wheel=_wheel, alert=_alert, wrong=_wrong, roll=_roll)
+EFFECTS.update(land=_land, knock=_knock, blink=_blink, dropout=_dropout, check=_check, strike=_strike, fallin=_fallin, floop=_floop, gulp=_gulp, split=_split, suck=_suck, bloom=_bloom, zip=_zip, shrink=_shrink, shove=_shove, stretch=_stretch, creak=_creak, wind=_wind, unwind=lambda v: _wind(v, False, 0.3), tear=_tear, paper=_paper, bell=_bell, toggle=_toggle, wheel=_wheel, alert=_alert, wrong=_wrong, roll=_roll, space=_space, scroll=_scroll)
 LEAD = dict(suck=0.34, riser=1.6)
 
 
@@ -233,7 +245,7 @@ for group, rows in {
     'Air': dict(whoosh='fast travel', down='the same, leaving', long='a slow wipe', zip='close-up to whole', slide='a card or sheet slides', riser='ends on the hit: 1.6 s of climb', suck='ends on the hit: air goes in', bloom='a colour becomes the ground', shrink='the frame draws in and shuts', fallin='comes down from out of the frame'),
     'Round': dict(pop='a bubble or chip appears', bub='a larger, lower bubble', floop='blown up in one breath', gulp='let down, or swallowed', split='one drop becomes several', stretch='rubber pulled and let go', creak='a crouch before a jump', wind='a line winds itself up', unwind='and runs back'),
     'Material': dict(paper='a sheet or card turned over', tear='a ticket or page torn', strike='a line through a word', print='a till prints a line', bell='a small desk bell'),
-    'Interface': dict(key='one letter typed', click='a press', toggle='a switch goes over', check='a tick is drawn', tick='a counter steps', wheel='one notch of a wheel', blink='a typing dot, a cursor'),
+    'Interface': dict(key='one letter typed', space='the space bar', scroll='a page pushed up with two fingers', click='a press', toggle='a switch goes over', check='a tick is drawn', tick='a counter steps', wheel='one notch of a wheel', blink='a typing dot, a cursor'),
     'News': dict(alert='a message arrives', ding='good news, a short bell', dong='the same, falling', buzz='a phone shakes on a table', send='a message leaves', coin='money', wrong='no, or a doubt', shimmer='light, under a name'),
 }.items():
     for k, what in rows.items(): ABOUT[k] = (group, what)

@@ -5,3 +5,10 @@ __pycache__/
 skills/graphic-design/examples/*/poster.png
 skills/graphic-design/examples/*/poster-phone.png
 *.pdf
+skills/screen-guide/examples/*/clips.js
+skills/*/examples/*/silent.mp4
+skills/*/examples/*/film.mp4
+skills/*/examples/*/film.wav
+skills/motion-design/examples/*/cues.json
+skills/promo-video/examples/*/cues.json
+skills/screen-guide/examples/*/cues.json

@@ -70,7 +70,7 @@ Read the two or three studies in `references/studies.md` that are nearest to the
 - **Everything that moves is heard, quietly:** keys for typing, a click for a press, a short rise for travel, a low thump when something lands, a pop for a bubble. Three to six small sounds a second while things move, each within 60 ms of its movement. They climb or fall on the notes of the music.
 - **Levels:** -14 LUFS, peaks under -1 dB. Under a voice, music and effects sit 8 to 14 dB lower, and the music ducks 6 to 9 dB and stays down through pauses shorter than 1.6 s.
 
-`hear(t, 'knock', .6, pan)` beside the movement is all it takes; `python3 scripts/sound/studio.py list` prints the 49 effects and six beds.
+`hear(t, 'knock', .6, pan)` beside the movement is all it takes; `python3 scripts/sound/studio.py list` prints the 51 effects and six beds.
 
 ## Make it
 
