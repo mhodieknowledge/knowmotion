@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuck. Lunch money that can’t get lost</title>
+<meta name="description" content="A card for the school tuck shop. Parents load it and set the limit, children tap it, and everyone can see what was for lunch.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='10' fill='%2317143a'/%3E%3Cpath d='M6 10h16v2.500a8 8 0 0 1-16 0Z' fill='%23ffd95a'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/hand.webp" fetchpriority="high">
+<link rel="stylesheet" href="../../looks/base.css"><link rel="stylesheet" href="../../looks/soft.css">
+<script src="../../looks/kit.js" defer></script>
+<style>
+.mark { width: 28px; height: 28px }
+/* ---- the opening: a phone that stands on the edge of a yellow stage, a real hand, and lunch in the air */
+.open { margin-top: -62px; padding: 138px 20px 0; height: clamp(840px, 64vw, 980px); text-align: center } .open .h1 { max-width: 9.5em; margin-inline: auto } .open .lede { margin: 20px auto 26px; max-width: 27em }
+.acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px }
+.phone { width: 318px; height: 640px; padding: 10px; border-radius: 56px; background: #17143a; text-align: left; flex: none } .phone > div { height: 100%; border-radius: 46px; background: #f4f4fb; overflow: hidden; padding: 18px 16px; position: relative } .phone .who { display: flex; align-items: center; gap: 10px; font-weight: 640; letter-spacing: -.02em } .phone .who i { width: 38px; height: 38px; border-radius: 99px; background: var(--coral); display: grid; place-items: center; font-style: normal; font-size: 15px } .phone .who .chip { margin-left: auto; height: 30px; padding: 0 11px; font-size: 14px }
+.purse { margin-top: 14px; border-radius: 30px; background: var(--ink); color: #fff; padding: 20px 20px 18px; display: grid; grid-template-columns: 1fr 74px; align-items: center } .purse small { font-size: 14px; opacity: .76 } .purse b { display: block; font-size: 40px; line-height: 1.1; letter-spacing: -.055em; font-weight: 640 } .purse svg { width: 74px; rotate: -90deg } .purse circle { fill: none; stroke: rgb(255 255 255 / .18); stroke-width: 9 } .purse circle + circle { stroke: var(--butter); stroke-linecap: round; transition: stroke-dashoffset .9s var(--settle) } .purse em { grid-column: 1 / -1; font-style: normal; font-size: 14px; opacity: .76; margin-top: 6px }
+.buys { display: grid; gap: 8px; margin-top: 16px } .buys li { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 12px; background: #fff; border-radius: 22px; padding: 8px 16px 8px 9px; font-weight: 600; font-size: 15px; letter-spacing: -.02em; line-height: 1.25 } .buys img { width: 46px; height: 46px; object-fit: contain; padding: 5px; background: var(--tint); border-radius: 15px } .buys small { display: block; font-weight: 480; font-size: 14px; color: var(--muted) } .buys li.new { animation: in .7s var(--spring) backwards } @keyframes in { from { opacity: 0; scale: .8; margin-top: -70px } }
+.open .phone { position: absolute; left: 50%; margin-left: -159px; top: clamp(452px, 36.5vw, 560px) }
+.hand { position: absolute; aspect-ratio: 1; container-type: inline-size } .hand { pointer-events: none } .hand img { width: 100% } .hand p { position: absolute; left: 10%; top: 7%; width: 49.9%; height: 31.4%; transform-origin: 0 0; rotate: 9.7deg; padding: 3.4cqw 4cqw; text-align: left; color: #17143a; font-size: 2.7cqw; font-weight: 600; letter-spacing: -.02em; display: flex; flex-direction: column; justify-content: space-between; line-height: 1.25 } .hand p b { font-size: 6.6cqw; letter-spacing: -.055em; line-height: 1 }
+.open .hand { width: clamp(440px, 40vw, 620px); right: max(-50px, 50vw - 780px); bottom: -6%; animation: tap 3.2s var(--quick) infinite } @keyframes tap { 0%, 62%, 100% { translate: 0 0; rotate: 0deg } 74% { translate: -5% 1%; rotate: -2.5deg } 82% { translate: -4.5% 1%; rotate: -2.5deg } }
+.food { pointer-events: none; position: absolute; animation: bob 5s ease-in-out infinite alternate; animation-delay: var(--d, 0s) } @keyframes bob { from { translate: 0 -9px; rotate: var(--a, -5deg) } to { translate: 0 9px; rotate: calc(var(--a, -5deg) + 7deg) } }
+@media (max-width: 860px) { .open { height: 920px; padding-top: 122px } .open .phone { top: 412px; margin-left: -182px; scale: .92 } .open .hand { width: 380px; right: -150px; bottom: -70px } .open .food.far { display: none } }
+/* ---- three steps, in three colours */
+.steps .card { min-height: 430px; display: flex; flex-direction: column } .steps .lede { margin-top: 10px; font-size: 16px } .steps .show { margin-top: auto; align-self: stretch; height: 200px; position: relative } @media (max-width: 860px) { .steps .card { min-height: 390px } }
+.sums { display: flex; gap: 8px; align-items: flex-end; height: 100% } .sums span { flex: 1; display: grid; place-items: center; height: 84px; border-radius: 28px; background: rgb(255 255 255 / .62); font-size: 26px; font-weight: 640; letter-spacing: -.045em } .sums span:nth-child(2) { background: var(--ink); color: #fff; height: 128px; font-size: 36px }
+.ting { position: absolute; inset: 0; display: grid; place-items: center } .ting i { position: absolute; width: 92px; height: 92px; border-radius: 99px; border: 3px solid var(--ink); animation: ting 2.6s ease-out infinite } .ting i:nth-child(2) { animation-delay: .5s } .ting i:nth-child(3) { animation-delay: 1s } @keyframes ting { from { scale: .8; opacity: .9 } to { scale: 2.5; opacity: 0 } } .ting b { width: 92px; height: 92px; border-radius: 99px; background: var(--ink); color: var(--mint); display: grid; place-items: center } .ting .ic { width: 42px; height: 42px; stroke-width: 2.4 }
+.show .buys { position: absolute; inset: auto 0 0 }
+/* ---- what the parent sets, and the till keeps to */
+.day { display: grid; gap: 8px; margin-top: 30px } .day output { font-size: clamp(64px, 9vw, 124px); line-height: .9; letter-spacing: -.07em; font-weight: 640 } .day output small { font-size: .2em; letter-spacing: -.03em; font-weight: 600; margin-left: .5em }
+.stops { display: grid; gap: 6px; margin: 22px 0 0 } .in-night .switch input { background: rgb(255 255 255 / .2) } .in-night .switch input:checked { background: var(--butter) } .in-night .switch input:checked::after { background: var(--ink) } .stops .switch { justify-content: space-between; font-weight: 600; font-size: 18px; letter-spacing: -.02em; min-height: 52px }
+.freeze { min-height: 430px } .freeze .switch { font-weight: 600 } .freeze .hand { width: min(470px, 108%); right: -60px; bottom: -130px; transition: filter .6s, rotate .8s var(--spring) } .freeze:has(:checked) .hand { rotate: 4deg } .freeze .hand p::after { content: 'Frozen'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 8cqw; letter-spacing: -.05em; border-radius: 3cqw; background: rgb(214 238 255 / .9); opacity: 0; transition: opacity .35s } .freeze:has(:checked) .hand p::after { opacity: 1 }
+.kin { min-height: 430px; display: flex; flex-direction: column } .kin ul { margin-top: auto; display: grid; gap: 8px } .kin li { display: flex; align-items: center; gap: 14px; background: rgb(255 255 255 / .66); border-radius: 99px; padding: 8px 22px 8px 8px; font-weight: 600; letter-spacing: -.02em } .kin i { width: 46px; height: 46px; border-radius: 99px; display: grid; place-items: center; font-style: normal; background: var(--c) } .kin span { margin-left: auto; font-weight: 640 }
+/* ---- the till */
+.till { display: grid; gap: 40px; padding-block: clamp(48px, 7vw, 96px) } @media (min-width: 960px) { .till { grid-template-columns: 1fr 1.18fr; align-items: center; gap: 72px } } .till .lede { margin: 20px 0 26px } .rules { display: flex; flex-wrap: wrap; gap: 7px } .rules .chip { background: var(--night-2); color: #fff } .rules .chip.no { background: var(--coral); color: var(--ink) }
+.desk { background: #fff; color: var(--ink); border-radius: var(--r-card); padding: 12px } .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px } .shelf button { position: relative; border-radius: 24px; background: var(--ground); padding: 14px 8px 13px; display: grid; justify-items: center; gap: 2px; font-weight: 600; font-size: 15px; letter-spacing: -.02em } .shelf button:hover { background: var(--tint) } .shelf img { width: 100%; height: clamp(64px, 8vw, 104px); object-fit: contain; margin-bottom: 8px; transition: scale .5s var(--spring) } .shelf button:active img { scale: .84 } .shelf small { font-weight: 500; color: var(--muted); font-size: 14px } .shelf u { position: absolute; top: 8px; right: 8px; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; font-size: 14px; display: grid; place-items: center; animation: in2 .5s var(--spring) } @keyframes in2 { from { scale: 0 } }
+.pay { display: flex; align-items: center; gap: 12px; padding: 14px 4px 4px 14px } .pay b { font-size: 36px; letter-spacing: -.055em; font-weight: 640; line-height: 1; min-width: 104px } .pay .btn { flex: 1; min-width: 0 } .says { display: flex; align-items: center; min-height: 58px; margin-top: 10px; padding: 8px 22px; border-radius: 24px; background: var(--ground); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; transition: background-color .3s } .says.yes { background: var(--mint) } .says.no { background: var(--coral) }
+.free { display: grid; gap: 10px } @media (min-width: 860px) { .free { grid-template-columns: 1fr 1fr } } .free .card { padding-bottom: clamp(30px, 3.4vw, 48px) } .free b { font-size: clamp(64px, 7vw, 100px); letter-spacing: -.065em; font-weight: 640; line-height: 1; display: block; margin: 18px 0 12px } .free .lede { max-width: 25em }
+.bye { text-align: center; padding: clamp(80px, 10vw, 140px) var(--gut) clamp(210px, 22vw, 320px) } .bye .h1 { max-width: 9em; margin: 0 auto 30px } .bye .row { position: absolute; inset: auto 0 -36px; display: flex; justify-content: center; align-items: flex-end; gap: clamp(0px, 1.5vw, 26px) } .bye .row img { height: clamp(104px, 15vw, 228px); width: auto; flex: none }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center } .foot ul { display: flex; gap: 22px; margin-left: auto } .foot .small { flex-basis: 100%; max-width: 44em } @media (max-width: 860px) { .foot ul { margin: 0 } .foot li a { display: inline-flex; align-items: center; min-height: 44px } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tuck" viewBox="0 0 28 28"><rect width="28" height="28" rx="10" fill="#17143a"/><path d="M6 10h16v2.500a8 8 0 0 1-16 0Z" fill="#ffd95a"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="lines" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.500l4.5 4.500L19 7.5"/></symbol>
+</svg>
+
+<header class="bar"><div><a class="brand" href="#main"><svg class="mark"><use href="#tuck"/></svg>Tuck</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#limits">Limits</a><a href="#till">For schools</a><a href="#cost">Cost</a></nav>
+  <div class="ends"><a class="btn sm press" href="#cost">Get a card</a><button class="burger" data-open="drawer" aria-label="Open the menu"><svg class="ic"><use href="#lines"/></svg></button></div></div></header>
+<dialog class="drawer" id="drawer" aria-label="Menu"><button data-close aria-label="Close the menu"><svg class="ic"><use href="#x"/></svg></button><a href="#how">How it works</a><a href="#limits">Limits</a><a href="#till">For schools</a><a href="#cost">Cost</a><a class="btn press" href="#cost">Get a card</a></dialog>
+
+<main id="main">
+  <section class="stage in-sky open">
+    <h1 class="h1">Lunch money that can’t get lost</h1><p class="lede">A card for the school tuck shop. You load it, they tap it, and you can see what was for lunch.</p>
+    <div class="acts"><a class="btn press" href="#cost">Get a card</a><a class="btn soft press" href="#till">Try the till</a></div>
+    <img class="food" style="width:clamp(112px,12vw,178px);left:7%;top:53%;--a:-14deg" src="img/samoosa.webp" width="420" height="376" alt=""><img class="food far" style="width:clamp(90px,9vw,132px);left:21%;top:73%;--a:4deg;--d:-2s" src="img/apple.webp" width="390" height="420" alt=""><img class="food far" style="width:clamp(100px,10.5vw,160px);left:4%;top:83%;--a:-30deg;--d:-3.5s" src="img/banana.webp" width="420" height="283" alt=""><img class="food far" style="width:clamp(60px,5.6vw,84px);left:74.5%;top:36%;--a:9deg;--d:-1s" src="img/juice.webp" width="244" height="420" alt="">
+    <div class="phone" role="img" aria-label="The Tuck app. Rudo’s card, what is left on it, and what was bought today."><div><div class="who"><i>R</i>Rudo<span class="chip">Grade 5</span></div>
+      <div class="purse"><div><small>On the card</small><b class="num" id="left">$12.40</b></div><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="31"/><circle cx="37" cy="37" r="31" pathLength="1" stroke-dasharray="1" id="ring"/></svg><em id="today" class="num"></em></div><ul class="buys" id="buys"></ul></div></div>
+    <div class="hand" data-meant="the card is a picture, so its print is as small as on a card"><img src="img/hand.webp" width="1200" height="1200" alt="A hand holding a yellow Tuck card"><p><b>Tuck</b><span>Rudo<br>Grade 5</span></p></div>
+  </section>
+
+  <section class="sect wrap" id="how"><div class="head" data-arrive><h2 class="h2">A card in the bag, not coins in a sock</h2></div>
+    <div class="bento steps" data-arrive-each>
+      <div class="card in-lilac"><h3 class="h3">You load it</h3><p class="lede">From your phone, with mobile money or a bank card. It’s on there in seconds.</p><div class="show"><div class="sums num"><span>$5</span><span>$10</span><span>$20</span></div></div></div>
+      <div class="card in-mint"><h3 class="h3">They tap it</h3><p class="lede">No change to count, and no signal needed. The queue keeps moving.</p><div class="show"><div class="ting"><i></i><i></i><i></i><b><svg class="ic"><use href="#tick"/></svg></b></div></div></div>
+      <div class="card in-coral"><h3 class="h3">You see it</h3><p class="lede">What it was, what it cost, and when. So “What did you eat?” has an answer.</p><div class="show"><ul class="buys"><li><img src="img/bun.webp" alt="" width="420" height="322"><span>Sugar bun<small>10:14</small></span><span class="num">$0.50</span></li><li><img src="img/water.webp" alt="" width="172" height="420"><span>Water<small>10:14</small></span><span class="num">$0.35</span></li></ul></div></div>
+    </div></section>
+
+  <section class="sect wrap" id="limits"><div class="head" data-arrive><h2 class="h2">You make the rules. The card keeps them</h2><p class="lede">Go on, change them. The till further down will notice.</p></div>
+    <div class="bento">
+      <div class="card in-butter most"><h3 class="h3">How much a day?</h3><div class="day"><output class="num" id="limit" for="slide">$2.00</output> <input class="slide" id="slide" type="range" min="0.5" max="5" step="0.25" value="2" aria-label="How much a day, in dollars"><p class="lede" id="lasts"></p></div></div>
+      <div class="card in-night"><h3 class="h3">Stop at the till</h3><div class="stops"><label class="switch">Fried food<input type="checkbox" role="switch" value="fried"></label><label class="switch">Sweet drinks<input type="checkbox" role="switch" value="drink" checked></label><label class="switch">Buns and cakes<input type="checkbox" role="switch" value="cake"></label></div></div>
+      <div class="card in-lilac half freeze"><h3 class="h3">Lost? Freeze it</h3><label class="switch" style="margin-top:12px"><input type="checkbox" role="switch" id="frozen">Freeze Rudo’s card</label><div class="hand" data-meant="the card is a picture, so its print is as small as on a card"><img src="img/hand.webp" width="1200" height="1200" alt="" loading="lazy"><p><b>Tuck</b><span>Rudo<br>Grade 5</span></p></div></div>
+      <div class="card in-mint half kin"><h3 class="h3">Gogo can top it up too</h3><p class="lede" style="margin-top:10px">Share the card with anyone who’d like to help. You see who put in what.</p><ul><li><i style="--c:var(--coral)">T</i>Tendai<span class="num">$10</span></li><li><i style="--c:var(--butter)">G</i>Gogo<span class="num">$5</span></li><li><i style="--c:var(--lilac)">F</i>Uncle Farai<span class="num">$2</span></li></ul></div>
+    </div></section>
+
+  <section class="stage in-night" id="till"><div class="wrap till">
+    <div data-arrive><h2 class="h2">Now stand behind the till</h2><p class="lede">Sell something. It keeps to the rules you’ve just made, so nobody at the tuck shop has to remember whose child can’t have what.</p><div class="rules" id="rules"></div></div>
+    <div class="desk" data-arrive><div class="shelf" id="shelf"></div><div class="pay"><b class="num" id="sum">$0.00</b><button class="btn press" id="pay">Tap Rudo’s card</button></div><p class="says" id="says" role="status">Press what Rudo wants.</p></div>
+  </div></section>
+
+  <section class="sect wrap" id="cost"><div class="head" data-arrive><h2 class="h2">Free for families</h2></div>
+    <div class="free" data-arrive-each><div class="card in-sky"><h3 class="h3">For you</h3><b class="num">$0</b><p class="lede">The first card, every top-up and the app. A second card, when the first is in the river, is $2.</p></div><div class="card plain"><h3 class="h3">For the school</h3><b class="num">$25</b><p class="lede">a month for each till, with the reader and someone to call. The first term is free.</p></div></div></section>
+
+  <section class="sect wrap"><div class="head"><h2 class="h2">Good questions</h2></div><div class="ask">
+    <details name="q"><summary>What if the power goes off?<svg class="ic"><use href="#plus"/></svg></summary><p>The till runs for a school day on its battery. It keeps the sales and sends them when it can.</p></details>
+    <details name="q"><summary>Can somebody else use the card?<svg class="ic"><use href="#plus"/></svg></summary><p>The child’s photo comes up on the till, and the day’s limit still holds. Freeze the card and it stops at once.</p></details>
+    <details name="q"><summary>What happens to the money at the end of the year?<svg class="ic"><use href="#plus"/></svg></summary><p>It stays on the card. If your child leaves, we send it back to you.</p></details></div></section>
+
+  <section class="stage in-butter bye"><h2 class="h1">That’s lunch sorted</h2><a class="btn press" href="#main">Get a card</a><div class="row" aria-hidden="true"><img src="img/banana.webp" alt="" width="420" height="283" loading="lazy" style="height:clamp(74px,10vw,150px);margin-bottom:28px"><img src="img/samoosa.webp" alt="" width="420" height="376" loading="lazy"><img src="img/water.webp" alt="" width="172" height="420" loading="lazy" style="height:clamp(150px,21vw,310px)"><img src="img/apple.webp" alt="" width="390" height="420" loading="lazy"><img src="img/bun.webp" alt="" width="420" height="322" loading="lazy" style="height:clamp(84px,12vw,180px)"></div></section>
+</main>
+<footer class="foot"><div class="wrap"><a class="brand" href="#main"><svg class="mark"><use href="#tuck"/></svg>Tuck</a><ul><li><a href="#how">How it works</a></li><li><a href="#till">Schools</a></li><li><a href="#cost">Cost</a></li></ul><p class="small">An invented company, made to show the soft look of the frontend design skill. Pictures made with an image model.</p></div></footer>
+
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id), usd = v => '$' + v.toFixed(2);
+  const foods = { samoosa: ['Samoosa', .75, 'fried'], apple: ['Apple', .4], juice: ['Juice', .6, 'drink'], banana: ['Banana', .3], bun: ['Sugar bun', .5, 'cake'], water: ['Water', .35] }, said = { fried: 'fried food', drink: 'sweet drinks', cake: 'buns and cakes' };
+  const row = (k, at, fresh) => `<li${fresh ? ' class="new"' : ''}><img src="img/${k}.webp" alt="" width="46" height="46"><span>${foods[k][0]}<small>${at}</small></span><span class="num">${usd(foods[k][1])}</span></li>`;
+
+  // the phone: a morning that starts again
+  const day = [['banana', '07:52'], ['samoosa', '10:12'], ['water', '10:13'], ['apple', '12:40']]; let n = 2;
+  const draw = fresh => { const got = day.slice(0, n), spent = got.reduce((s, [k]) => s + foods[k][1], 0); $('buys').innerHTML = got.map(([k, at], i) => row(k, at, fresh && i === n - 1)).reverse().join(''); $('left').textContent = usd(12.4 - spent); $('ring').style.strokeDashoffset = 1 - spent / 2; $('today').textContent = `${usd(spent)} of $2.00 today`; };
+  if (kit.still) n = 3; draw(); if (!kit.still) { let was = -1; kit.live($('buys'), t => { const k = Math.floor((t + .7) / 3.2); if (k === was) return; was = k; n = (k + 1) % 4 + 1; draw(t > .5); }); }
+
+  // the rules, and the till that reads them
+  const is = { limit: 2, stop: new Set(['drink']), frozen: false }, cart = {};
+  const sum = () => Object.entries(cart).reduce((s, [k, q]) => s + foods[k][1] * q, 0), say = (t, c = '') => { $('says').textContent = t; $('says').className = 'says ' + c; };
+  const rules = () => { $('limit').innerHTML = usd(is.limit) + ' <small>a day</small>'; $('slide').style.setProperty('--at', (is.limit - .5) / 4.5 * 100 + '%'); $('lasts').textContent = `A $20 top-up lasts at least ${Math.floor(20 / is.limit)} school days.`; $('slide').setAttribute('aria-valuetext', usd(is.limit) + ' a day');
+    $('rules').innerHTML = [`<span class="chip num">${usd(is.limit)} a day</span>`, ...[...is.stop].map(k => `<span class="chip no">No ${said[k]}</span>`), is.frozen ? '<span class="chip no">Card frozen</span>' : ''].join(''); };
+  const shelf = () => { for (const b of $('shelf').children) { b.querySelector('u')?.remove(); const q = cart[b.dataset.k]; if (q) b.insertAdjacentHTML('beforeend', `<u class="num">${q}</u>`); } $('sum').textContent = usd(sum()); };
+  for (const [k, [name, p]] of Object.entries(foods)) { const b = document.createElement('button'); b.dataset.k = k; b.innerHTML = `<img src="img/${k}.webp" alt="" width="200" height="104" loading="lazy">${name}<small class="num">${usd(p)}</small>`; b.onclick = () => { cart[k] = (cart[k] || 0) + 1; shelf(); say('Press Tap when Rudo is ready.'); }; $('shelf').append(b); }
+  $('pay').onclick = () => { const s = sum(), no = Object.keys(cart).find(k => is.stop.has(foods[k][2])); if (!s) return say('Press something on the shelf first.');
+    if (is.frozen) return say('This card is frozen. Ask Rudo to call home.', 'no'); if (no) { delete cart[no]; shelf(); return say(`Rudo can’t have ${said[foods[no][2]]}. Taken off the bill.`, 'no'); } if (s > is.limit + .001) return say(`That’s ${usd(s - is.limit)} over today’s limit. Press here to start again.`, 'no');
+    say(`Paid ${usd(s)}. There’s ${usd(is.limit - s)} left for today.`, 'yes'); for (const k in cart) delete cart[k]; shelf(); };
+  $('says').onclick = () => { if ($('says').classList.contains('no')) { for (const k in cart) delete cart[k]; shelf(); say('Press what Rudo wants.'); } };
+  $('slide').oninput = e => { is.limit = +e.target.value; rules(); }; $('frozen').onchange = e => { is.frozen = e.target.checked; rules(); };
+  for (const b of document.querySelectorAll('.stops input')) b.onchange = () => { b.checked ? is.stop.add(b.value) : is.stop.delete(b.value); rules(); };
+  rules(); shelf();
+});
+</script>
+</body>
+</html>

@@ -24,7 +24,7 @@ The numbers in this skill come from 140 posters that were studied one by one (`r
 
 ## How to work
 
-1. **Ask once, in one message, only what is missing:** what must happen after someone reads it, for whom, the facts (date, place, price, contact), where it will be seen, brand colours, fonts and logo, photos or posters they like. With nothing to go on, choose and say what was chosen. Never invent a price, a date, an offer or a customer's words.
+1. **Look for `brand.json`** in the project (`references/brand.md`): name, logo, colours, fonts and what may be claimed. Then ask once, in one message, only what is still missing: what must happen after someone reads it, for whom, the facts (date, place, price, contact), where it will be seen, brand colours, fonts and logo, photos or posters they like. With nothing to go on, choose and say what was chosen. Never invent a price, a date, an offer or a customer's words.
 2. **Write the message in one sentence, then three ideas** from three groups of `references/ideas.md`, one line each: headline, what is seen, why it belongs to this business. Drop the first that came; most people have seen it. Keep the one that still works with the logo covered.
 3. **Choose the layout** (`references/layouts.md`): where the subject stands, and which part stays empty for the headline.
 4. **Start:** `node scripts/poster.mjs new my-poster --size 4:5`, or `--from <example>`; `new` alone lists the examples. It makes `poster.html` and `picture/prompt.txt`.
@@ -71,6 +71,7 @@ The numbers in this skill come from 140 posters that were studied one by one (`r
 | `references/faults.md` | What spoils otherwise good posters, and the repair |
 | `references/library.md` | The studies, one line for each poster: a place to browse for the next idea |
 | `references/kit.md` | The page: units, classes, cards, screens, QR |
+| `references/brand.md` | `brand.json`, the one file that all skills take the brand from |
 | `examples/` | Eight finished posters with their prompts, to start from |
 
 Needs Node 20 and Playwright with Chromium. `node scripts/poster.mjs doctor` says what is missing.

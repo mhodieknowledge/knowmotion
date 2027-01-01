@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stride. Physiotherapy in Bulawayo</title>
+<meta name="description" content="Physiotherapy in Hillside, Bulawayo. An hour with one person, and a plan you can do at home.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M4 23L13 5h6l-9 18Z' fill='%230a7d78'/%3E%3Cpath d='M15 23l5-10h5l-5 10Z' fill='%2386c5c0'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/thandeka.webp" fetchpriority="high">
+<link rel="stylesheet" href="../../looks/base.css"><link rel="stylesheet" href="../../looks/studio.css">
+<script src="../../looks/kit.js" defer></script>
+<style>
+/* This company's own colours, over the look's. That is all it takes. */
+:root { --main: #0a736e; --main-2: #07524f; --mist: #86c5c0; --pale: #c6e5e2; --tint: #ecf6f5; --line: #cfe2e0; --line-2: #9dc0bd; --focus: #0a736e }
+.mark { width: 28px; height: 28px } .mark path + path { fill: var(--mist) } .mark path { fill: var(--main) }
+.hero { display: grid; gap: 24px 60px; padding-block: clamp(20px, 3vw, 44px) calc(var(--step) / 2) } @media (min-width: 980px) { .hero { grid-template-columns: 1.15fr 1fr; align-items: center } } .hero .lede { margin: 26px 0 32px } .acts { display: flex; flex-wrap: wrap; gap: 10px }
+/* the second line changes, in the same place, so nothing below it moves */
+.turn { display: block; height: 1.08em; overflow: clip; overflow-clip-margin: .12em; position: relative; color: var(--main); white-space: nowrap } .turn span { position: absolute; left: 0; top: 0; transition: translate .7s var(--settle), opacity .3s; translate: 0 105%; opacity: 0 } .turn .on { translate: 0 0; opacity: 1 } .turn .gone { translate: 0 -105% }
+.hero .stand { height: clamp(430px, 43vw, 600px); --rise: clamp(40px, 5vw, 76px) } .hero .note { left: clamp(-36px, -2vw, 14px); bottom: 30px; max-width: 250px } .hero .note b { display: block; font-size: 18px; font-weight: 660; letter-spacing: -.01em } .free { display: flex; align-items: center; gap: 9px; margin-top: 8px; font-size: 15px; font-weight: 580; color: var(--good) } .free::before { content: ''; width: 8px; height: 8px; border-radius: 9px; background: currentColor; margin-top: -.2em }
+@media (max-width: 980px) { .hero .note { left: 14px; bottom: 14px } }
+/* where does it hurt: the picture is the control */
+.hurt { display: grid; gap: 40px 64px } @media (min-width: 980px) { .hurt { grid-template-columns: 1.1fr 1fr; align-items: center } }
+.body { position: relative; aspect-ratio: .92; max-width: 620px; width: 100% } .body::before { content: ''; position: absolute; inset: 22% 0 0; border-radius: var(--shape); background: var(--tint) } .body img { position: absolute; left: 50%; bottom: 3%; height: 97%; width: auto; max-width: none; translate: -50% 0 } .body .spots { position: absolute; left: 50%; bottom: 3%; height: 97%; aspect-ratio: .8; translate: -50% 0 }
+.spots button { position: absolute; left: var(--x); top: var(--y); width: 48px; height: 48px; margin: -24px; display: grid; place-items: center } .spots button::before { content: ''; grid-area: 1/1; width: 20px; height: 20px; border-radius: 99px; background: var(--main); box-shadow: 0 0 0 4px #fff; transition: scale .5s var(--spring), background-color .2s } .spots button:hover::before { scale: 1.2 } .spots [aria-selected=true]::before { scale: 1.5; background: var(--ink) } .spots [aria-selected=true]::after { content: ''; grid-area: 1/1; width: 46px; height: 46px; border-radius: 99px; border: 2px solid var(--ink); animation: ring 1.8s ease-out infinite } @keyframes ring { from { scale: .7; opacity: 1 } to { scale: 1.7; opacity: 0 } }
+.says { display: grid } .says > * { grid-area: 1/1 } .says > [hidden] { display: grid; visibility: hidden } .says > div { display: grid; align-content: start; gap: 18px } .says dl { display: grid; margin-top: 10px } .says dl > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding-block: 16px 13px; border-top: 1px solid var(--line) } .says dt { font-weight: 620 } .says dd { color: var(--ink-2) }
+/* the first hour */
+.hour { display: grid; gap: 40px 80px; padding-block: clamp(64px, 9vw, 130px) } @media (min-width: 980px) { .hour { grid-template-columns: 1fr 1.25fr } .hour > :first-child { position: sticky; top: 130px; align-self: start } } .hour li { align-items: baseline } @media (min-width: 620px) { .hour ol.rows > li { grid-template-columns: 48px 1fr 90px } .hour li > span { text-align: right } } .hour li > span { color: var(--muted); font-size: 17px } @media (max-width: 619px) { .hour li > span { grid-column: 2 } } .hour li p { color: var(--ink-2); margin-top: 4px }
+.fees { display: grid; gap: 32px 80px } @media (min-width: 980px) { .fees { grid-template-columns: 1fr 1.25fr } } .fees .rows > * { grid-template-columns: 1fr auto; align-items: baseline } .fees .rows b { font-size: 26px; font-weight: 560; letter-spacing: -.03em } .fees .rows p { grid-column: 1 } .fees h2 + p { margin-top: 18px }
+.ask { padding: clamp(40px, 7vw, 104px) clamp(24px, 6vw, 88px); display: grid; gap: 30px; justify-items: start } .ask .picks { display: flex; flex-wrap: wrap; gap: 8px } .ask .pick[aria-pressed=false] { background: #fff }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: center } .foot p { max-width: 42em } .foot .ends { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="lines" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
+
+<header class="bar"><div class="wrap"><a class="brand" href="#main"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 23L13 5h6l-9 18Z"/><path d="M15 23l5-10h5l-5 10Z"/></svg>Stride</a>
+  <nav aria-label="Main"><a href="#hurt">Where it hurts</a><a href="#hour">Your first hour</a><a href="#fees">Fees</a></nav>
+  <div class="ends"><a class="call wide num" href="tel:+263770000000">077 000 0000</a><a class="btn sm press" href="#book">Book</a><button class="burger" data-open="drawer" aria-label="Open the menu"><svg class="ic"><use href="#lines"/></svg></button></div></div></header>
+<dialog class="drawer" id="drawer" aria-label="Menu"><button data-close aria-label="Close the menu"><svg class="ic"><use href="#x"/></svg></button><a href="#hurt">Where it hurts</a><a href="#hour">Your first hour</a><a href="#fees">Fees</a><a class="btn press" href="tel:+263770000000">Call 077 000 0000</a></dialog>
+
+<main id="main">
+  <section class="wrap hero">
+    <div><h1 class="h1"><span class="sr">Get back to running, dancing, lifting your children and sleeping through</span><span aria-hidden="true">Get back to<span class="turn" id="turn"><span class="on">running</span><span>Sunday football</span><span>the dance floor</span><span>sleeping through</span></span></span></h1>
+      <p class="lede">Physiotherapy in Hillside, Bulawayo. An hour with one person who has time for you, and three exercises you’ll really do.</p>
+      <div class="acts"><a class="btn press" href="#book">Book your first hour<svg class="ic"><use href="#next"/></svg></a><a class="btn soft press" href="#hurt">Show us where it hurts</a></div></div>
+    <div class="stand"><div class="who"><img src="img/thandeka.webp" width="1100" height="1375" alt="Thandeka, a physiotherapist, with an exercise band in her hand"></div><div class="note"><b>Thandeka Ndlovu</b><span class="small">Knees, hips and runners</span><p class="free">Free today at 15:30</p></div></div>
+  </section>
+
+  <section class="wrap sect" id="hurt"><div class="hurt">
+    <div class="body"><img src="img/stretch.webp" width="1200" height="1500" alt="A man of about fifty in a deep lunge, with a band stretched over his head" loading="lazy">
+      <div class="spots" role="tablist" aria-label="Where does it hurt?"><button role="tab" id="s1" aria-controls="p1" aria-selected="false" tabindex="-1" aria-label="Shoulder" style="--x:52%;--y:30%"></button><button role="tab" id="s2" aria-controls="p2" aria-selected="false" tabindex="-1" aria-label="Lower back" style="--x:49%;--y:51%"></button><button role="tab" id="s3" aria-controls="p3" aria-selected="true" aria-label="Knee" style="--x:87%;--y:62%"></button><button role="tab" id="s4" aria-controls="p4" aria-selected="false" tabindex="-1" aria-label="Ankle" style="--x:11%;--y:87%"></button></div></div>
+    <div data-arrive><h2 class="h2" style="margin-bottom:34px">Where does it hurt? <em>Press a spot</em></h2><div class="says">
+      <div role="tabpanel" id="p1" aria-labelledby="s1" hidden><h3 class="h3">Shoulder</h3><p class="lede">Sore when you reach up, or when you lie on it at night.</p><dl><div><dt>We start with</dt><dd>How far it goes, and what it does on the way</dd></div><div><dt>At home</dt><dd>Two band exercises and a better pillow</dd></div><div><dt>Most people</dt><dd>Come four to six times</dd></div></dl></div>
+      <div role="tabpanel" id="p2" aria-labelledby="s2" hidden><h3 class="h3">Lower back</h3><p class="lede">Stiff in the morning, or caught out by something you’ve lifted a hundred times.</p><dl><div><dt>We start with</dt><dd>How you bend, sit and get out of a car</dd></div><div><dt>At home</dt><dd>Walking, and one stretch done often</dd></div><div><dt>Most people</dt><dd>Come three to five times</dd></div></dl></div>
+      <div role="tabpanel" id="p3" aria-labelledby="s3"><h3 class="h3">Knee</h3><p class="lede">Worse on the stairs, and worse going down them than up.</p><dl><div><dt>We start with</dt><dd>Your hip and your foot, which the knee is stuck between</dd></div><div><dt>At home</dt><dd>Slow squats against a wall, every other day</dd></div><div><dt>Most people</dt><dd>Come four to eight times</dd></div></dl></div>
+      <div role="tabpanel" id="p4" aria-labelledby="s4" hidden><h3 class="h3">Ankle</h3><p class="lede">You rolled it once, and it has rolled more easily ever since.</p><dl><div><dt>We start with</dt><dd>Standing on one leg, eyes open, then shut</dd></div><div><dt>At home</dt><dd>Balancing while you brush your teeth</dd></div><div><dt>Most people</dt><dd>Come three to four times</dd></div></dl></div>
+    </div></div></div></section>
+
+  <section class="in-dark" id="hour"><div class="wrap hour"><div><h2 class="h2">Your first hour, <em>minute by minute</em></h2><p class="lede" style="margin-top:20px">Wear something you can move in. Bring any scans, but don’t worry if you have none.</p></div>
+    <ol class="rows" data-arrive-each><li><div><h3 class="h3">You talk</h3><p>When it began, what makes it worse, and what you want to do again.</p></div><span>10 minutes</span></li><li><div><h3 class="h3">We watch</h3><p>You walk, bend, reach and squat. It tells us more than a scan can.</p></div><span>15 minutes</span></li><li><div><h3 class="h3">Hands on</h3><p>We treat what we found, and you move again to see what changed.</p></div><span>25 minutes</span></li><li><div><h3 class="h3">Three exercises</h3><p>You do them here until they’re right, and get them on film.</p></div><span>10 minutes</span></li></ol></div></section>
+
+  <section class="wrap sect" id="fees" style="padding-block:var(--step)"><div class="fees"><div><h2 class="h2">What it costs</h2><p class="lede">Medical aid is welcome. We send the claim, and you pay any shortfall.</p></div>
+    <div class="rows"><div><h3 class="h3">First visit</h3><b class="num">$35</b><p class="small">60 minutes</p></div><div><h3 class="h3">Every visit after that</h3><b class="num">$25</b><p class="small">40 minutes</p></div><div><h3 class="h3">At your home</h3><b class="num">$45</b><p class="small">60 minutes, anywhere in Bulawayo</p></div></div></div></section>
+
+  <section class="wrap" id="book" style="padding-bottom:var(--step)"><div class="in-pale shape ask"><h2 class="h2">What would you like <em>to get back to?</em></h2><div class="picks" id="back"></div><a class="btn press" id="go" href="tel:+263770000000"></a></div></section>
+</main>
+<footer class="foot"><div class="wrap"><p class="small">An invented clinic, made to show the studio look of the frontend design skill. Nothing here is medical advice. Pictures made with an image model.</p><a class="ends small" href="#main">Back to the top</a></div></footer>
+
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const t = [...document.querySelectorAll('#turn > span')]; let i = 0, was = 0;
+  const show = k => { t[i].className = 'gone'; const old = t[i]; i = k; t[i].style.transition = 'none'; t[i].className = ''; t[i].offsetWidth; t[i].style.transition = ''; t[i].className = 'on'; setTimeout(() => { if (old !== t[i]) old.className = ''; }, 700); };
+  if (!kit.still) kit.live(document.getElementById('turn'), s => { const k = Math.floor(s / 2.8); if (k !== was) { was = k; show((i + 1) % t.length); } });
+  const go = document.getElementById('go'), box = document.getElementById('back'), say = v => { go.textContent = `Call us about ${v}`; };
+  for (const [name, v] of [['Running', 'running'], ['Football', 'football'], ['Picking up the children', 'lifting again'], ['A night’s sleep', 'sleep'], ['Just walking', 'walking']]) { const b = Object.assign(document.createElement('button'), { className: 'pick', textContent: name }); b.setAttribute('aria-pressed', v === 'running'); b.onclick = () => { for (const o of box.children) o.setAttribute('aria-pressed', o === b); say(v); }; box.append(b); } say('running');
+});
+</script>
+</body>
+</html>

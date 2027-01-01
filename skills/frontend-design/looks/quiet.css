@@ -1,0 +1,69 @@
+/* Quiet minimal. Almost white, one ink, hairlines in place of boxes, and the product as the only thing with colour.
+   Learned from how Stripe, Vercel, Resend and Cloudflare build their pages. */
+@font-face { font-family: Geist; src: url(fonts/geist.woff2) format('woff2'); font-weight: 100 900; font-display: swap }
+@font-face { font-family: 'Geist Mono'; src: url(fonts/geist-mono.woff2) format('woff2'); font-weight: 100 900; font-display: swap }
+@layer look {
+  :root, [data-theme='light'] {
+    --sans: Geist, system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+    --ground: #fafafa; --card: #fff; --tint: #f3f4f5;
+    --ink: #0c0d10; --ink-2: #3f434b; --muted: #666a73;
+    --line: #e6e7ea; --line-2: #cfd2d7;
+    --main: #0c0d10; --on-main: #fff; --main-2: #2c2f36;      /* the one filled button */
+    --spot: #ffc53d; --on-spot: #2b1d00;                       /* the brand's colour: one small place on each screen */
+    --link: #0a58d0; --focus: #0a58d0;
+    --good: #1a7f45; --good-bg: #e4f4ea; --bad: #c4271f; --bad-bg: #fdeceb; --warn: #8a5300; --warn-bg: #fdf1dc;
+    --r-ctl: 10px; --r-cell: 12px; --r-card: 16px;
+    --lift: 0 1px 2px rgb(12 13 16 / .05), 0 24px 48px -24px rgb(12 13 16 / .18);   /* only for what floats */
+  }
+  [data-theme='dark'] {
+    --ground: #0b0c0e; --card: #121316; --tint: #191b1f;
+    --ink: #f1f2f4; --ink-2: #c3c6cd; --muted: #969aa4;
+    --line: #23262b; --line-2: #383c44;
+    --main: #f1f2f4; --on-main: #0c0d10; --main-2: #fff;
+    --link: #7fb2ff; --focus: #7fb2ff;
+    --good: #5fd08d; --good-bg: #10301e; --bad: #ff8d85; --bad-bg: #3b1513; --warn: #f0b862; --warn-bg: #35250c;
+    --lift: 0 0 0 1px #23262b, 0 24px 48px -16px #000;
+  }
+  /* ---- words */
+  .h1 { font-size: clamp(40px, 6.6vw, 76px); line-height: 1; letter-spacing: -.055em; font-weight: 500 }
+  .h2 { font-size: clamp(29px, 4.1vw, 48px); line-height: 1.06; letter-spacing: -.045em; font-weight: 500 }
+  .h3 { font-size: 17px; line-height: 1.35; letter-spacing: -.015em; font-weight: 560 }
+  /* The promise in ink, the explanation going on in grey, as one paragraph */
+  .say { font-size: clamp(23px, 2.7vw, 34px); line-height: 1.2; letter-spacing: -.035em; font-weight: 480; color: var(--muted); max-width: 24em } .say b { font-weight: inherit; color: var(--ink) }
+  .lede { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; color: var(--ink-2); max-width: 34em }
+  .small { font-size: 14px; color: var(--muted) }
+  .code { font-family: var(--mono); font-size: 13.5px; line-height: 1.75; font-weight: 430 }
+  /* ---- what is pressed and typed in */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: var(--r-ctl); font-size: 15.5px; font-weight: 520; letter-spacing: -.01em; white-space: nowrap; background: var(--main); color: var(--on-main) } .btn:hover { background: var(--main-2) }
+  .btn.soft { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2) } .btn.soft:hover { background: var(--tint) }
+  .btn.sm { height: 36px; padding: 0 14px; font-size: 14px; border-radius: 8px } @media (pointer: coarse) { .btn.sm { height: 44px } }
+  .more { display: inline-flex; align-items: center; gap: 6px; font-weight: 520; color: var(--ink) } .more .ic { width: 16px; height: 16px; transition: translate .35s var(--quick) } .more:hover .ic { translate: 3px 0 }
+  .field { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--r-ctl); background: var(--card) } .field::placeholder { color: var(--muted) }
+  .state { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--ink-2) } .state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--good)) }
+  /* ---- the bar: wall to wall, frosted, a hairline under it */
+  .bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ground) 82%, transparent); backdrop-filter: blur(14px) saturate(1.6); border-bottom: 1px solid var(--line) }
+  .bar .wrap { display: flex; align-items: center; gap: 28px; height: 62px }
+  .bar nav { display: flex; gap: 4px; font-size: 14.5px; color: var(--ink-2) } .bar nav a { padding: 8px 12px; border-radius: 8px } .bar nav a:hover { color: var(--ink); background: var(--tint) }
+  .bar .ends { margin-left: auto; display: flex; align-items: center; gap: 8px }
+  .brand { display: inline-flex; min-height: 44px; align-items: center; gap: 9px; font-size: 18px; font-weight: 600; letter-spacing: -.035em }
+  .burger { display: none; width: 44px; height: 44px; margin-right: -10px; place-items: center }
+  @media (max-width: 860px) { .bar nav, .bar .ends .wide { display: none } .burger { display: grid } }
+  /* the menu on a phone: a drawer from the side */
+  .drawer { position: fixed; inset: 0 0 0 auto; width: min(340px, 88vw); height: 100dvh; max-height: none; margin: 0 0 0 auto; background: var(--card); padding: 14px 20px 24px; translate: 100% 0; transition: translate .45s var(--settle), display .45s allow-discrete, overlay .45s allow-discrete }
+  .drawer[open] { translate: 0 0; display: flex; flex-direction: column; gap: 4px } @starting-style { .drawer[open] { translate: 100% 0 } } .drawer::backdrop { background: rgb(12 13 16 / .32) }
+  .drawer a:not(.btn) { padding: 13px 4px; font-size: 18px; font-weight: 500; letter-spacing: -.02em; border-bottom: 1px solid var(--line) } .drawer .btn { margin-top: 14px } .drawer [data-close] { align-self: flex-end; width: 44px; height: 44px; display: grid; place-items: center; margin-right: -10px }
+  /* ---- how things are held together: two lines down the page, a little outside the words, and grids made of hairlines that reach them */
+  .held { position: relative; --in: 32px } .held::before { content: ''; position: absolute; inset: 0 calc(var(--out) - var(--in)); border-inline: 1px solid var(--line); pointer-events: none }
+  .sect { padding-block: calc(var(--step) / 2) } .rule { border-top: 1px solid var(--line) }
+  .grid { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); margin-inline: calc(1px - var(--in)) } .grid > * { background: var(--ground); padding: clamp(24px, 2.6vw, 32px) }
+  @media (max-width: 1300px) { .held::before { display: none } .grid { border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; margin-inline: 0 } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card) }
+  .window { background: var(--card); border: 1px solid var(--line-2); border-radius: var(--r-card); box-shadow: var(--lift); overflow: hidden }
+  /* ---- questions: the heading on the left, the answers on the right */
+  .ask { display: grid; gap: 28px 64px } @media (min-width: 900px) { .ask { grid-template-columns: 1fr 1.5fr } }
+  .ask details { border-top: 1px solid var(--line) } .ask details:last-child { border-bottom: 1px solid var(--line) } .ask summary { display: flex; justify-content: space-between; gap: 20px; padding: 19px 0; font-size: 17px; font-weight: 520; letter-spacing: -.015em } .ask details p { padding: 0 40px 22px 0; color: var(--ink-2); max-width: 38em }
+  .ask summary .ic { margin-top: 3px; color: var(--muted); transition: rotate .4s var(--settle) } .ask [open] summary .ic { rotate: 45deg }
+  .foot { border-top: 1px solid var(--line); padding-block: 56px 40px; font-size: 14.5px } .foot li a { color: var(--ink-2) } .foot li a:hover { color: var(--ink) }
+  /* ---- the last word: the one place where the brand's colour may fill the screen */
+  .flood { background: var(--spot); color: var(--on-spot); overflow: clip } .flood .btn { background: var(--on-spot); color: #fff }
+}

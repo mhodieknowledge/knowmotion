@@ -26,6 +26,8 @@ A cue list is a small file. Times are seconds, `heard` holds `[time, effect, gai
 
 `bed`, `say` (spoken lines; music and effects then duck under them) and `rest` (silence) may be left out. `drop` is the biggest moment: the bed stops for a breath before it and comes back with the full band on it. `end` is the second of the last chord, usually the name.
 
+If the project has a `brand.json` (`references/brand.md`), its `sound` line gives the notes and the feel to keep to.
+
 `studio.py board sounds.html` makes one page on which every effect and bed plays at a click, with the line to copy. Give it to the user when they want to choose by ear.
 
 ## What good ones do

@@ -1,17 +1,24 @@
 # Knowmotion
 
-Free, open source design skills for coding agents such as Claude Code, Codex and Cursor. Install one, or all of them, and ask for a poster or a soundtrack in plain words.
+Free, open source design skills for coding agents such as Claude Code, Codex and Cursor. Install one, or all of them, and ask for a website, a poster or a soundtrack in plain words.
 
 ![Eight posters made with the graphic design skill](assets/posters.webp)
 
 *Made with `graphic-design`: an image maker makes the picture, and everything you read is real type set on top. Flame & Bun, Daybreak Solar, Makers' Night and Mukando Circle are invented. Each poster, with its prompt, is in [`examples`](skills/graphic-design/examples).*
 
+![Four pages made with the frontend design skill](assets/pages.webp)
+
+*Made with `frontend-design`, one page in each of its four looks: [Cronbird](skills/frontend-design/examples/cronbird), [Tuck](skills/frontend-design/examples/tuck), [Choto](skills/frontend-design/examples/choto) and [Stride](skills/frontend-design/examples/stride), all invented. Download the repo and open their `index.html`: the boards, tills and menus work.*
+
 | Skill | What it makes |
 |---|---|
+| [`frontend-design`](skills/frontend-design/SKILL.md) | Websites, landing pages, dashboards and app screens in one of four complete looks, checked in a real browser for overlaps, contrast, thumb sizes and the habits that make pages look generated |
 | [`graphic-design`](skills/graphic-design/SKILL.md) | Posters, flyers, social posts and adverts: a photoreal picture from an image maker, with live type, message cards, real screens and your logo set on top |
 | [`sound-effects`](skills/sound-effects/SKILL.md) | 49 sound effects, six music beds and a mixer, all worked out in code; gives a silent video its sound |
 
-On the way: `motion-design`, `promo-video`, `screen-guide` and `frontend-design`.
+On the way: `motion-design`, `promo-video` and `screen-guide`.
+
+**One brand file for all of them.** The skills read and write [`brand.json`](shared/brand/brand.md) in your project: name, logo, colours, fonts, words, sound and what may be claimed. Say it once, and the page, the poster and the film belong together.
 
 ## Install
 
@@ -19,23 +26,24 @@ Any agent that reads skills (Claude Code, Codex, Cursor and others):
 
 ```bash
 npx skills add mhodieknowledge/knowmotion                          # choose from the list
-npx skills add mhodieknowledge/knowmotion --skill graphic-design   # only one
+npx skills add mhodieknowledge/knowmotion --skill frontend-design   # only one
 ```
 
 As a Claude Code plugin:
 
 ```
 /plugin marketplace add mhodieknowledge/knowmotion
-/plugin install graphic-design@knowmotion
+/plugin install frontend-design@knowmotion
 /plugin install everything@knowmotion
 ```
 
-Then ask: "Make a poster for our opening night, 12 March, free entry", or "Give this screen recording music and sound effects".
+Then ask: "Make a landing page for my barber shop in Mutare", "Make a poster for our opening night, 12 March, free entry", or "Give this screen recording music and sound effects".
 
 ## What the skills need
 
 | Skill | Needs | Check |
 |---|---|---|
+| `frontend-design` | Node 20 with Playwright and its Chromium, for the checker; an image maker for photographs (optional) | `node scripts/check.mjs doctor` |
 | `graphic-design` | Node 20 with Playwright and its Chromium; an image maker such as ChatGPT, connected or opened by you | `node scripts/poster.mjs doctor` |
 | `sound-effects` | Python 3.9 with numpy, scipy and soundfile; ffmpeg; a sound font for fuller instruments (optional) | `python3 scripts/studio.py doctor` |
 
@@ -49,6 +57,6 @@ To report something unsafe, see [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-[MIT](LICENSE), © Kuzikode Intelligent Technologies. Use it for your own work and for clients, paid or not. The fonts in `skills/graphic-design/fonts` are under the SIL Open Font License (`OFL.txt` beside them).
+[MIT](LICENSE), © Kuzikode Intelligent Technologies. Use it for your own work and for clients, paid or not. The fonts are under the SIL Open Font License, with its text beside them (`OFL.txt`). The pictures in the examples were made with an image model for this repo.
 
 Made by the makers of [Palsa](https://palsa.co.zw).

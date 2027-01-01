@@ -38,7 +38,7 @@ for (const d of names) {
   if (name !== d) faults.push(`skills/${d}: its name is "${name}"`);
   if (!description || description.length > 1024) faults.push(`skills/${d}: description has ${description.length} characters (1 to 1024)`);
   if (text.split('\n').length > 500) faults.push(`skills/${d}: SKILL.md is longer than 500 lines`);
-  for (const [, file] of text.matchAll(/`((?:references|scripts|examples|fonts)\/[\w./-]+\.\w+)`/g)) if (!existsSync(at('skills', d, file))) faults.push(`skills/${d}: SKILL.md names ${file}, which is not there`);
+  for (const [, file] of text.matchAll(/`((?:references|scripts|examples|fonts|looks)\/[\w./-]+\.\w+)`/g)) if (!existsSync(at('skills', d, file))) faults.push(`skills/${d}: SKILL.md names ${file}, which is not there`);
   for (const f of files(at('skills', d))) if (/\.(md|py|m?js|json|html|css|sh)$/.test(f)) {
     const t = readFileSync(f, 'utf8'), rel = f.slice(root.length + 1);
     if (/\/home\/|\/tmp\/claude|\/Users\//.test(t)) faults.push(`${rel}: a path of one computer`);

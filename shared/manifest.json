@@ -1,8 +1,14 @@
 {
-  "sound/sound.py":   ["sound-effects/scripts"],
-  "sound/sfx.py":     ["sound-effects/scripts"],
-  "sound/beds.py":    ["sound-effects/scripts"],
-  "sound/balance.py": ["sound-effects/scripts"],
-  "sound/studio.py":  ["sound-effects/scripts"],
-  "sound/board.html": ["sound-effects/scripts"]
+  "sound/sound.py":         ["sound-effects/scripts"],
+  "sound/sfx.py":           ["sound-effects/scripts"],
+  "sound/beds.py":          ["sound-effects/scripts"],
+  "sound/balance.py":       ["sound-effects/scripts"],
+  "sound/studio.py":        ["sound-effects/scripts"],
+  "sound/board.html":       ["sound-effects/scripts"],
+  "brand/brand.md":         ["frontend-design/references", "graphic-design/references", "sound-effects/references"],
+  "fonts/geist.woff2":      ["frontend-design/looks/fonts"],
+  "fonts/geist-mono.woff2": ["frontend-design/looks/fonts"],
+  "fonts/jakarta.woff2":    ["frontend-design/looks/fonts", "graphic-design/fonts"],
+  "fonts/bricolage.woff2":  ["frontend-design/looks/fonts", "graphic-design/fonts"],
+  "fonts/overpass.woff2":   ["frontend-design/looks/fonts", "graphic-design/fonts"]
 }

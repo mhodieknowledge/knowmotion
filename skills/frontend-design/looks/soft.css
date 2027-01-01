@@ -1,0 +1,57 @@
+/* Soft and round. Pale ground, full corners, one thin rim in place of shadows, and big calm cards in a few glad colours.
+   Everything that moves has a spring in it. Learned from Palsa. */
+@font-face { font-family: Jakarta; src: url(fonts/jakarta.woff2) format('woff2'); font-weight: 200 800; font-display: swap }
+@layer look {
+  :root, [data-theme='light'] {
+    --sans: Jakarta, system-ui, sans-serif;
+    --ground: #f4f4fb; --card: #fff; --tint: #ebebf5;
+    --ink: #17143a; --ink-2: #454266; --muted: #676482;
+    --line: rgb(23 20 58 / .1); --line-2: rgb(23 20 58 / .2);
+    --main: #17143a; --on-main: #fff; --main-2: #2e2a5c;
+    /* The glad colours. Each is a ground that ink can be read on. Two or three on one screen, never all of them. */
+    --butter: #ffd95a; --sky: #c4e1ff; --mint: #bdeed3; --coral: #ffb09c; --lilac: #dfd8ff;
+    --night: #17143a; --on-night: #f4f3ff; --night-2: #262257;     /* one dark panel on a page, for what matters most */
+    --focus: #3a64e8; --good: #0f7a4a; --good-bg: #daf5e6; --bad: #c22a3c; --bad-bg: #fde5e8; --warn: #8c5600; --warn-bg: #fff0cf;
+    --r-ctl: 999px; --r-cell: 20px; --r-card: clamp(26px, 2.6vw, 34px); --r-stage: clamp(30px, 3.6vw, 48px);
+    --rim: 0 0 0 1px var(--line);
+  }
+  /* ---- words */
+  .h1 { font-size: clamp(42px, 6.3vw, 82px); line-height: 1.01; letter-spacing: -.045em; word-spacing: .07em; font-weight: 640 }
+  .h2 { font-size: clamp(32px, 4.3vw, 54px); line-height: 1.06; letter-spacing: -.038em; word-spacing: .07em; font-weight: 600 }
+  .h3 { font-size: clamp(21px, 2vw, 26px); line-height: 1.18; letter-spacing: -.022em; word-spacing: .05em; font-weight: 620 }
+  .lede { font-size: clamp(17px, 1.45vw, 19px); line-height: 1.52; color: var(--ink-2); max-width: 33em }
+  .small { font-size: 14px; color: var(--muted) }
+  .head { display: grid; justify-items: center; text-align: center; gap: 16px; margin-bottom: clamp(32px, 4vw, 56px) } .head .h2 { max-width: 15em } .head .lede { max-width: 30em }
+  .sect { padding-block: calc(var(--step) / 2) }
+  /* ---- what is pressed and typed in */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 52px; padding: 0 24px; border-radius: 999px; font-size: 16px; font-weight: 620; letter-spacing: -.01em; word-spacing: .05em; white-space: nowrap; background: var(--main); color: var(--on-main) } .btn:hover { background: var(--main-2) }
+  .btn.soft { background: var(--card); color: var(--ink); box-shadow: inset var(--rim) } .btn.soft:hover { background: var(--tint) }
+  .btn.sm { height: 42px; padding: 0 18px; font-size: 15px } @media (pointer: coarse) { .btn.sm { height: 44px } } .btn.round { width: 52px; padding: 0 }
+  .field { width: 100%; height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2) } .field::placeholder { color: var(--muted) }
+  .chip { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--card); letter-spacing: -.01em }
+  /* a switch, and a slider with a thumb worth holding: <label class="switch"><input type="checkbox" role="switch">…</label> */
+  .switch { display: flex; align-items: center; gap: 14px; cursor: pointer; min-height: 44px } .switch input { appearance: none; flex: none; width: 52px; height: 32px; border-radius: 99px; background: rgb(23 20 58 / .2); position: relative; margin: 0; cursor: pointer; transition: background-color .25s } .switch input::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 99px; background: #fff; transition: translate .5s var(--spring), width .2s } .switch input:checked { background: var(--ink) } .switch input:checked::after { translate: 20px 0 } .switch input:active::after { width: 30px } .switch input:checked:active::after { translate: 14px 0 }
+  .slide { appearance: none; width: 100%; height: 44px; background: none; cursor: grab; --at: 50% } .slide:active { cursor: grabbing }
+  .slide::-webkit-slider-runnable-track { height: 16px; border-radius: 99px; background: linear-gradient(90deg, var(--ink) var(--at), rgb(23 20 58 / .14) var(--at)) } .slide::-moz-range-track { height: 16px; border-radius: 99px; background: linear-gradient(90deg, var(--ink) var(--at), rgb(23 20 58 / .14) var(--at)) }
+  .slide::-webkit-slider-thumb { appearance: none; width: 40px; height: 40px; margin-top: -12px; border-radius: 99px; background: #fff; border: 0; box-shadow: 0 0 0 1px rgb(23 20 58 / .12), 0 6px 14px -4px rgb(23 20 58 / .4); transition: scale .4s var(--spring) } .slide:active::-webkit-slider-thumb { scale: 1.14 } .slide::-moz-range-thumb { width: 40px; height: 40px; border: 0; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px rgb(23 20 58 / .12), 0 6px 14px -4px rgb(23 20 58 / .4) }
+  /* ---- the bar: a pill of its own, floating over the page */
+  .bar { position: sticky; top: 12px; z-index: 20; padding-inline: var(--gut); pointer-events: none } .bar > div { pointer-events: auto; display: flex; align-items: center; gap: 10px; max-width: 980px; height: 60px; margin-inline: auto; padding: 0 9px 0 20px; border-radius: 999px; background: rgb(255 255 255 / .86); backdrop-filter: blur(18px) saturate(1.7); box-shadow: var(--rim) }
+  .bar nav { display: flex; margin-inline: auto; font-size: 15px; font-weight: 560 } .bar nav a { padding: 9px 15px; border-radius: 99px; transition: background-color .2s } .bar nav a:hover { background: var(--tint) } .bar .ends { display: flex; align-items: center; gap: 6px }
+  .brand { display: inline-flex; min-height: 44px; align-items: center; gap: 9px; font-size: 20px; font-weight: 700; letter-spacing: -.045em }
+  .burger { display: none; width: 44px; height: 44px; border-radius: 99px; place-items: center }
+  @media (max-width: 860px) { .bar nav, .bar .wide { display: none } .bar .ends { margin-left: auto } .burger { display: grid } }
+  /* the menu on a phone: a sheet of its own at the side, with room around it */
+  .drawer { position: fixed; inset: 10px 10px 10px auto; width: min(340px, 86vw); height: auto; max-height: none; margin: 0 0 0 auto; border-radius: var(--r-card); background: var(--card); padding: 12px 20px 20px; translate: 110% 0; transition: translate .5s var(--settle), display .5s allow-discrete, overlay .5s allow-discrete }
+  .drawer[open] { translate: 0 0; display: flex; flex-direction: column } @starting-style { .drawer[open] { translate: 110% 0 } } .drawer::backdrop { background: rgb(23 20 58 / .34) }
+  .drawer a:not(.btn) { padding: 13px 6px; font-size: 21px; font-weight: 620; letter-spacing: -.035em } .drawer .btn { margin-top: 10px } .drawer .btn:first-of-type { margin-top: auto } .drawer [data-close] { align-self: flex-end; width: 44px; height: 44px; margin-right: -8px; display: grid; place-items: center }
+  /* ---- cards. A stage is as wide as the screen, a card lies in a grid, and a card never lies in a card */
+  .stage { margin-inline: 10px; border-radius: var(--r-stage); overflow: clip; position: relative } .card { border-radius: var(--r-card); padding: clamp(22px, 2.5vw, 34px); background: var(--card); position: relative; overflow: clip } .card.plain { box-shadow: var(--rim) }
+  .in-butter { background: var(--butter) } .in-sky { background: var(--sky) } .in-mint { background: var(--mint) } .in-coral { background: var(--coral) } .in-lilac { background: var(--lilac) } .in-night { background: var(--night); color: var(--on-night) } .in-night .lede, .in-night .small { color: #b9b5dd } :is(.in-butter, .in-sky, .in-mint, .in-coral, .in-lilac) :is(.lede, .small) { color: var(--ink); opacity: .82 }
+  .bento { display: grid; gap: 10px; grid-template-columns: repeat(6, 1fr) } .bento > * { grid-column: span 6 } @media (min-width: 860px) { .bento > * { grid-column: span 2 } .bento > .half { grid-column: span 3 } .bento > .most { grid-column: span 4 } .bento > .all { grid-column: span 6 } }
+  /* something small that lies on top of something large, and lands a moment after it */
+  .lies { position: absolute; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px rgb(23 20 58 / .06), 0 18px 40px -18px rgb(23 20 58 / .4) } [data-arrive='in'] .lies { animation: land .7s var(--spring) .4s backwards } @keyframes land { from { opacity: 0; scale: .7; translate: 0 24px } }
+  /* ---- questions: one card each, that grows */
+  .ask { max-width: 820px; margin-inline: auto; display: grid; gap: 8px } .ask details { background: var(--card); border-radius: 26px; box-shadow: var(--rim) } .ask summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 16px 20px 26px; font-size: 18px; font-weight: 620; letter-spacing: -.025em } .ask summary .ic { box-sizing: content-box; width: 18px; height: 18px; padding: 9px; border-radius: 99px; background: var(--tint); transition: rotate .5s var(--spring) } .ask [open] summary .ic { rotate: 45deg } .ask details p { padding: 0 70px 24px 26px; color: var(--ink-2) }
+  @supports (interpolate-size: allow-keywords) { .ask details { interpolate-size: allow-keywords } .ask details::details-content { block-size: 0; overflow: clip; transition: block-size .5s var(--settle), content-visibility .5s allow-discrete } .ask details[open]::details-content { block-size: auto } }
+  .foot { padding: 64px 0 36px; font-size: 15px } .foot li a { color: var(--ink-2); font-weight: 520 } .foot li a:hover { color: var(--ink) }
+}

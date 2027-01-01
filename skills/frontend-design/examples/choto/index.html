@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choto. Everything here has met the fire</title>
+<meta name="description" content="A small restaurant in Harare that cooks over wood and nothing else. Open Tuesday to Saturday, from six.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1 4 6 6.500 6 12a6 6 0 0 1-12 0c0-2.600 1.300-4 2.300-5.300C9 11 10 12 11 12c0-4-.6-7 1-10Z' fill='%23ff8038'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/hearth.webp" fetchpriority="high">
+<link rel="stylesheet" href="../../looks/base.css"><link rel="stylesheet" href="../../looks/dark.css">
+<script src="../../looks/kit.js" defer></script>
+<style>
+.flame { width: 22px; height: 22px; fill: var(--main) }
+.hero { height: calc(100svh - 16px); min-height: 600px; max-height: 1000px; display: flex; align-items: flex-end; --shade: linear-gradient(90deg, rgb(8 5 3 / .55), transparent 58%), linear-gradient(0deg, rgb(8 5 3 / .7), transparent 46%) } .hero > img { object-position: 72% 50% } .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 } .hero .wrap { padding-bottom: clamp(30px, 5vw, 64px) } .hero .lede { margin: 24px 0 30px; max-width: 26em; color: var(--ink) }
+.notch p { display: flex; align-items: center; gap: 14px; height: 54px; padding: 0 16px 0 2px; font-weight: 560 } .notch p::before { content: ''; width: 9px; height: 9px; border-radius: 9px; background: var(--main); box-shadow: 0 0 0 5px rgb(255 128 56 / .22) }
+@media (max-width: 860px) { .hero { min-height: 560px; max-height: 860px; --shade: linear-gradient(0deg, rgb(8 5 3 / .94) 18%, rgb(8 5 3 / .5) 46%, transparent 72%) } .hero .wrap { padding-bottom: 92px } .hero > img { object-position: 81% 50% } }
+/* the words catch light as they are read */
+.say { max-width: 21em } .say span { opacity: .26; transition: opacity .35s linear } .say span.lit { opacity: 1 } .say b { font-weight: inherit; color: var(--main) }
+/* the menu, in order of how near the fire each thing is cooked */
+.carte { display: grid; gap: 40px 90px } @media (min-width: 960px) { .carte { grid-template-columns: .82fr 1.3fr } .carte > :first-child { position: sticky; top: 110px; align-self: start } }
+.heat { display: flex; align-items: baseline; gap: 16px; margin: 64px 0 8px } .heat:first-child { margin-top: 0 } .heat h3 { color: hsl(23 100% var(--l, 61%)) } .heat span { font-size: 14.5px; color: var(--muted) }
+.dish { display: grid; grid-template-columns: 1fr auto; gap: 3px 24px; align-items: baseline } .dish b { font-size: clamp(19px, 1.7vw, 22px); font-weight: 560; letter-spacing: -.02em } .dish .num { font-size: 18px; font-weight: 520 } .dish p { grid-column: 1; color: var(--muted); font-size: 15.5px } .lines .dish { transition: padding-left .5s var(--settle), border-color .3s } @media (hover: hover) { .lines .dish:hover { padding-left: 14px; border-top-color: var(--main) } }
+/* one plate, as large as the screen */
+.plate { height: clamp(560px, 62vw, 860px); --shade: linear-gradient(90deg, rgb(8 5 3 / .2) 30%, #0b0705 76%); display: flex; align-items: center; background: #0b0705 } .plate > img { width: 62%; right: auto; object-position: 50% 74%; mask: linear-gradient(90deg, #000 62%, transparent) } .plate .words { margin-left: auto; width: min(560px, 52%); display: grid; gap: 22px } .plate dl { display: flex; gap: 34px } .plate dt { font-size: 14.5px; color: var(--muted) } .plate dd { font-family: var(--loud); font-size: 30px; font-weight: 680; letter-spacing: -.04em }
+@media (max-width: 860px) { .plate { height: auto; padding: 88vw 0 34px; --shade: linear-gradient(180deg, transparent 50vw, #0b0705 92vw) } .plate > img { width: 100%; height: 104vw; object-position: 50% 90%; mask: none } .plate .words { width: 100%; margin: 0 } }
+/* the table */
+.table { display: grid; gap: 8px; margin-inline: 8px } .table figure { position: relative; border-radius: var(--r-stage); overflow: clip; min-height: 420px } .table figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30% } .table form { border-radius: var(--r-stage); padding: clamp(24px, 4vw, 60px); display: grid; gap: 30px; align-content: center } @media (min-width: 960px) { .table { grid-template-columns: 1fr 1fr } .table form { min-height: 760px } }
+fieldset { border: 0; padding: 0; min-width: 0 } legend { padding: 0; margin-bottom: 12px; font-weight: 600 } .picks { display: flex; flex-wrap: wrap; gap: 7px } .pale .pick:hover { background: #dacbb8 } .pale .pick[aria-pressed=true] { background: var(--on-pale); color: var(--pale) } .pale .btn { background: var(--main); color: var(--on-main); height: 60px; font-size: 17px; white-space: normal } .note { min-height: 24px; color: var(--ink-2) }
+.find { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px } .find h3 { margin-bottom: 10px } .find p { color: var(--ink-2) } @media (max-width: 760px) { .find { grid-template-columns: 1fr } }
+.foot { overflow: clip } .foot p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid var(--line); padding-top: 22px } .foot b { display: block; font-family: var(--loud); font-size: 37vw; line-height: .7; font-weight: 800; letter-spacing: -.075em; text-align: center; margin: 8vw 0 -3.5vw -.06em; background: linear-gradient(0deg, #ffb26b, #ff6a1c 34%, #5b1c05 78%, #1a0b05); background-clip: text; -webkit-background-clip: text; color: transparent; padding-top: .1em }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6.500 6 12a6 6 0 0 1-12 0c0-2.600 1.300-4 2.300-5.300C9 11 10 12 11 12c0-4-.6-7 1-10Z"/></symbol><symbol id="lines" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
+
+<header class="bar"><div><a class="brand" href="#main"><svg class="flame"><use href="#flame"/></svg>Choto</a>
+  <nav aria-label="Main"><a href="#fire">The fire</a><a href="#menu">Menu</a><a href="#find">Find us</a></nav>
+  <div class="ends"><a class="btn sm pale press" href="#table">Book a table</a><button class="burger" data-open="drawer" aria-label="Open the menu"><svg class="ic"><use href="#lines"/></svg></button></div></div></header>
+<dialog class="drawer" id="drawer" aria-label="Menu"><button data-close aria-label="Close the menu"><svg class="ic"><use href="#x"/></svg></button><a href="#fire">The fire</a><a href="#menu">Menu</a><a href="#find">Find us</a><a class="btn press" href="#table">Book a table</a></dialog>
+
+<main id="main">
+  <section class="stage hero"><img src="img/hearth.webp" width="2200" height="1238" alt="A cook turns a rib of beef over a wood fire"><canvas aria-hidden="true"></canvas>
+    <div class="wrap"><h1 class="h1">Everything here<br><em>has met the fire</em></h1><p class="lede">A small restaurant in Harare that cooks over wood, and over nothing else.</p><a class="btn press" href="#menu">See tonight’s menu</a></div>
+    <div class="notch"><p>Open tonight until 22:30</p></div>
+  </section>
+
+  <section class="wrap sect" id="fire" style="padding-block:var(--step)"><p class="say">We light it at two in the afternoon, with msasa and a little mopane. By six there is a bed of coals <b>as deep as your hand.</b> There is no gas in the building, so if the fire goes out, we go home.</p></section>
+
+  <section class="wrap sect" id="menu"><div class="carte">
+    <div><h2 class="h2">In order of heat</h2><p class="lede" style="margin-top:20px">The first things on the menu were lying in the coals. The last have only been near them.</p></div>
+    <div>
+      <div class="heat" style="--l:56%"><h3 class="h3">In the coals</h3><span>about 600 °C</span></div>
+      <div class="lines"><div class="dish"><b>Sweet potato</b><span class="num">$6</span><p>Burnt black, split, with soured milk and wild honey</p></div><div class="dish"><b>Whole aubergine</b><span class="num">$7</span><p>Peanut, lemon, and its own smoke</p></div></div>
+      <div class="heat" style="--l:62%"><h3 class="h3">Over the flame</h3><span>about 350 °C</span></div>
+      <div class="lines"><div class="dish"><b>Ribeye for two</b><span class="num">$38</span><p>500 g on the bone, sweetcorn, green sauce</p></div><div class="dish"><b>Kariba bream</b><span class="num">$19</span><p>Whole, in a cage of green reeds</p></div><div class="dish"><b>Half a road runner</b><span class="num">$17</span><p>Village chicken, chilli, sadza from the same fire</p></div></div>
+      <div class="heat" style="--l:72%"><h3 class="h3">In the smoke</h3><span>about 90 °C, all day</span></div>
+      <div class="lines"><div class="dish"><b>Goat shoulder</b><span class="num">$21</span><p>Nine hours, wild rosemary, pickled onion</p></div><div class="dish"><b>Smoked cream</b><span class="num">$8</span><p>Baobab, burnt sugar, sea salt</p></div></div>
+    </div>
+  </div></section>
+
+  <section class="stage plate"><img src="img/ribeye.webp" width="1300" height="1625" alt="Sliced ribeye with charred sweetcorn and green sauce" loading="lazy">
+    <div class="wrap"><div class="words" data-arrive><h2 class="h2">Six minutes a side. <em>Ten to rest</em></h2><p class="lede">The ribeye comes from one farm outside Chegutu. We buy the whole animal, so some nights there is none. Ask when you book and we’ll keep you one.</p><dl><div><dt>Weight</dt><dd>500 g</dd></div><div><dt>Aged</dt><dd>28 days</dd></div><div><dt>For two</dt><dd>$38</dd></div></dl></div></div>
+  </section>
+
+  <section class="table" id="table" style="margin-top:8px">
+    <figure><img src="img/table.webp" width="1200" height="1500" alt="Four friends laughing round a table with the fire behind them" loading="lazy"></figure>
+    <form class="pale" novalidate><h2 class="h2">Keep me a seat near the fire</h2>
+      <fieldset><legend>How many of you?</legend><div class="picks" data-of="people"></div></fieldset>
+      <fieldset><legend>Which night?</legend><div class="picks" data-of="day"></div></fieldset>
+      <fieldset><legend>What time?</legend><div class="picks" data-of="time"></div></fieldset>
+      <div><button class="btn press" style="width:100%"></button><p class="note small" role="status" style="margin-top:12px"></p></div>
+    </form>
+  </section>
+
+  <section class="wrap sect" id="find" style="padding-block:var(--step)"><div class="find"><div><h3 class="h3">When</h3><p>Tuesday to Saturday<br>18:00 to 22:30</p></div><div><h3 class="h3">Where</h3><p>12 Example Lane, Harare<br>Park in the yard behind us</p></div><div><h3 class="h3">Talk to us</h3><p>+263 77 000 0000<br>fire@choto.example</p></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><p class="small"><span>An invented restaurant, made to show the dark look of the frontend design skill.</span><span>Pictures made with an image model.</span></p></div><b aria-hidden="true">Choto</b></footer>
+
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const $ = q => document.querySelector(q), bar = $('.bar');
+  // the bar gets a ground once the page has moved
+  new IntersectionObserver(([e]) => bar.classList.toggle('moved', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe(Object.assign($('.hero').appendChild(document.createElement('i')), { style: 'position:absolute;top:0;width:1px;height:130px' }));
+
+  // sparks that leave the real fire in the picture and go out on their way up
+  const c = $('canvas'), g = c.getContext('2d'), N = 46; let W, H;
+  new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }).observe(c);
+  const r = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+  kit.live(c, t => { if (!W) return; g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < N; i++) { const life = 3.2 + 4 * r(i), a = (t + 20 * r(i + 99)) / life, k = a % 1, n = i + Math.floor(a) * 57, x = W * (.84 + .15 * r(n)) - W * .2 * k * r(n + 3) + Math.sin(t * 1.7 + i) * 16 * k, y = H * (.86 - (.5 + .45 * r(n + 5)) * k ** .8);
+      g.globalAlpha = (1 - k) ** 1.5 * (.55 + .45 * Math.sin(t * 9 + i * 4)); g.fillStyle = k < .3 ? '#ffd9a0' : '#ff7a2a'; g.beginPath(); g.arc(x, y, (1 - k * .6) * (.8 + 1.5 * r(n + 7)), 0, 7); g.fill(); } });
+
+  // words that catch light as they pass the middle of the screen
+  const say = $('.say'), walk = n => { for (const k of [...n.childNodes]) k.nodeType === 3 ? k.replaceWith(...k.textContent.split(/(\s+)/).map(w => { if (!w.trim()) return w; const s = document.createElement('span'); s.textContent = w; return s; })) : walk(k); };
+  walk(say); const words = [...say.querySelectorAll('span')]; const lit = () => { const b = say.getBoundingClientRect(), k = (innerHeight * .86 - b.top) / (b.height + innerHeight * .3); words.forEach((w, i) => { if (kit.still || i / words.length < k) w.classList.add('lit'); }); }; addEventListener('scroll', lit, { passive: true }); lit();
+
+  // the table: three questions, and the button says back what was chosen
+  const now = new Date(), days = []; for (let d = 0; days.length < 5; d++) { const x = new Date(now); x.setDate(x.getDate() + d); if (x.getDay() > 1) days.push(d === 0 ? 'Tonight' : x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' })); }
+  const all = { people: ['2', '3', '4', '5', '6', '7+'], day: days, time: ['18:00', '18:45', '19:30', '20:15', '21:00'] }, is = { people: '4', day: days[1], time: '19:30' }, go = $('form .btn'), note = $('.note');
+  const tell = () => { go.textContent = `Book for ${is.people}, ${is.day === 'Tonight' ? 'tonight' : is.day} at ${is.time}`; note.textContent = ''; };
+  for (const box of document.querySelectorAll('.picks')) { const of = box.dataset.of; for (const v of all[of]) { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'pick num', textContent: v }); b.setAttribute('aria-pressed', v === is[of]); b.onclick = () => { is[of] = v; for (const o of box.children) o.setAttribute('aria-pressed', o === b); tell(); }; box.append(b); } }
+  if (now.getDay() < 2) $('.notch p').textContent = 'Open again on Tuesday, from 18:00';
+  tell(); $('form').addEventListener('submit', e => { e.preventDefault(); note.textContent = 'This is an example page, so no table was booked.'; });
+});
+</script>
+</body>
+</html>
