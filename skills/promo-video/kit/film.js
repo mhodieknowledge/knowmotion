@@ -153,5 +153,5 @@ F.say = (id, word, nth = 0) => {
   return c.at + hit.s
 }
 F.sayAll = (id) => window.CUES[id].words.map((w) => window.CUES[id].at + w.s)
-addEventListener('DOMContentLoaded', () => document.body.append(svg))
+document.readyState === 'loading' ? addEventListener('DOMContentLoaded', () => document.body.append(svg)) : document.body.append(svg)
 })()

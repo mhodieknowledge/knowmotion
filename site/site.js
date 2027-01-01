@@ -2,6 +2,9 @@
 // sound board, the commands, the star and the theme. Each part starts when it is near the screen and rests when it is away.
 (() => {
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], root = document.documentElement, { still, seen, live } = kit, { clamp, mix, p } = F, wait = ms => new Promise(r => setTimeout(r, ms));
+/** Asks again when a weak connection drops a file. */
+const again = async (fn, n = 1) => { try { return await fn(); } catch (e) { if (n > 5) throw e; await wait(n * 800); return again(fn, n + 1); } }, json = url => again(async () => { const r = await fetch(url); if (!r.ok) throw Error(r.status); return r.json(); });
+const script = src => again(() => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }));
 const near = (el, fn) => seen(el, fn, '500px 0px 500px 0px'), make = (html, at) => { const t = document.createElement('template'); t.innerHTML = html.trim(); const e = t.content.firstElementChild; at?.append(e); return e; };
 /** Keeps the room of what is fetched later, so that nothing below it moves when it comes. */
 const hold = (box, n, html = '<button tabindex="-1" aria-hidden="true"></button>') => Array.from({ length: n }, () => make(html, box)), fill = (old, html) => { const e = make(html); old.replaceWith(e); return e; };
@@ -53,7 +56,7 @@ apart.addEventListener('pointermove', e => { const r = apart.getBoundingClientRe
 $$('#parts li').forEach((li, i) => { const on = v => { apart.classList.toggle('one', v); $$('.l', apart).forEach((l, j) => l.classList.toggle('on', i === j)); }; li.addEventListener('pointerenter', () => on(true)); li.addEventListener('pointerleave', () => on(false)); });
 const eight = hold($('#wall8'), 8), fifty = hold($('#grid50'), 50), board = hold($('#pads'), 51), loops = ['marimba 120', 'thumb piano 112.5', 'snaps 107', 'tiptoe 100', 'pulse 124', 'calm 76'].map(n => make(`<button tabindex="-1" aria-hidden="true">${n.replace(/ ([\d.]+)$/, '<small class="num">$1</small>')}</button>`, $('#beds')));
 near($('#wall8'), async box => {
-  const list = await (await fetch('posters/posters.json')).json(), sheet = $('#sheet');
+  const list = await json('posters/posters.json'), sheet = $('#sheet');
   for (const [i, q] of list.entries()) fill(eight[i], `<button aria-label="${q.title}: see how it was made"><img src="posters/${q.id}.webp" width="1080" height="1350" alt="The poster ${q.title}" loading="lazy"></button>`).onclick = () => {
     const cut = q.picture.endsWith('.webp'); sheet.innerHTML = `<div class="made"><figure style="--cut:55%${cut ? ';background:#e6e8ec' : ''}"><img src="${q.picture}" alt="The picture from the image model"><img class="over" src="posters/${q.id}.webp" alt="The finished poster"><input type="range" min="0" max="100" value="55" aria-label="Picture or poster"></figure><div class="txt"><button class="shut ib" data-close aria-label="Close">${icon('x')}</button><h3 >${q.title}</h3><p>Pull the line. On one side is the picture from the image model, on the other the poster with its words set. This is what the picture was asked for with:</p><p class="long" tabindex="0"></p></div></div>`;
     $('.long', sheet).textContent = q.prompt; $('input', sheet).oninput = e => $('figure', sheet).style.setProperty('--cut', e.target.value + '%'); sheet.showModal(); SOUND.play('paper', .6);
@@ -62,7 +65,7 @@ near($('#wall8'), async box => {
 
 /* ---- fifty moves, drawn by the file that motion-design gives an agent */
 near($('#grid50'), async box => {
-  const keep = [F.W, F.H]; await new Promise(r => { const s = document.createElement('script'); s.src = 'kit/fifty.js'; s.onload = r; document.head.append(s); }); await Promise.all([document.fonts.load('600 40px Inter'), document.fonts.load("500 40px 'Geist Mono'")]);
+  const keep = [F.W, F.H]; await script('kit/fifty.js'); await Promise.all([document.fonts.load('600 40px Inter'), document.fonts.load("500 40px 'Geist Mono'")]);
   const say = $('#said'), in480 = f => { const k = [F.W, F.H]; [F.W, F.H] = [480, 480]; try { return f(); } finally { [F.W, F.H] = k; } };
   const all = MOVES.map((m, i) => { const b = fill(fifty[i], `<button aria-label="${m.name}: ${m.code.replace(/"/g, '&quot;')}"><span class="room" aria-hidden="true"></span></button>`), o = { m, b, i, hot: -1 }; if (/^(Ribbon|Open|Wipe|Spread|Tear|Pile|Panel|Runner)$/.test(m.name)) b.dataset.own = ''; /* these bring their own ground; the others turn dark with the page */ o.seek = in480(() => m.make($('.room', b))); return o; }); [F.W, F.H] = keep;
   const fit = () => all.forEach(o => $('.room', o.b).style.transform = `scale(${o.b.clientWidth / 480})`), draw = (o, t) => in480(() => o.seek(t)); fit(); new ResizeObserver(fit).observe(box);
@@ -117,7 +120,7 @@ near($('#lap'), box => {
 
 /* ---- the sound board. A finger counts as a tap only when it is lifted, and only then may a page make its first sound; a mouse at once. */
 near($('#pads'), async box => {
-  SOUND.warm(); const j = await (await fetch('sound/sounds.json')).json(), say = $('#heard'), bedsBox = $('#beds'), mute = $('#mute'); let on = null;
+  SOUND.warm(); const j = await json('sound/sounds.json'), say = $('#heard'), bedsBox = $('#beds'), mute = $('#mute'); let on = null;
   const tell = ok => { mute.toggleAttribute('data-warn', !ok); mute.textContent = ok ? 'Nothing heard? Turn the volume up, and check that the phone or the tab is not muted.' : 'This browser is holding the sound back. Tap once more, or allow sound for this site.'; };
   const hit = async (b, n, what) => { b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 130); $('b', say).textContent = n; $('span', say).textContent = what; const r = b.getBoundingClientRect(); try { tell(await SOUND.say(n, ((r.left + r.width / 2) / innerWidth * 2 - 1) * .5)); } catch { tell(true); $('span', say).textContent = 'The sounds did not come down. Press again'; } };
   for (const [i, [n, [group, what]]] of Object.entries(j.about).entries()) { const b = fill(board[i], `<button aria-label="${n}, ${what}">${n}</button>`); let mouse = false; b.addEventListener('pointerdown', e => { if (mouse = e.pointerType === 'mouse' && e.button === 0) hit(b, n, what); }); b.addEventListener('click', () => { if (!mouse) hit(b, n, what); mouse = false; }); }

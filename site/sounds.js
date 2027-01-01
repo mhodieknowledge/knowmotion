@@ -3,10 +3,12 @@
 const SOUND = (() => {
   let ctx, out, scope, all, info, on = false, bed, hush; const films = {}, raw = {}, said = new Set(), state = () => !on ? 'off' : ctx?.state !== 'running' ? 'blocked' : 'on', tell = () => said.forEach(f => f(on, state()));
   /** The bytes may come before anybody asks, so that the first tap is heard at once. A file that failed is asked for again next time. */
-  const bytes = url => raw[url] ||= fetch(url).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).catch(e => { delete raw[url]; throw e; }), decode = async url => { const b = (await bytes(url)).slice(0); return new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)); };
+  /* what a weak connection drops is asked for again */
+  const ask = (url, read, n = 1) => fetch(url).then(r => { if (!r.ok) throw Error(r.status); return read(r); }).catch(e => { if (n > 4) throw e; return new Promise(r => setTimeout(r, n * 700)).then(() => ask(url, read, n + 1)); });
+  const bytes = url => raw[url] ||= ask(url, r => r.arrayBuffer()).catch(e => { delete raw[url]; throw e; }), decode = async url => { const b = (await bytes(url)).slice(0); return new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)); };
   /** Every decoder puts a little silence in front. The files begin with a click at .1 s, and its place says how much. */
   const load = async url => { const b = await decode(url), d = b.getChannelData(0), end = b.sampleRate * .4; let i = 0; while (i < end && Math.abs(d[i]) < .3) i++; return { b, off: i < end ? i / b.sampleRate - .1 : 0 }; };
-  const list = () => raw.list ||= fetch('sound/sounds.json').then(r => r.json()).then(j => info = j).catch(e => { delete raw.list; throw e; });
+  const list = () => raw.list ||= ask('sound/sounds.json', r => r.json()).then(j => info = j).catch(e => { delete raw.list; throw e; });
   /** Older iPhones have no audioSession: there, a silent <audio> that goes round has the same effect. */
   const media = () => { try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; } } catch {} if (hush || !/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return;
     const n = 4000, w = new DataView(new ArrayBuffer(44 + n)), s = (i, x) => [...x].forEach((c, k) => w.setUint8(i + k, c.charCodeAt())); s(0, 'RIFF'); w.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); w.setUint32(16, 16, true); w.setUint16(20, 1, true); w.setUint16(22, 1, true); w.setUint32(24, 8000, true); w.setUint32(28, 8000, true); w.setUint16(32, 1, true); w.setUint16(34, 8, true); s(36, 'data'); w.setUint32(40, n, true); for (let i = 0; i < n; i++) w.setUint8(44 + i, 128);
