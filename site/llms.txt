@@ -1,0 +1,20 @@
+# Knowmotion
+
+> Six free agent skills (MIT) for design, motion and sound. They work with Claude Code, Codex, Cursor and any agent that reads skills (SKILL.md folders).
+
+Install all: npx skills add mhodieknowledge/knowmotion
+Install one: npx skills add mhodieknowledge/knowmotion --skill frontend-design
+Claude Code: /plugin marketplace add mhodieknowledge/knowmotion, then /plugin install everything@knowmotion
+
+## Skills
+
+- frontend-design: websites, landing pages, dashboards and app screens in one of four finished looks, with a checker for real pages
+- graphic-design: posters, flyers, social posts and adverts; writes the prompt for the picture, then sets the words as real type
+- motion-design: motion graphics where every frame is a function of time, with fifty ready moves
+- promo-video: adverts and launch films, from the one idea to the checked MP4, with or without a voice
+- screen-guide: guides and tours that film the real app at exactly 60 frames a second
+- sound-effects: 51 effects made from code, six beds of music, and a mix checker
+
+## Source
+
+- https://github.com/mhodieknowledge/knowmotion

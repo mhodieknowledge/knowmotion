@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-look="ours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knowmotion: design skills for coding agents</title>
+<meta name="description" content="Six free, open source skills that teach Claude Code, Codex, Cursor and other agents to make websites, posters, films, guides and sound.">
+<meta name="theme-color" content="#d6f24a">
+<link rel="canonical" href="https://skills.knowledgemhodi.co.zw/">
+<meta property="og:title" content="Teach your agent to design"><meta property="og:description" content="Six free skills for websites, posters, films, guides and sound."><meta property="og:image" content="https://skills.knowledgemhodi.co.zw/img/card.jpg"><meta property="og:url" content="https://skills.knowledgemhodi.co.zw/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="skills/frontend-design/looks/base.css"><link rel="stylesheet" href="site.css">
+<script src="kit/film.js" defer></script><script src="kit/moves.js" defer></script><script src="skills/frontend-design/looks/kit.js" defer></script><script src="sounds.js" defer></script><script src="hero.js" defer></script><script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#skills">Go to the skills</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M15 9V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v5a3 3 0 0 0 3 3h2"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3.5"/></symbol>
+  <symbol id="loud" viewBox="0 0 24 24"><path d="M4 10v4h3.5L12 18V6L7.5 10zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="quiet" viewBox="0 0 24 24"><path d="M4 10v4h3.5L12 18V6L7.5 10zM16 10l4.5 4.5M20.5 10L16 14.5"/></symbol>
+</svg>
+
+<header class="bar"><div>
+  <a class="brand" href="#top" aria-label="Knowmotion, to the top"><span aria-hidden="true">Kn<i>o</i>wm<i>o</i>ti<i>o</i>n</span><b aria-hidden="true"></b></a>
+  <nav aria-label="Main"><a href="#skills">Skills</a><a href="#get">Install</a><a href="https://github.com/mhodieknowledge/knowmotion">GitHub</a></nav>
+  <button class="look-now press" hidden><span></span><svg class="ic"><use href="#x"/></svg></button>
+  <a class="btn sm press" href="#get">Get the skills</a>
+  <button class="burger press" data-open="menu" aria-label="Menu"><i></i><i></i></button>
+</div></header>
+<dialog class="drawer" id="menu" aria-label="Menu"><button data-close class="shut press" aria-label="Close"><svg class="ic"><use href="#x"/></svg></button>
+  <a href="#pages">Websites</a><a href="#posters">Posters</a><a href="#moves">Motion</a><a href="#film">Films</a><a href="#guide">Guides</a><a href="#sound">Sound</a><a href="https://github.com/mhodieknowledge/knowmotion">GitHub</a><a class="btn press" href="#get">Get the skills</a></dialog>
+
+<main>
+<section class="film" id="top" data-t="ground">
+  <div class="pin"><div class="stage" id="stage">
+    <h1 class="sr">Teach your agent to design</h1>
+    <div id="frame" aria-hidden="true" data-meant="a film: its words come and go"></div>
+    <div class="hero">
+      <p class="h1"><span aria-hidden="true" class="big"><span>Teach</span> <span>your agent</span> <span>to des<span class="i">ı<b></b></span>gn</span></span></p>
+      <p class="lede">Six free skills for Claude Code, Codex, Cursor and any agent that reads skills. It learns to make websites, posters, films, guides and sound, and to check its own work.</p>
+      <button class="cmd press" data-copy="npx skills add mhodieknowledge/knowmotion"><code><span>npx skills add </span>mhodieknowledge/knowmotion</code><svg class="ic one"><use href="#copy"/></svg><svg class="ic two"><use href="#tick"/></svg><span class="sr" role="status"></span></button>
+    </div>
+    <div class="hud"><p><span id="now">Scroll to run the film</span></p><div class="segs" id="segs" data-meant="a short way; the film itself is run by scrolling"></div>
+      <div class="ctl"><button class="press" id="run" aria-label="Play the film"><svg class="ic"><use href="#play"/></svg></button><button class="press" id="snd" aria-label="Sound" aria-pressed="false"><svg class="ic"><use href="#quiet"/></svg></button></div></div>
+  </div></div>
+</section>
+
+<section class="sect wrap" id="skills"><span id="pages"></span>
+  <div class="head" data-arrive><h2 class="h2">One page, <span>four looks</span></h2><p class="lede"><b>frontend-design</b> builds a whole site in one of four finished looks. Press one and this page changes with it: letters, corners, colours.</p></div>
+  <div class="looks rail" id="looks" data-arrive-each>
+    <div class="lk quiet"><button class="press" data-look="quiet" aria-pressed="false"><strong>Quiet</strong><span>Developer tools, finance, software people must trust</span><img src="img/cronbird.webp" width="900" height="1100" alt="The page of Cronbird, an invented service that watches night jobs" loading="lazy"></button><a href="skills/frontend-design/examples/cronbird/">Open Cronbird <svg class="ic"><use href="#go"/></svg></a></div>
+    <div class="lk soft"><button class="press" data-look="soft" aria-pressed="false"><strong>Soft</strong><span>Families, payments, messaging, health</span><img src="img/tuck.webp" width="900" height="1100" alt="The page of Tuck, an invented school lunch card" loading="lazy"></button><a href="skills/frontend-design/examples/tuck/">Open Tuck <svg class="ic"><use href="#go"/></svg></a></div>
+    <div class="lk dark"><button class="press" data-look="dark" aria-pressed="false"><strong>Dark</strong><span>Food, music, film, sport, places</span><img src="img/choto.webp" width="900" height="1100" alt="The page of Choto, an invented wood fire restaurant" loading="lazy"></button><a href="skills/frontend-design/examples/choto/">Open Choto <svg class="ic"><use href="#go"/></svg></a></div>
+    <div class="lk studio"><button class="press" data-look="studio" aria-pressed="false"><strong>Studio</strong><span>Clinics, agencies, schools, consultants</span><img src="img/stride.webp" width="900" height="1100" alt="The page of Stride, an invented physiotherapist" loading="lazy"></button><a href="skills/frontend-design/examples/stride/">Open Stride <svg class="ic"><use href="#go"/></svg></a></div>
+  </div>
+</section>
+
+<section class="sect" id="posters">
+  <div class="wrap head" data-arrive><h2 class="h2">Picture first, <span>then words</span></h2><p class="lede"><b>graphic-design</b> writes the prompt for a photograph, and sets everything you read on top of it as real type. So a price can change without a new picture.</p></div>
+  <div class="stage apart" id="apart">
+    <div class="p3" data-meant="a poster, seen small"><div class="p3-in">
+      <div class="l" style="--n:0"><div class="p-ground"></div></div>
+      <div class="l" style="--n:1"><div class="p-big" style="top:14.6cqw">Tell</div><div class="p-big" style="top:36.6cqw">Everyone</div></div>
+      <div class="l" style="--n:2"><div class="p-floor"></div><img class="p-man" src="img/man.webp" alt="A man leaps and shouts into a megaphone" width="900" height="1125" loading="lazy"></div>
+      <div class="l" style="--n:3"><div class="p-msg"><i><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i><div><p>Sale starts at 8</p><p>SMS, just now</p></div></div></div>
+      <div class="l" style="--n:4"><p class="p-t" style="left:8cqw;top:5cqw;font-size:4.6cqw">Palsa</p><p class="p-t" style="right:8cqw;top:5.8cqw;font-size:2.5cqw;font-weight:650">SMS, email and push</p><p class="p-t" style="left:8cqw;top:94cqw;font-size:4cqw;line-height:1.16">One message.<br>Every customer.</p><p class="p-pill">palsa.co.zw</p></div>
+    </div></div>
+    <ol id="parts"><li><b>The ground</b>One light, drawn in code</li><li><b>The word</b>Real type, behind him</li><li><b>The picture</b>From an image maker, cut out</li><li><b>The card</b>One fact, in one small place</li><li><b>The small print</b>Name, line and address</li></ol>
+    <button class="btn soft press" id="pull">Put it together</button>
+  </div>
+  <div class="rail posters" id="wall8" aria-label="Eight posters"></div>
+</section>
+
+<section class="sect" id="moves">
+  <div class="stage ink">
+    <div class="head" data-arrive><h2 class="h2">Fifty moves, <span>one line each</span></h2><p class="lede"><b>motion-design</b> draws films from code. Every move is a function of time, so any frame can be drawn alone. Touch one.</p></div>
+    <div class="grid50" id="grid50" data-meant="fifty small films in the middle of moving"></div>
+    <p class="said" id="said" aria-live="polite"><b>Hop</b><code>M.dot(ball, M.hop(t, stops, 30), 30)</code></p>
+  </div>
+</section>
+
+<section class="sect wrap" id="film">
+  <div class="head" data-arrive><h2 class="h2">An advert, <span>taken apart</span></h2><p class="lede"><b>promo-video</b> finds the one idea, writes the script, photographs your real screens and checks the film before it goes out. Pull the line through this one.</p></div>
+  <div class="desk">
+    <div class="tv"><div id="tv"></div></div>
+    <div class="tracks" id="tracks">
+      <p class="what" id="what"><b></b><span></span></p>
+      <div class="lanes" id="lanes"><div class="lane story" data-name="Story"></div><div class="lane fx" data-name="Sounds"></div><div class="lane bed" data-name="Music"><canvas></canvas></div>
+        <input data-meant="lies over the lanes, so that they can be pulled anywhere" type="range" id="at" min="0" max="33.4" step="0.01" value="5" aria-label="Time in the film"><div class="head-line"><i></i></div></div>
+      <div class="row"><button class="btn press" id="tvplay"><svg class="ic"><use href="#play"/></svg><span>Play with sound</span></button><p class="num" id="clock">0:05.0</p></div>
+      <p class="small">Fourteen stairs, for Stride, an invented physiotherapist. No voice, no video editor. What you see is the film itself, drawn here as you move.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="guide">
+  <div class="stage mint">
+    <div class="head" data-arrive><h2 class="h2">It films <span>your real app</span></h2><p class="lede"><b>screen-guide</b> reads what should happen on the screen, and films it at exactly 60 frames a second. This is a working page, and the lines beside it are running it.</p></div>
+    <div class="set"><div class="script" id="script" aria-hidden="true"></div>
+      <div class="lap" id="lap"><div class="lid"><div class="scr"><div class="chrome"><i></i><i></i><i></i><span>app.cronbird.example</span></div><div class="view" id="view"></div><div class="ptr" id="ptr"></div></div><u></u></div><div class="deck"></div></div></div>
+  </div>
+</section>
+
+<section class="sect" id="sound">
+  <div class="stage pink">
+    <div class="head" data-arrive><h2 class="h2">51 sounds, <span>made of sums</span></h2><p class="lede"><b>sound-effects</b> works out every sound in code, so there is nothing to license. It also gives a silent video its sound, on the frame where things move.</p></div>
+    <div class="pads" id="pads"></div>
+    <p class="said" id="heard" aria-live="polite"><b>Press one</b><span>Then put a bed of music under it</span></p>
+    <div class="beds" id="beds"></div>
+  </div>
+</section>
+
+<section class="sect wrap" id="get">
+  <div class="head" data-arrive><h2 class="h2">Take one, <span>or all six</span></h2><p class="lede">Free and open source under the MIT licence, for your own work and for clients. Each skill works alone.</p></div>
+  <div class="get">
+    <div class="pick" id="pick"></div>
+    <div class="how">
+      <div class="tabs" role="tablist" aria-label="Your agent"><button role="tab" aria-selected="true" aria-controls="t1" id="b1">Any agent</button><button role="tab" aria-selected="false" aria-controls="t2" id="b2" tabindex="-1">Claude Code</button><button role="tab" aria-selected="false" aria-controls="t3" id="b3" tabindex="-1">By hand</button></div>
+      <div id="t1" role="tabpanel" aria-labelledby="b1"><pre id="c1"></pre><p class="small">Run it in your project. It works with Claude Code, Codex, Cursor and other agents that read skills.</p></div>
+      <div id="t2" role="tabpanel" aria-labelledby="b2" hidden><pre id="c2"></pre><p class="small">Type these in Claude Code. They install the skills as plugins.</p></div>
+      <div id="t3" role="tabpanel" aria-labelledby="b3" hidden><pre id="c3"></pre><p class="small">Every skill is a folder that is complete by itself. Copy it to where your agent keeps its skills.</p></div>
+      <button class="btn press" id="take"><span>Copy</span><svg class="ic"><use href="#copy"/></svg></button>
+      <div class="ask"><p class="small">Then ask for something</p><p id="ask">“Make a landing page for my barber shop in Mutare”</p></div>
+    </div>
+  </div>
+  <div class="qa" data-arrive>
+    <details><summary>Who makes the photographs?</summary><p>An image maker. If your agent has one, it uses it. If not, the skill writes the prompt, you run it in ChatGPT or another, and your agent sets the words on the picture that comes back. Type, moves, sounds and laptops are drawn in code.</p></details>
+    <details><summary>What do I need on my computer?</summary><p>Node and Playwright’s browser for pages, posters and films, ffmpeg for video, Python for sound. Each skill has a <code>doctor</code> that your agent runs by itself, and it tells you what is missing.</p></details>
+    <details><summary>How does everything stay on brand?</summary><p>The skills share one file in your project, <code>brand.json</code>: name, logo, colours, fonts, words and what may be claimed. Say it once, and the page, the poster and the film belong together.</p></details>
+    <details><summary>Can I add a skill, a move or a sound?</summary><p>Yes, please. The <a href="https://github.com/mhodieknowledge/knowmotion/blob/main/CONTRIBUTING.md">contributing page</a> says how to set up and what a skill must keep to.</p></details>
+  </div>
+</section>
+
+<footer class="end"><div class="stage red" id="end">
+  <p class="h3">Six skills, free, yours to change</p><button class="cmd press" data-copy="npx skills add mhodieknowledge/knowmotion"><code><span>npx skills add </span>mhodieknowledge/knowmotion</code><svg class="ic one"><use href="#copy"/></svg><svg class="ic two"><use href="#tick"/></svg><span class="sr" role="status"></span></button>
+  <div class="name" id="name" aria-hidden="true">Kn<i>o</i>wm<i>o</i>ti<i>o</i>n<b></b></div>
+  <div class="foot"><p>By the makers of <a href="https://palsa.co.zw">Palsa</a></p><p><a href="https://github.com/mhodieknowledge/knowmotion">GitHub</a><a href="https://github.com/mhodieknowledge/knowmotion/blob/main/LICENSE">MIT licence</a></p></div>
+</div></footer>
+</main>
+<dialog class="sheet" id="sheet" aria-label="How the poster was made"></dialog>
+</body></html>

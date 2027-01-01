@@ -30,6 +30,7 @@ To try your copy in Claude Code: `/plugin marketplace add /path/to/knowmotion`, 
 | `skills/<name>/scripts/` | Tools it runs |
 | `skills/<name>/examples/` | Finished work to start from |
 | `shared/` | The one copy of every file that several skills use |
+| `site/` | The website. `node scripts/site.mjs` puts it together in `site/out`, with the skills' own examples, looks and moves in it, so what it shows is what is here. `site/sound.py` makes its sound files |
 | `scripts/build.mjs` | Copies `shared/` into the skills and writes `.claude-plugin/marketplace.json` |
 
 If a file in a skill also exists in `shared/`, edit the one in `shared/`, run `node scripts/build.mjs`, and commit both.

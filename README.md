@@ -2,6 +2,8 @@
 
 Free, open source design skills for coding agents such as Claude Code, Codex and Cursor. Install one, or all of them, and ask for a website, a poster or a soundtrack in plain words.
 
+See them at work on [skills.knowledgemhodi.co.zw](https://skills.knowledgemhodi.co.zw).
+
 ![Eight posters made with the graphic design skill](assets/posters.webp)
 
 *Made with `graphic-design`: an image maker makes the picture, and everything you read is real type set on top. Flame & Bun, Daybreak Solar, Makers' Night and Mukando Circle are invented. Each poster, with its prompt, is in [`examples`](skills/graphic-design/examples).*
