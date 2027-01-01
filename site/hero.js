@@ -148,7 +148,8 @@ const tick = ms => {
   const i = PARTS.findLastIndex(x => t >= x[0]), name = t < .25 ? 'Scroll to run the film' : PARTS[i][1]; if (name !== label) { label = name; now.textContent = name; if (now.animate) now.animate([{ translate: '0 14px', opacity: 0 }, { translate: 0, opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' }); }
   [...segs.children].forEach((b, j) => b.style.setProperty('--x', clamp((t - PARTS[j][0]) / ((PARTS[j + 1]?.[0] ?? L) - PARTS[j][0])).toFixed(3))); hud.classList.toggle('pale', t > T.fall + .45 && t < T.lap + .2);
 };
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches, fonts = ['760 40px Mona', '400 40px Anton', '800 40px Jakarta', '500 20px Geist'];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (!still && location.hash !== '#still') size(); // the room is there before anything is drawn, so that an address like /#moves ends up in the right place
+const fonts = ['760 40px Mona', '400 40px Anton', '800 40px Jakarta', '500 20px Geist'];
 Promise.all(fonts.map(f => document.fonts.load(f))).then(() => {
   if (still) { document.documentElement.classList.add('still'); stage.classList.add('ready'); build(); root.style.visibility = 'visible'; draw(0, 0, 1); return; }
   if (location.hash === '#still') { build(); root.style.visibility = 'visible'; stage.classList.add('ready'); return; }
