@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- stacked: a burger bar (invented). The word is set as large as the page and the burger stands in front of it. -->
+<html lang="en"><head><meta charset="utf-8"><title>Stacked</title>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+  :root{--w:1080;--h:1350;--ground:#b80c0a;--ink:#fff;--sun:#ffc928}
+  .poster{font-family:Jakarta;background:radial-gradient(70% 56% at 50% 62%,#f2332a,#c8110e 62%,#9c0705)}
+  .big{position:absolute;left:0;width:100%;text-align:center;font-family:Anton;text-transform:uppercase;color:#fff6e4}
+  .food{position:absolute;left:calc(7*var(--u));top:calc(20.5*var(--u));width:calc(86*var(--u));-webkit-mask:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent);filter:drop-shadow(0 calc(1.6*var(--u)) calc(2.6*var(--u)) rgba(70,0,0,.55))}
+  .price{position:absolute;right:calc(6*var(--u));top:calc(80*var(--u));width:calc(23*var(--u));height:calc(23*var(--u));border-radius:50%;background:var(--sun);color:#5a0502;display:grid;place-content:center;text-align:center;rotate:10deg;box-shadow:0 calc(1.4*var(--u)) calc(3*var(--u)) rgba(70,0,0,.5)}
+</style></head><body>
+<main class="poster">
+  <p class="at t" style="--x:8;--y:6.6;--s:3.6;--wt:800;--tr:-.045">Flame &amp; Bun</p>
+  <p class="at right t" style="--x:8;--y:6.9;--s:2.7;--wt:650;--tr:-.02">Open until midnight</p>
+  <div class="big t" style="--s:29;--tr:-.01;top:calc(14.5*var(--u))" data-behind>Stacked</div>
+  <img class="food" src="picture/front.webp" alt="A burger flying apart into its layers">
+  <div class="price"><p class="t" style="--s:2.5;--wt:750;--tr:-.02">Double beef</p><p class="t" style="--s:10;--wt:800;--tr:-.07;margin-top:calc(1.7*var(--u))">$6</p></div>
+  <p class="at low t" style="--x:8;--y:5.6;--s:3.1;--wt:750;--tr:-.03">Order: flameandbun.example</p>
+</main>
+<script src="kit/kit.js"></script>
+</body></html>

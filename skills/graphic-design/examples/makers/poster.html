@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- makers: an evening for people who make things (invented). Somebody carries the poster past, and everything there is to say stands on it. -->
+<html lang="en"><head><meta charset="utf-8"><title>Bring what you made</title>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+  :root{--w:1080;--h:1350;--ground:#1f3dff;--ink:#1226c9}
+  .poster{font-family:Jakarta}
+  .on{position:absolute;inset:0;-webkit-mask:url(picture/mask.webp) 0 0/100% 100%;mask:url(picture/mask.webp) 0 0/100% 100%;mix-blend-mode:multiply}
+  .board{width:700px;height:940px;position:relative;color:#1226c9;--u:7px}
+  .board .rule{position:absolute;left:calc(8*var(--u));right:calc(8*var(--u));height:3px;background:currentColor}
+</style></head><body>
+<main class="poster">
+  <img class="fill" src="picture/skeleton.jpg" alt="Somebody in a blue jacket strides past with a large poster under the arm">
+  <div class="on"><div class="board" data-quad="30.94,20.5 80.27,16.3 89.12,68.39 40.07,73.88">
+    <h1 class="at t" style="--x:7;--y:19.5;--s:24.5;--lh:.91;--tr:-.06;--wt:800"><span class="l">Bring</span><span class="l">what</span><span class="l">you</span><span class="l">made.</span></h1>
+    <div class="rule" style="top:calc(110.5*var(--u))"></div>
+    <p class="at t" style="--x:8;--y:115;--s:3.9;--lh:1.55;--wt:750;--tr:-.03"><span class="l">Makers’ Night</span><span class="l">Friday 15 January, 18:00</span></p>
+    <p class="at right t" style="--x:8;--y:115;--s:3.9;--lh:1.55;--wt:750;--tr:-.03"><span class="l">Harare, free entry</span><span class="l">makers.example</span></p>
+  </div></div>
+</main>
+<script src="kit/kit.js"></script>
+</body></html>

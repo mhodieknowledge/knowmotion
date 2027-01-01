@@ -1,0 +1,25 @@
+/* Open fonts (SIL OFL 1.1, see OFL.txt), Latin letters. `poster.mjs font <name>` fetches any other family. */
+@font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900}
+@font-face{font-family:Inter;src:url(inter-italic.woff2);font-weight:100 900;font-style:italic}
+@font-face{font-family:Jakarta;src:url(jakarta.woff2);font-weight:200 800}
+@font-face{font-family:Jakarta;src:url(jakarta-italic.woff2);font-weight:200 800;font-style:italic}
+@font-face{font-family:Bricolage;src:url(bricolage.woff2);font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"DM Sans";src:url(dmsans.woff2);font-weight:100 1000}
+@font-face{font-family:"DM Sans";src:url(dmsans-italic.woff2);font-weight:100 1000;font-style:italic}
+@font-face{font-family:Montserrat;src:url(montserrat.woff2);font-weight:100 900}
+@font-face{font-family:Archivo;src:url(archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Overpass;src:url(overpass.woff2);font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(fraunces.woff2);font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(fraunces-italic.woff2);font-weight:100 900;font-style:italic}
+@font-face{font-family:Mono;src:url(mono.woff2);font-weight:100 800}
+@font-face{font-family:Caveat;src:url(caveat.woff2);font-weight:400 700}
+@font-face{font-family:Poppins;src:url(poppins-300.woff2);font-weight:300}
+@font-face{font-family:Poppins;src:url(poppins-400.woff2);font-weight:400}
+@font-face{font-family:Poppins;src:url(poppins-500.woff2);font-weight:500}
+@font-face{font-family:Poppins;src:url(poppins-600.woff2);font-weight:600}
+@font-face{font-family:Poppins;src:url(poppins-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:Poppins;src:url(poppins-700.woff2);font-weight:700}
+@font-face{font-family:Poppins;src:url(poppins-800.woff2);font-weight:800 900}
+@font-face{font-family:Anton;src:url(anton.woff2);font-weight:400}
+@font-face{font-family:Instrument;src:url(instrument.woff2);font-weight:400}
+@font-face{font-family:Instrument;src:url(instrument-italic.woff2);font-weight:400;font-style:italic}
