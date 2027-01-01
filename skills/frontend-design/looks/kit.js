@@ -13,7 +13,7 @@ let here = document; const all = (q, at = here) => [...at.querySelectorAll(q)];
 /** Calls fn once, when the element is first seen. */
 const seen = (el, fn, margin = '0px 0px -12% 0px') => { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); fn(el); } }, { rootMargin: margin }); io.observe(el); return io; };
 /** Runs fn(seconds) on every frame while the element is on the screen; a resting page costs nothing. */
-const live = (el, fn) => { let id = 0, was = 0, t = 0; const go = now => { t += Math.min(.1, (now - was) / 1000); was = now; fn(t); id = requestAnimationFrame(go); };
+const live = (el, fn) => { let id = 0, was = 0, t = 0; const go = now => { t += Math.min(.1, Math.max(0, now - was) / 1000); was = now; fn(t); id = requestAnimationFrame(go); };
   new IntersectionObserver(([e]) => { cancelAnimationFrame(id); if (e.isIntersecting && !still) { was = performance.now(); id = requestAnimationFrame(go); } }).observe(el); fn(0); };
 
 function arrive() {

@@ -42,7 +42,8 @@ export async function open({ width, height, dpr = 2, init = '', soft = process.p
   if (zone) await send('Emulation.setTimezoneOverride', { timezoneId: zone })
   await send('Page.addScriptToEvaluateOnNewDocument', { source: (soft ? SOFT : '') + init })
   let done, T = 0; listen('Emulation.virtualTimeBudgetExpired', () => { const d = done; done = null; d?.() })
-  await send('Emulation.setVirtualTimePolicy', { policy: 'pause', initialVirtualTime: start })
+  // Frames are counted from where the browser's own clock stands, which is how long this computer has been on. From any other number the page's animations stand still.
+  const { virtualTimeTicksBase: zero } = await send('Emulation.setVirtualTimePolicy', { policy: 'pause', initialVirtualTime: start })
   return {
     send, listen, soft, get at() { return T },
     close: async () => { sock.close(); proc.kill('SIGKILL'); await new Promise((r) => setTimeout(r, 200)); try { rmSync(dir, { recursive: true, force: true, maxRetries: 5 }) } catch { /* the system clears it */ } },
@@ -55,7 +56,7 @@ export async function open({ width, height, dpr = 2, init = '', soft = process.p
         const push = setTimeout(() => { done = ok; go('advance') }, 1200); done = () => { clearTimeout(push); ok() }; go('pauseIfNetworkFetchesPending')
       })
       const screenshot = { format: 'jpeg', quality, optimizeForSpeed: true }
-      if (!soft) return (await send('HeadlessExperimental.beginFrame', { frameTimeTicks: 1e6 + T, interval: dt, ...(quality ? { screenshot } : draw ? {} : { noDisplayUpdates: true }) })).screenshotData
+      if (!soft) return (await send('HeadlessExperimental.beginFrame', { frameTimeTicks: zero + T, interval: dt, ...(quality ? { screenshot } : draw ? {} : { noDisplayUpdates: true }) })).screenshotData
       await send('Runtime.evaluate', { expression: `window.__tick&&__tick(${dt})` }); if (!quality) return
       // Now and then the browser waits for a change that does not come. A speck that nobody can see is one.
       for (let i = 0; i < 12; i++) {

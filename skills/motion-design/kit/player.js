@@ -25,7 +25,7 @@ addEventListener('load', async () => {
   addEventListener('pointerdown', () => { if (on && has && sound.paused) play(true) })
   play(on)
   const tick = async (now) => {
-    if (on) { t = has && !sound.paused ? sound.currentTime : t + Math.min(.1, (now - was) / 1000); if (t >= L) { t = 0; if (has) { sound.currentTime = 0; sound.play().catch(() => {}) } } }
+    if (on) { t = has && !sound.paused ? sound.currentTime : t + Math.min(.1, Math.max(0, now - was) / 1000); if (t >= L) { t = 0; if (has) { sound.currentTime = 0; sound.play().catch(() => {}) } } }
     was = now; if (!busy) { busy = true; await film.seek(t); busy = false } if (document.activeElement !== line || on) line.value = t; say.textContent = `${t.toFixed(1)} / ${L.toFixed(1)}`
     requestAnimationFrame(tick)
   }
