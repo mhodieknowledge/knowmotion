@@ -1,68 +1,82 @@
 <!doctype html>
-<html lang="en" data-look="ours">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Knowmotion: design skills for coding agents</title>
 <meta name="description" content="Six free, open source skills that teach Claude Code, Codex, Cursor and other agents to make websites, posters, films, guides and sound.">
-<meta name="theme-color" content="#d6f24a">
+<meta name="theme-color" content="#fafafa">
+<script>(r=>{const d=matchMedia('(prefers-color-scheme: dark)'),f=()=>{let s;try{s=localStorage.getItem('km-theme')}catch{}r.dataset.pick=s||'system';r.dataset.theme=s||(d.matches?'dark':'light');document.querySelector('meta[name=theme-color]').content=r.dataset.theme==='dark'?'#000000':'#fafafa'};f();d.addEventListener('change',f);window.paint=f})(document.documentElement)</script>
 <link rel="canonical" href="https://skills.knowledgemhodi.co.zw/">
-<meta property="og:title" content="Teach your agent to design"><meta property="og:description" content="Six free skills for websites, posters, films, guides and sound."><meta property="og:image" content="https://skills.knowledgemhodi.co.zw/img/card.jpg"><meta property="og:url" content="https://skills.knowledgemhodi.co.zw/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Teach your agent to design"><meta property="og:description" content="Six free skills for websites, posters, films, guides and sound."><meta property="og:image" content="https://skills.knowledgemhodi.co.zw/img/card.jpg"><meta property="og:url" content="https://skills.knowledgemhodi.co.zw/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@mhodiknowledge">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="skills/frontend-design/looks/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="skills/frontend-design/looks/base.css"><link rel="stylesheet" href="site.css">
 <script src="kit/film.js" defer></script><script src="kit/moves.js" defer></script><script src="skills/frontend-design/looks/kit.js" defer></script><script src="sounds.js" defer></script><script src="hero.js" defer></script><script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#skills">Go to the skills</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M15 9V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v5a3 3 0 0 0 3 3h2"/></symbol>
-  <symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M15 9V6.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 6.500 15H9"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="go" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
-  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
-  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3.5"/></symbol>
-  <symbol id="loud" viewBox="0 0 24 24"><path d="M4 10v4h3.5L12 18V6L7.5 10zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
-  <symbol id="quiet" viewBox="0 0 24 24"><path d="M4 10v4h3.5L12 18V6L7.5 10zM16 10l4.5 4.5M20.5 10L16 14.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3"/></symbol>
+  <symbol id="loud" viewBox="0 0 24 24"><path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="quiet" viewBox="0 0 24 24"><path d="M4 10v4h3.500L12 18V6L7.500 10zM16 10l4.500 4.500M20.500 10L16 14.500"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linejoin="round" stroke-linecap="round"><rect x="2.500" y="4.500" width="19" height="15" rx="2.500"/><path d="M3.500 7l8.500 6 8.500-6"/></g></symbol>
+  <symbol id="system" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.500V20"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></symbol>
+  <symbol id="x-logo" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <symbol id="instagram" viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></symbol>
 </svg>
 
 <header class="bar"><div>
   <a class="brand" href="#top" aria-label="Knowmotion, to the top"><span aria-hidden="true">Kn<i>o</i>wm<i>o</i>ti<i>o</i>n</span><b aria-hidden="true"></b></a>
-  <nav aria-label="Main"><a href="#skills">Skills</a><a href="#get">Install</a><a href="https://github.com/mhodieknowledge/knowmotion">GitHub</a></nav>
-  <button class="look-now press" hidden><span></span><svg class="ic"><use href="#x"/></svg></button>
-  <a class="btn sm press" href="#get">Get the skills</a>
-  <button class="burger press" data-open="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav aria-label="Main"><a href="#skills">Skills</a><a href="#pages">Examples</a><a href="#get">Install</a><a href="#questions">Questions</a><a href="https://github.com/mhodieknowledge/knowmotion">GitHub</a></nav>
+  <div class="ends"><button class="ib" data-sound aria-label="Sound" aria-pressed="false" title="Sound"><svg class="ic" aria-hidden="true"><use href="#quiet"/></svg></button><a class="btn line sm star-link" href="https://github.com/mhodieknowledge/knowmotion"><svg class="ic gold" aria-hidden="true"><use href="#star"/></svg><span>Star</span><span class="n" data-stars hidden></span></a><a class="btn sm wide" href="#get">Get the skills</a><button class="ib burger" data-open="menu" aria-label="Menu"><i></i><i></i></button></div>
 </div></header>
-<dialog class="drawer" id="menu" aria-label="Menu"><button data-close class="shut press" aria-label="Close"><svg class="ic"><use href="#x"/></svg></button>
-  <a href="#pages">Websites</a><a href="#posters">Posters</a><a href="#moves">Motion</a><a href="#film">Films</a><a href="#guide">Guides</a><a href="#sound">Sound</a><a href="https://github.com/mhodieknowledge/knowmotion">GitHub</a><a class="btn press" href="#get">Get the skills</a></dialog>
+<dialog class="drawer" id="menu" aria-label="Menu"><button data-close class="ib" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#x"/></svg></button>
+  <a href="#pages">Websites</a><a href="#posters">Posters</a><a href="#moves">Motion</a><a href="#film">Films</a><a href="#guide">Guides</a><a href="#sound">Sound</a><a href="#questions">Questions</a><a href="https://github.com/mhodieknowledge/knowmotion">GitHub <svg class="ic" aria-hidden="true"><use href="#go"/></svg></a><a class="btn" href="#get">Get the skills</a></dialog>
 
-<main>
-<section class="film" id="top" data-t="ground">
-  <div class="pin"><div class="stage" id="stage">
-    <h1 class="sr">Teach your agent to design</h1>
-    <div id="frame" aria-hidden="true" data-meant="a film: its words come and go"></div>
-    <div class="hero">
-      <p class="h1"><span aria-hidden="true" class="big"><span>Teach</span> <span>your agent</span> <span>to des<span class="i">ı<b></b></span>gn</span></span></p>
-      <p class="lede">Six free skills for Claude Code, Codex, Cursor and any agent that reads skills. It learns to make websites, posters, films, guides and sound, and to check its own work.</p>
-      <button class="cmd press" data-copy="npx skills add mhodieknowledge/knowmotion"><code><span>npx skills add </span>mhodieknowledge/knowmotion</code><svg class="ic one"><use href="#copy"/></svg><svg class="ic two"><use href="#tick"/></svg><span class="sr" role="status"></span></button>
-    </div>
-    <div class="hud"><p><span id="now">Scroll to run the film</span></p><div class="segs" id="segs" data-meant="a short way; the film itself is run by scrolling"></div>
-      <div class="ctl"><button class="press" id="run" aria-label="Play the film"><svg class="ic"><use href="#play"/></svg></button><button class="press" id="snd" aria-label="Sound" aria-pressed="false"><svg class="ic"><use href="#quiet"/></svg></button></div></div>
-  </div></div>
+<main class="page" id="top">
+<section class="hero">
+  <a class="tag" href="https://github.com/mhodieknowledge/knowmotion/blob/main/LICENSE">Free and open source, MIT licence<svg class="ic" aria-hidden="true"><use href="#go"/></svg></a>
+  <h1><span>Teach</span> <span>your</span> <span>agent</span> <span>to</span> <span>design</span></h1>
+  <p class="lead">Six skills for Claude Code, Codex, Cursor and any agent that reads skills. It learns to make websites, posters, films, guides and sound, and to check its own work.</p>
+  <div class="acts"><button class="btn" data-copy="Install the Knowmotion design skills in this project by running `npx skills add mhodieknowledge/knowmotion -y`. Then read each SKILL.md and tell me in a few lines what I can now ask you to make."><span class="lab">Copy the prompt for your agent</span><span class="done">Copied, now paste it</span><svg class="ic one-a" aria-hidden="true"><use href="#copy"/></svg><svg class="ic one-b" aria-hidden="true"><use href="#tick"/></svg><span class="sr" role="status"></span></button><button class="cmd" data-copy="npx skills add mhodieknowledge/knowmotion" aria-label="Copy the command: npx skills add mhodieknowledge/knowmotion"><code><b>npx skills add </b>mhodieknowledge/knowmotion</code><svg class="ic one-a" aria-hidden="true"><use href="#copy"/></svg><svg class="ic one-b" aria-hidden="true"><use href="#tick"/></svg><span class="sr" role="status"></span></button></div>
 </section>
 
-<section class="sect wrap" id="skills"><span id="pages"></span>
-  <div class="head" data-arrive><h2 class="h2">One page, <span>four looks</span></h2><p class="lede"><b>frontend-design</b> builds a whole site in one of four finished looks. Press one and this page changes with it: letters, corners, colours.</p></div>
-  <div class="looks rail" id="looks" data-arrive-each>
-    <div class="lk quiet"><button class="press" data-look="quiet" aria-pressed="false"><strong>Quiet</strong><span>Developer tools, finance, software people must trust</span><img src="img/cronbird.webp" width="900" height="1100" alt="The page of Cronbird, an invented service that watches night jobs" loading="lazy"></button><a href="skills/frontend-design/examples/cronbird/">Open Cronbird <svg class="ic"><use href="#go"/></svg></a></div>
-    <div class="lk soft"><button class="press" data-look="soft" aria-pressed="false"><strong>Soft</strong><span>Families, payments, messaging, health</span><img src="img/tuck.webp" width="900" height="1100" alt="The page of Tuck, an invented school lunch card" loading="lazy"></button><a href="skills/frontend-design/examples/tuck/">Open Tuck <svg class="ic"><use href="#go"/></svg></a></div>
-    <div class="lk dark"><button class="press" data-look="dark" aria-pressed="false"><strong>Dark</strong><span>Food, music, film, sport, places</span><img src="img/choto.webp" width="900" height="1100" alt="The page of Choto, an invented wood fire restaurant" loading="lazy"></button><a href="skills/frontend-design/examples/choto/">Open Choto <svg class="ic"><use href="#go"/></svg></a></div>
-    <div class="lk studio"><button class="press" data-look="studio" aria-pressed="false"><strong>Studio</strong><span>Clinics, agencies, schools, consultants</span><img src="img/stride.webp" width="900" height="1100" alt="The page of Stride, an invented physiotherapist" loading="lazy"></button><a href="skills/frontend-design/examples/stride/">Open Stride <svg class="ic"><use href="#go"/></svg></a></div>
-  </div>
+<section class="cell demo" aria-label="A film that shows the six skills">
+  <div class="stage" id="stage"><div id="frame" aria-hidden="true" data-meant="a film: its words come and go"></div></div>
+  <div class="under"><div class="ctl"><button class="ib" id="run" aria-label="Pause the film"><svg class="ic" aria-hidden="true"><use href="#pause"/></svg></button><button class="ib" id="snd" data-sound aria-label="Sound" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#quiet"/></svg></button></div><div class="steps" id="steps" role="group" aria-label="Parts of the film"></div></div>
 </section>
 
-<section class="sect" id="posters">
-  <div class="wrap head" data-arrive><h2 class="h2">Picture first, <span>then words</span></h2><p class="lede"><b>graphic-design</b> writes the prompt for a photograph, and sets everything you read on top of it as real type. So a price can change without a new picture.</p></div>
-  <div class="stage apart" id="apart">
+<section class="cell" id="skills">
+  <div class="head" data-arrive><h2>Six skills, one command</h2><p class="lead">Each works alone. Together they share your brand, so the page, the poster and the film belong together.</p></div>
+  <ul class="grid six">
+      <li><a href="#pages"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="4"/><path d="M4 16h40"/><g class="a-scroll"><path d="M11 24h15M11 30h10"/><rect x="31" y="23" width="7" height="8" rx="1.5"/></g></svg></span><h3>frontend-design</h3><p>Websites, landing pages, dashboards and app screens, in one of four finished looks.</p></a><button class="one" data-copy="npx skills add mhodieknowledge/knowmotion --skill frontend-design" aria-label="Copy the command for frontend-design"><code>--skill frontend-design</code><svg class="ic one-a" aria-hidden="true"><use href="#copy"/></svg><svg class="ic one-b" aria-hidden="true"><use href="#tick"/></svg><span class="sr" role="status"></span></button></li>
+      <li><a href="#posters"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="4" width="30" height="40" rx="3"/><circle class="a-sun" cx="24" cy="21" r="7"/><path d="M16 36h16"/></svg></span><h3>graphic-design</h3><p>Posters, flyers, social posts and adverts. The picture from an image model, the words as real type.</p></a><button class="one" data-copy="npx skills add mhodieknowledge/knowmotion --skill graphic-design" aria-label="Copy the command for graphic-design"><code>--skill graphic-design</code><svg class="ic one-a" aria-hidden="true"><use href="#copy"/></svg><svg class="ic one-b" aria-hidden="true"><use href="#tick"/></svg><span class="sr" role="status"></span></button></li>
+      <li><a href="#moves"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 41h40"/><path d="M8 37C10 18 20 18 22 37C24 25 31 25 33 37" stroke-dasharray="2 4"/><circle class="a-hop" cx="39" cy="35.500" r="4.500"/></svg></span><h3>motion-design</h3><p>Intros, moving type and motion graphics, drawn from code with fifty ready moves.</p></a><button class="one" data-copy="npx skills add mhodieknowledge/knowmotion --skill motion-design" aria-label="Copy the command for motion-design"><code>--skill motion-design</code><svg class="ic one-a" aria-hidden="true"><use href="#copy"/></svg><svg class="ic one-b" aria-hidden="true"><use href="#tick"/></svg><span class="sr" role="status"></span></button></li>
+      <li><a href="#film"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="18" width="40" height="25" rx="3"/><path class="a-clap" d="M5 17L42 7.500M13 14.800l-4-6M23 12.300l-4-6M33 9.700l-4-6"/><path d="M21 26v9l7.500-4.500z"/></svg></span><h3>promo-video</h3><p>Adverts and launch films, from the one idea to the checked video, with or without a voice.</p></a><button class="one" data-copy="npx skills add mhodieknowledge/knowmotion --skill promo-video" aria-label="Copy the command for promo-video"><code>--skill promo-video</code><svg class="ic one-a" aria-hidden="true"><use href="#copy"/></svg><svg class="ic one-b" aria-hidden="true"><use href="#tick"/></svg><span class="sr" role="status"></span></button></li>
+      <li><a href="#guide"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="24" rx="3"/><path d="M3 38h42"/><path class="a-point" d="M22 16l10 7.500-4.500.800 2.300 4.300-2.400 1.200-2.200-4.300-3.200 3z"/></svg></span><h3>screen-guide</h3><p>Guides and tours that film your real app at exactly 60 frames a second.</p></a><button class="one" data-copy="npx skills add mhodieknowledge/knowmotion --skill screen-guide" aria-label="Copy the command for screen-guide"><code>--skill screen-guide</code><svg class="ic one-a" aria-hidden="true"><use href="#copy"/></svg><svg class="ic one-b" aria-hidden="true"><use href="#tick"/></svg><span class="sr" role="status"></span></button></li>
+      <li><a href="#sound"><span class="pic" aria-hidden="true"><svg viewBox="0 0 48 48"><g class="a-bars"><path d="M7 20v8"/><path d="M15.500 13v22"/><path d="M24 6v36"/><path d="M32.500 15v18"/><path d="M41 20v8"/></g></svg></span><h3>sound-effects</h3><p>51 effects made from code, six beds of music, and a checker for the mix.</p></a><button class="one" data-copy="npx skills add mhodieknowledge/knowmotion --skill sound-effects" aria-label="Copy the command for sound-effects"><code>--skill sound-effects</code><svg class="ic one-a" aria-hidden="true"><use href="#copy"/></svg><svg class="ic one-b" aria-hidden="true"><use href="#tick"/></svg><span class="sr" role="status"></span></button></li>
+  </ul>
+</section>
+
+<section class="cell" id="pages">
+  <div class="head" data-arrive><a class="tag" href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/frontend-design">frontend-design<svg class="ic" aria-hidden="true"><use href="#go"/></svg></a><h2>Four finished looks for a website</h2><p class="lead">Your agent picks the one that suits the business, makes it the brand’s own, and then measures the real page on a phone and a desktop.</p></div>
+  <div class="tabs four" role="tablist" aria-label="Looks"><button role="tab" aria-selected="true" aria-controls="window" id="k-soft" data-page="tuck" data-say="Tuck, an invented school lunch card"><b>Soft</b><span>Families, payments, messaging</span></button><button tabindex="-1" role="tab" aria-selected="false" aria-controls="window" id="k-dark" data-page="choto" data-say="Choto, an invented wood fire restaurant"><b>Dark</b><span>Food, music, film, sport</span></button><button tabindex="-1" role="tab" aria-selected="false" aria-controls="window" id="k-studio" data-page="stride" data-say="Stride, an invented physiotherapist"><b>Studio</b><span>Clinics, agencies, schools</span></button><button tabindex="-1" role="tab" aria-selected="false" aria-controls="window" id="k-quiet" data-page="cronbird" data-say="Cronbird, an invented service that watches night jobs"><b>Quiet</b><span>Developer tools, finance, software</span></button></div>
+  <div class="browser" id="window" role="tabpanel" aria-labelledby="k-soft"><div class="addr"><i></i><i></i><i></i><span id="addr">tuck.example</span><a id="openit" href="skills/frontend-design/examples/tuck/">Open the page<svg class="ic" aria-hidden="true"><use href="#go"/></svg></a></div><div class="view2" id="looks" data-meant="a real page, seen small"></div></div>
+</section>
+
+<section class="cell" id="posters">
+  <div class="head" data-arrive><a class="tag" href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/graphic-design">graphic-design<svg class="ic" aria-hidden="true"><use href="#go"/></svg></a><h2>Posters with real type</h2><p class="lead">It writes the prompt for a photograph, and sets everything you read on top of it as real type. So a price can change without a new picture.</p></div>
+  <div class="apart" id="apart">
     <div class="p3" data-meant="a poster, seen small"><div class="p3-in">
       <div class="l" style="--n:0"><div class="p-ground"></div></div>
       <div class="l" style="--n:1"><div class="p-big" style="top:14.6cqw">Tell</div><div class="p-big" style="top:36.6cqw">Everyone</div></div>
@@ -70,53 +84,48 @@
       <div class="l" style="--n:3"><div class="p-msg"><i><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i><div><p>Sale starts at 8</p><p>SMS, just now</p></div></div></div>
       <div class="l" style="--n:4"><p class="p-t" style="left:8cqw;top:5cqw;font-size:4.6cqw">Palsa</p><p class="p-t" style="right:8cqw;top:5.8cqw;font-size:2.5cqw;font-weight:650">SMS, email and push</p><p class="p-t" style="left:8cqw;top:94cqw;font-size:4cqw;line-height:1.16">One message.<br>Every customer.</p><p class="p-pill">palsa.co.zw</p></div>
     </div></div>
-    <ol id="parts"><li><b>The ground</b>One light, drawn in code</li><li><b>The word</b>Real type, behind him</li><li><b>The picture</b>From an image maker, cut out</li><li><b>The card</b>One fact, in one small place</li><li><b>The small print</b>Name, line and address</li></ol>
-    <button class="btn soft press" id="pull">Put it together</button>
+    <ol id="parts"><li><b>The ground</b>One light, drawn in code</li><li><b>The word</b>Real type, behind him</li><li><b>The picture</b>From an image model, cut out</li><li><b>The card</b>One fact, in one small place</li><li><b>The small print</b>Name, line and address</li></ol>
+    <button class="btn line" id="pull">Put it together</button>
   </div>
-  <div class="rail posters" id="wall8" aria-label="Eight posters"></div>
+  <div class="posters" id="wall8" aria-label="Eight posters"></div>
 </section>
 
-<section class="sect" id="moves">
-  <div class="stage ink">
-    <div class="head" data-arrive><h2 class="h2">Fifty moves, <span>one line each</span></h2><p class="lede"><b>motion-design</b> draws films from code. Every move is a function of time, so any frame can be drawn alone. Touch one.</p></div>
-    <div class="grid50" id="grid50" data-meant="fifty small films in the middle of moving"></div>
-    <p class="said" id="said" aria-live="polite"><b>Hop</b><code>M.dot(ball, M.hop(t, stops, 30), 30)</code></p>
-  </div>
+<section class="cell" id="moves">
+  <div class="head" data-arrive><a class="tag" href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/motion-design">motion-design<svg class="ic" aria-hidden="true"><use href="#go"/></svg></a><h2>Fifty moves, one line each</h2><p class="lead">It draws films from code. Every move is a function of time, so any frame can be drawn alone. Touch one.</p></div>
+  <div class="grid50" id="grid50" data-meant="fifty small films in the middle of moving"></div>
+  <p class="codebar" id="said" aria-live="polite"><b>Hop</b><code>M.dot(ball, M.hop(t, stops, 30), 30)</code></p>
 </section>
 
-<section class="sect wrap" id="film">
-  <div class="head" data-arrive><h2 class="h2">An advert, <span>taken apart</span></h2><p class="lede"><b>promo-video</b> finds the one idea, writes the script, photographs your real screens and checks the film before it goes out. Pull the line through this one.</p></div>
+<section class="cell" id="film">
+  <div class="head" data-arrive><a class="tag" href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/promo-video">promo-video<svg class="ic" aria-hidden="true"><use href="#go"/></svg></a><h2>An advert, taken apart</h2><p class="lead">It finds the one idea, writes the script, photographs your real screens and checks the film before it goes out. Pull the line through this one.</p></div>
   <div class="desk">
-    <div class="tv"><div id="tv"></div></div>
+    <div class="tvbox"><div class="tv"><div id="tv"></div></div></div>
     <div class="tracks" id="tracks">
       <p class="what" id="what"><b></b><span></span></p>
       <div class="lanes" id="lanes"><div class="lane story" data-name="Story"></div><div class="lane fx" data-name="Sounds"></div><div class="lane bed" data-name="Music"><canvas></canvas></div>
         <input data-meant="lies over the lanes, so that they can be pulled anywhere" type="range" id="at" min="0" max="33.4" step="0.01" value="5" aria-label="Time in the film"><div class="head-line"><i></i></div></div>
-      <div class="row"><button class="btn press" id="tvplay"><svg class="ic"><use href="#play"/></svg><span>Play with sound</span></button><p class="num" id="clock">0:05.0</p></div>
+      <div class="row"><button class="btn" id="tvplay"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span>Play with sound</span></button><p class="num" id="clock">0:05.0</p></div>
       <p class="small">Fourteen stairs, for Stride, an invented physiotherapist. No voice, no video editor. What you see is the film itself, drawn here as you move.</p>
     </div>
   </div>
 </section>
 
-<section class="sect" id="guide">
-  <div class="stage mint">
-    <div class="head" data-arrive><h2 class="h2">It films <span>your real app</span></h2><p class="lede"><b>screen-guide</b> reads what should happen on the screen, and films it at exactly 60 frames a second. This is a working page, and the lines beside it are running it.</p></div>
-    <div class="set"><div class="script" id="script" aria-hidden="true"></div>
-      <div class="lap" id="lap"><div class="lid"><div class="scr"><div class="chrome"><i></i><i></i><i></i><span>app.cronbird.example</span></div><div class="view" id="view"></div><div class="ptr" id="ptr"></div></div><u></u></div><div class="deck"></div></div></div>
-  </div>
+<section class="cell" id="guide">
+  <div class="head" data-arrive><a class="tag" href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/screen-guide">screen-guide<svg class="ic" aria-hidden="true"><use href="#go"/></svg></a><h2>Guides that film your real app</h2><p class="lead">It reads what should happen on the screen, and films it at exactly 60 frames a second. This is a working page, and the lines beside it are running it.</p></div>
+  <div class="set"><div class="script" id="script" aria-hidden="true"></div>
+    <div class="lap" id="lap"><div class="lid"><div class="scr"><div class="chrome"><i></i><i></i><i></i><span>app.cronbird.example</span></div><div class="view" id="view"></div><div class="ptr" id="ptr"></div></div><u></u></div><div class="deck"></div></div></div>
 </section>
 
-<section class="sect" id="sound">
-  <div class="stage pink">
-    <div class="head" data-arrive><h2 class="h2">51 sounds, <span>made of sums</span></h2><p class="lede"><b>sound-effects</b> works out every sound in code, so there is nothing to license. It also gives a silent video its sound, on the frame where things move.</p></div>
-    <div class="pads" id="pads"></div>
-    <p class="said" id="heard" aria-live="polite"><b>Press one</b><span>Then put a bed of music under it</span></p>
-    <div class="beds" id="beds"></div>
-  </div>
+<section class="cell" id="sound">
+  <div class="head" data-arrive><a class="tag" href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/sound-effects">sound-effects<svg class="ic" aria-hidden="true"><use href="#go"/></svg></a><h2>51 sounds made from code</h2><p class="lead">Every one is worked out, not recorded, so there is nothing to license. It also gives a silent video its sound, on the frame where things move.</p></div>
+  <div class="scope"><canvas id="scope" aria-hidden="true"></canvas><p id="heard" aria-live="polite"><b>Press one</b><span>Then put a bed of music under it</span></p></div>
+  <div class="pads" id="pads"></div>
+  <div class="beds" id="beds"></div>
+  <p class="small mid" id="mute">Nothing heard? Turn the volume up, and check that the phone or the tab is not muted.</p>
 </section>
 
-<section class="sect wrap" id="get">
-  <div class="head" data-arrive><h2 class="h2">Take one, <span>or all six</span></h2><p class="lede">Free and open source under the MIT licence, for your own work and for clients. Each skill works alone.</p></div>
+<section class="cell" id="get">
+  <div class="head" data-arrive><h2>Take one, or all six</h2><p class="lead">Free, for your own work and for clients. Choose what you need and copy the command.</p></div>
   <div class="get">
     <div class="pick" id="pick"></div>
     <div class="how">
@@ -124,23 +133,49 @@
       <div id="t1" role="tabpanel" aria-labelledby="b1"><pre id="c1"></pre><p class="small">Run it in your project. It works with Claude Code, Codex, Cursor and other agents that read skills.</p></div>
       <div id="t2" role="tabpanel" aria-labelledby="b2" hidden><pre id="c2"></pre><p class="small">Type these in Claude Code. They install the skills as plugins.</p></div>
       <div id="t3" role="tabpanel" aria-labelledby="b3" hidden><pre id="c3"></pre><p class="small">Every skill is a folder that is complete by itself. Copy it to where your agent keeps its skills.</p></div>
-      <button class="btn press" id="take"><span>Copy</span><svg class="ic"><use href="#copy"/></svg></button>
+      <button class="btn" id="take"><span>Copy the command</span><svg class="ic" aria-hidden="true"><use href="#copy"/></svg></button>
       <div class="ask"><p class="small">Then ask for something</p><p id="ask">“Make a landing page for my barber shop in Mutare”</p></div>
     </div>
   </div>
-  <div class="qa" data-arrive>
-    <details><summary>Who makes the photographs?</summary><p>An image maker. If your agent has one, it uses it. If not, the skill writes the prompt, you run it in ChatGPT or another, and your agent sets the words on the picture that comes back. Type, moves, sounds and laptops are drawn in code.</p></details>
+</section>
+
+<section class="cell" id="questions">
+  <div class="head" data-arrive><h2>Questions</h2></div>
+  <div class="qa">
+    <details><summary>Who makes the photographs?</summary><p>An image model. If your agent has one, it uses it. If not, the skill writes the prompt, you run it in ChatGPT or another, and your agent sets the words on the picture that comes back. Type, moves, sounds and laptops are drawn in code.</p></details>
     <details><summary>What do I need on my computer?</summary><p>Node and Playwright’s browser for pages, posters and films, ffmpeg for video, Python for sound. Each skill has a <code>doctor</code> that your agent runs by itself, and it tells you what is missing.</p></details>
     <details><summary>How does everything stay on brand?</summary><p>The skills share one file in your project, <code>brand.json</code>: name, logo, colours, fonts, words and what may be claimed. Say it once, and the page, the poster and the film belong together.</p></details>
+    <details><summary>May I use it for paid work?</summary><p>Yes. Use the skills, change them, and charge for what you make with them. The MIT licence only asks that its text stays with copies of the skills themselves.</p></details>
     <details><summary>Can I add a skill, a move or a sound?</summary><p>Yes, please. The <a href="https://github.com/mhodieknowledge/knowmotion/blob/main/CONTRIBUTING.md">contributing page</a> says how to set up and what a skill must keep to.</p></details>
   </div>
 </section>
 
-<footer class="end"><div class="stage red" id="end">
-  <p class="h3">Six skills, free, yours to change</p><button class="cmd press" data-copy="npx skills add mhodieknowledge/knowmotion"><code><span>npx skills add </span>mhodieknowledge/knowmotion</code><svg class="ic one"><use href="#copy"/></svg><svg class="ic two"><use href="#tick"/></svg><span class="sr" role="status"></span></button>
-  <div class="name" id="name" aria-hidden="true">Kn<i>o</i>wm<i>o</i>ti<i>o</i>n<b></b></div>
-  <div class="foot"><p>Made by <a href="https://knowledgemhodi.co.zw">Knowledge Mhodi</a></p><p><a href="https://github.com/mhodieknowledge/knowmotion">GitHub</a><a href="https://github.com/mhodieknowledge/knowmotion/blob/main/LICENSE">MIT licence</a></p></div>
-</div></footer>
+<section class="cell starred" id="star-it">
+  <div class="big-star" id="bigstar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z" pathLength="1"/></svg></div>
+  <h2>Star the repo</h2><p class="lead">It costs nothing, and it is how other builders find the skills.</p>
+  <a class="btn gold-btn" href="https://github.com/mhodieknowledge/knowmotion"><svg class="fi" aria-hidden="true"><use href="#github"/></svg><span>Star Knowmotion on GitHub</span><span class="n" data-stars hidden></span></a>
+</section>
+
+<section class="cell maker" id="maker" aria-label="Who made it">
+  <p class="made-by">Made by <a href="https://knowledgemhodi.co.zw">Knowledge Mhodi</a></p>
+  <ul class="grid five"><li><a href="https://x.com/mhodiknowledge" rel=me><svg class="fi" aria-hidden="true"><use href="#x-logo"/></svg><b>X</b><span>@mhodiknowledge</span></a></li><li><a href="https://github.com/mhodieknowledge" rel=me><svg class="fi" aria-hidden="true"><use href="#github"/></svg><b>GitHub</b><span>mhodieknowledge</span></a></li><li><a href="https://www.linkedin.com/in/knowledge-mhodi-70194832" rel=me><svg class="fi" aria-hidden="true"><use href="#linkedin"/></svg><b>LinkedIn</b><span>Knowledge Mhodi</span></a></li><li><a href="https://www.instagram.com/mhodieknowledge" rel=me><svg class="fi" aria-hidden="true"><use href="#instagram"/></svg><b>Instagram</b><span>@mhodieknowledge</span></a></li><li><a href="mailto:knowledge@kuzikode.com"><svg class="fi" aria-hidden="true"><use href="#mail"/></svg><b>Email</b><span>knowledge@kuzikode.com</span></a></li></ul>
+</section>
 </main>
+
+<footer class="page foot">
+  <div class="cols">
+    <div class="first"><a class="logo" href="#top">Knowmotion</a><p>Design skills for coding agents.</p>
+      <div class="soc"><a href="https://x.com/mhodiknowledge" aria-label="X" title="X"><svg class="fi" aria-hidden="true"><use href="#x-logo"/></svg></a><a href="https://github.com/mhodieknowledge" aria-label="GitHub" title="GitHub"><svg class="fi" aria-hidden="true"><use href="#github"/></svg></a><a href="https://www.linkedin.com/in/knowledge-mhodi-70194832" aria-label="LinkedIn" title="LinkedIn"><svg class="fi" aria-hidden="true"><use href="#linkedin"/></svg></a><a href="https://www.instagram.com/mhodieknowledge" aria-label="Instagram" title="Instagram"><svg class="fi" aria-hidden="true"><use href="#instagram"/></svg></a><a href="mailto:knowledge@kuzikode.com" aria-label="Email" title="Email"><svg class="fi" aria-hidden="true"><use href="#mail"/></svg></a></div>
+      <div class="theme" role="group" aria-label="Theme"><button aria-pressed="false" data-pick="system" aria-label="As the system" title="As the system"><svg class="ic" aria-hidden="true"><use href="#system"/></svg></button><button aria-pressed="false" data-pick="light" aria-label="Light" title="Light"><svg class="ic" aria-hidden="true"><use href="#sun"/></svg></button><button aria-pressed="false" data-pick="dark" aria-label="Dark" title="Dark"><svg class="ic" aria-hidden="true"><use href="#moon"/></svg></button></div></div>
+    <nav aria-label="Skills"><h3>Skills</h3><ul><li><a href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/frontend-design">frontend-design</a></li><li><a href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/graphic-design">graphic-design</a></li><li><a href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/motion-design">motion-design</a></li><li><a href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/promo-video">promo-video</a></li><li><a href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/screen-guide">screen-guide</a></li><li><a href="https://github.com/mhodieknowledge/knowmotion/tree/main/skills/sound-effects">sound-effects</a></li></ul></nav>
+    <nav aria-label="Examples"><h3>Examples</h3><ul><li><a href="#pages">Websites</a></li><li><a href="#posters">Posters</a></li><li><a href="#moves">Fifty moves</a></li><li><a href="#film">Advert</a></li><li><a href="#guide">App guide</a></li><li><a href="#sound">Sound board</a></li></ul></nav>
+    <nav aria-label="Resources"><h3>Resources</h3><ul><li><a href="https://github.com/mhodieknowledge/knowmotion#readme">Read me</a></li><li><a href="https://github.com/mhodieknowledge/knowmotion/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://github.com/mhodieknowledge/knowmotion/issues">Report a problem</a></li><li><a href="https://github.com/mhodieknowledge/knowmotion/blob/main/SECURITY.md">Security</a></li><li><a href="https://github.com/mhodieknowledge/knowmotion/blob/main/LICENSE">Licence</a></li><li><a href="llms.txt">llms.txt</a></li></ul></nav>
+    <nav aria-label="Connect"><h3>Connect</h3><ul><li><a href="https://x.com/mhodiknowledge">X</a></li><li><a href="https://github.com/mhodieknowledge">GitHub</a></li><li><a href="https://www.linkedin.com/in/knowledge-mhodi-70194832">LinkedIn</a></li><li><a href="https://www.instagram.com/mhodieknowledge">Instagram</a></li><li><a href="mailto:knowledge@kuzikode.com">Email</a></li><li><a href="https://knowledgemhodi.co.zw">Portfolio</a></li></ul></nav>
+  </div>
+  <div class="name" id="name" aria-hidden="true">Kn<i>o</i>wm<i>o</i>ti<i>o</i>n<b></b></div>
+  <div class="base"><p>© 2027 Knowledge Mhodi</p><p><a href="https://github.com/mhodieknowledge/knowmotion/blob/main/LICENSE">MIT licence</a></p></div>
+</footer>
+
+<a class="float" id="float" href="https://github.com/mhodieknowledge/knowmotion"><span class="st" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#star"/></svg><i></i><i></i><i></i><i></i><i></i></span><span class="tx">Star the repo</span><span class="n" data-stars hidden></span></a>
 <dialog class="sheet" id="sheet" aria-label="How the poster was made"></dialog>
 </body></html>

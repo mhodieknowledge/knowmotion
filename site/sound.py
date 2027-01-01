@@ -16,10 +16,22 @@ def write(x, name, rate='72k'):
     print(f'{name}: {os.path.getsize(p) // 1024} KB, {len(x) / SR:.1f} s')
 
 os.makedirs(OUT, exist_ok=True)
+def phone(x):
+    """How loud 50 ms of it can be above 300 Hz, in dB: about all that the speaker of a phone plays."""
+    S, f = np.fft.rfft(x), np.fft.rfftfreq(len(x), 1 / SR); y = np.fft.irfft(np.where(f > 300, S, 0), len(x)); w = min(len(y), int(.05 * SR)); return 10 * np.log10(np.convolve(y * y, np.ones(w) / w, 'valid').max() + 1e-12)
+
+def small(x):
+    """A thump is a tone of 60 Hz, which a phone cannot play. Its overtones are added, so that the ear hears the low tone in them."""
+    S, f = np.fft.rfft(x), np.fft.rfftfreq(len(x), 1 / SR); low = np.fft.irfft(np.where(f < 300, S, 0), len(x)); k = np.abs(low).max()
+    if k < .1: return x
+    h = np.tanh(low / k * 5) + .5 * np.abs(low / k); H = np.fft.rfft(h); H[(f < 260) | (f > 2600)] = 0; h = np.fft.irfft(H, len(x)); h /= np.abs(h).max() + 1e-9
+    best = min((g for g in np.arange(0, .62, .02)), key=lambda g: abs(phone(x + g * h) + 19)); return x + best * h
+
 # A click at the start of the file tells the page how much silence its decoder put in front.
-parts, at, t = [np.r_[np.zeros(4410), .9, -.9, np.zeros(4410 - 2)]], {}, 8820
+parts, at, t, pads = [np.r_[np.zeros(4410), .9, -.9, np.zeros(4410 - 2)]], {}, 8820, {}
 for name in list(sfx.EFFECTS) + NOTES:
-    x = mono(sfx.EFFECTS[name](0.0)); x = x[:int(2.4 * SR)].copy(); n = min(len(x), int(.25 * SR)); x[-n:] *= np.linspace(1, 0, n) ** 2
+    x = mono(sfx.EFFECTS[name](0.0)); x = x[:int(2.4 * SR)].copy(); n = min(len(x), int(.25 * SR)); x[-n:] *= np.linspace(1, 0, n) ** 2; x = small(x)
+    pads[name] = round(float(np.clip(10 ** ((-17 - phone(x)) / 20), .8, min(14, .95 / np.abs(x).max()))), 2)                 # on the sound board every one is heard alone, so the quiet ones are turned up
     loud = np.flatnonzero(np.abs(x) > .002); x = x[:loud[-1] + 400] if len(loud) else x
     at[name] = [round(t / SR, 4), round(len(x) / SR, 3), sfx.LEAD.get(name, 0)]; pad = np.zeros(int(.06 * SR)); parts += [x, pad]; t += len(x) + len(pad)
 all_ = np.concatenate(parts); write(all_ / max(1, np.abs(all_).max()) * .95, 'effects.m4a')
@@ -30,4 +42,4 @@ for b in sys.argv[1:] or list(BEDS):
         m = Score(L, bpm=BEDS[b]['bpm']); bed(m, b, drop=bar * n, end=bar * n * 2, close=False); m.finish(d + '/a.wav', music=0); x = sf.read(d + '/a.wav')[0]
     a, k = int(bar * n * SR), int(bar * n * SR); y = x[a:a + k].copy(); tail = x[a + k:][:k]; y[:len(tail)] += tail                # what rings on after the last bar rings into the first: it goes round
     click = np.zeros((8820, 2)); click[4410:4412] = [[.9, .9], [-.9, -.9]]; write(np.r_[click, y / np.abs(y).max() * .7, y[:2000] / np.abs(y).max() * .7], b + '.m4a', '80k'); loops[b] = [.2, round(k / SR, 5), BEDS[b]['bpm']]
-json.dump(dict(at=at, about=sfx.ABOUT, beds=loops), open(os.path.join(OUT, 'sounds.json'), 'w'), separators=(',', ':'))
+json.dump(dict(at=at, pads={k: pads[k] for k in sfx.ABOUT}, about=sfx.ABOUT, beds=loops), open(os.path.join(OUT, 'sounds.json'), 'w'), separators=(',', ':'))

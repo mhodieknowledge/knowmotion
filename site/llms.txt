@@ -18,3 +18,4 @@ Claude Code: /plugin marketplace add mhodieknowledge/knowmotion, then /plugin in
 ## Source
 
 - https://github.com/mhodieknowledge/knowmotion
+- Made by Knowledge Mhodi: https://knowledgemhodi.co.zw
