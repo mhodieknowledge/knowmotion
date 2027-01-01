@@ -10,14 +10,19 @@ Free, open source design skills for coding agents such as Claude Code, Codex and
 
 *Made with `frontend-design`, one page in each of its four looks: [Cronbird](skills/frontend-design/examples/cronbird), [Tuck](skills/frontend-design/examples/tuck), [Choto](skills/frontend-design/examples/choto) and [Stride](skills/frontend-design/examples/stride), all invented. Download the repo and open their `index.html`: the boards, tills and menus work.*
 
+![Three films drawn from code: coins, seven nights and a staircase](assets/films.webp)
+
+*Made with `motion-design` and `promo-video`: no video editor, every frame is worked out from code, and so is the sound. [Lunch money](skills/motion-design/examples/lunch-money), [One missing](skills/motion-design/examples/one-missing) and [Fourteen stairs](skills/promo-video/examples/fourteen-stairs), for invented companies. Open a `film.html` in a browser to watch one.*
+
 | Skill | What it makes |
 |---|---|
 | [`frontend-design`](skills/frontend-design/SKILL.md) | Websites, landing pages, dashboards and app screens in one of four complete looks, checked in a real browser for overlaps, contrast, thumb sizes and the habits that make pages look generated |
 | [`graphic-design`](skills/graphic-design/SKILL.md) | Posters, flyers, social posts and adverts: a photoreal picture from an image maker, with live type, message cards, real screens and your logo set on top |
 | [`motion-design`](skills/motion-design/SKILL.md) | Motion graphics as exact 60 frames a second video: fifty ready moves, fourteen films taken apart scene by scene, and one tool that draws, scores and checks |
+| [`promo-video`](skills/promo-video/SKILL.md) | Adverts, launch films and presenter videos: the one idea, the script, your real screens, a voice if you want one, and the checks before it goes out |
 | [`sound-effects`](skills/sound-effects/SKILL.md) | 49 sound effects, six music beds and a mixer, all worked out in code; gives a silent video its sound |
 
-On the way: `promo-video` and `screen-guide`.
+On the way: `screen-guide`, which films your real app inside a drawn laptop.
 
 **One brand file for all of them.** The skills read and write [`brand.json`](shared/brand/brand.md) in your project: name, logo, colours, fonts, words, sound and what may be claimed. Say it once, and the page, the poster and the film belong together.
 
@@ -38,7 +43,7 @@ As a Claude Code plugin:
 /plugin install everything@knowmotion
 ```
 
-Then ask: "Make a landing page for my barber shop in Mutare", "Make a poster for our opening night, 12 March, free entry", or "Give this screen recording music and sound effects".
+Then ask: "Make a landing page for my barber shop in Mutare", "Make a poster for our opening night, 12 March, free entry", "Make a 30 second advert for my clinic, no voice", or "Give this screen recording music and sound effects".
 
 ## What the skills need
 
@@ -47,6 +52,7 @@ Then ask: "Make a landing page for my barber shop in Mutare", "Make a poster for
 | `frontend-design` | Node 20 with Playwright and its Chromium, for the checker; an image maker for photographs (optional) | `node scripts/check.mjs doctor` |
 | `graphic-design` | Node 20 with Playwright and its Chromium; an image maker such as ChatGPT, connected or opened by you | `node scripts/poster.mjs doctor` |
 | `motion-design` | Node 20 with Playwright and its Chromium; ffmpeg; for sound the same as `sound-effects` | `node scripts/film.mjs doctor` |
+| `promo-video` | The same as `motion-design`; an ElevenLabs key or your own recordings for a voice (optional) | `node scripts/film.mjs doctor` |
 | `sound-effects` | Python 3.9 with numpy, scipy and soundfile; ffmpeg; a sound font for fuller instruments (optional) | `python3 scripts/studio.py doctor` |
 
 Your agent runs the check itself and tells you what is missing.

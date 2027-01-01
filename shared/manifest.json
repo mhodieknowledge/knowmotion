@@ -15,6 +15,7 @@
   "film/moves.js":          ["motion-design/kit", "promo-video/kit", "screen-guide/kit"],
   "film/base.css":          ["motion-design/kit", "promo-video/kit", "screen-guide/kit"],
   "film/player.js":         ["motion-design/kit", "promo-video/kit", "screen-guide/kit"],
+  "film/studies.md":        ["motion-design/references", "promo-video/references"],
   "film/film.mjs":          ["motion-design/scripts", "promo-video/scripts", "screen-guide/scripts"],
   "fonts/inter.woff2":      ["graphic-design/fonts", "motion-design/kit/fonts", "promo-video/kit/fonts", "screen-guide/kit/fonts"],
   "fonts/OFL.txt":          ["frontend-design/looks/fonts", "motion-design/kit/fonts", "promo-video/kit/fonts", "screen-guide/kit/fonts"]

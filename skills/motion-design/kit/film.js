@@ -5,6 +5,7 @@
  * window.CUES holds a voice, if there is one: { id: { at, length, words: [{ w, s, e }] } }.
  */
 const F = (window.F = {})
+;(() => { // nothing but F and E is left behind, so a film may use any name
 ;[F.W, F.H] = (document.documentElement.dataset.size || '1080x1920').split('x').map(Number)
 document.documentElement.style.setProperty('--W', F.W + 'px'); document.documentElement.style.setProperty('--H', F.H + 'px')
 const { min, max, abs, sin, cos, exp, PI, pow } = Math
@@ -138,7 +139,10 @@ F.wipe = (cover, x, colour) => {
 }
 /** Things heard: [time, name, gain, pan]. The film fills it once; the mixer reads it. */
 F.heard = []
-F.hear = (t, name, gain = 1, pan = 0) => F.heard.push([Math.round(t * 1000) / 1000, name, gain, pan])
+F.hear = (t, name, gain = 1, pan = 0) => F.heard.push([Math.round(F.unclock(t) * 1000) / 1000, name, gain, pan])
+/** Only for a film whose voice was read again after it was drawn (window.CLOCK): call t = F.clock(t) first in seek. Sounds follow by themselves. */
+F.clock = (t) => { const c = window.CLOCK; if (!c) return t; const x = Math.min(Math.max(t * 50, 0), c.length - 1.001), i = Math.floor(x); return c[i] + (c[i + 1] - c[i]) * (x - i) }
+F.unclock = (y) => { const c = window.CLOCK; if (!c) return y; let a = 0, b = c.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (c[m] <= y) a = m; else b = m } return (a + (c[b] > c[a] ? (y - c[a]) / (c[b] - c[a]) : 0)) / 50 }
 /** The time a word is spoken: F.say('open', 'three') or F.say('open', 2); no word is the start of the line. */
 F.say = (id, word, nth = 0) => {
   const c = window.CUES[id]
@@ -150,3 +154,4 @@ F.say = (id, word, nth = 0) => {
 }
 F.sayAll = (id) => window.CUES[id].words.map((w) => window.CUES[id].at + w.s)
 addEventListener('DOMContentLoaded', () => document.body.append(svg))
+})()

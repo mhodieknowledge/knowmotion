@@ -1,0 +1,124 @@
+<!doctype html><html lang="en" data-size="1080x1920"><meta charset="utf-8"><title>Fourteen stairs</title>
+<link rel="stylesheet" href="../../kit/base.css"><script src="../../kit/film.js"></script><script src="../../kit/moves.js"></script><script src="shots/shots.js"></script><script src="../../kit/screens.js"></script><script src="../../kit/player.js"></script>
+<!--
+  One sentence: your knee counts the stairs, until somebody asks where it hurts.
+  Stride is an invented physiotherapy clinic. Every screen is its real page, photographed by shots.json.
+  The sore knee is a red dot. It lands on fourteen stairs, becomes the spot that is pressed on the page, and at the end
+  it runs up the same stairs two at a time and sits down as the full stop of the name.
+-->
+<style>
+.stage { background: #fff; color: #121314; font-family: Overpass, sans-serif }
+.say { font-size: 104px; font-weight: 640; letter-spacing: -.035em; line-height: 1.04; white-space: nowrap }
+.n { font: 640 92px/1 Overpass; letter-spacing: -.04em; color: #86c5c0 }
+.tag { font-size: 46px; font-weight: 560; letter-spacing: -.02em; white-space: nowrap }
+.pill { padding: 24px 38px 18px; border-radius: 99px; background: #121314; color: #fff; font-size: 46px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap }
+</style><body><div class="stage" id="S"></div><script>
+const S = document.getElementById('S'), { p, k, put, el, css, clamp, mix, hear, W, H } = F
+const INK = '#121314', RED = '#ff4f38', MAIN = '#0a736e', b = (beat) => beat * .6                     // 100 beats a minute
+const T = { stop: b(8), push: 8.7, ask: 9.1, page: 10.5, press: b(20), says: 13.1, home: 15.7, hour: b(30), fees: b(36), book: 23.6, pick: 24.7, go: 25.9, up: 26.5, name: 30.0, end: 33.4 }
+
+/* ---- the stairs: a world the camera walks through */
+const SW = 300, SH = 172, N = 14, R = 46
+const stairs = (root, up, fill, line) => {
+  const s = up ? -1 : 1; let d = `M-900 0H${SW}`; for (let i = 1; i <= N; i++) d += `V${s * i * SH}H${(i + 1) * SW}`; d += `H${(N + 5) * SW}`
+  return el(root, '', `<svg width="10" height="10" style="display:block;overflow:visible"><path d="${d}V5200H-900Z" fill="${fill}"/><path d="${d}" fill="none" stroke="${line}" stroke-width="10" stroke-linejoin="round"/></svg>`)
+}
+const down = el(S, 'scene'); stairs(down, false, '#ecf6f5', INK)
+const count = Array.from({ length: N }, (_, i) => el(down, 'n', String(N - i)))
+const waves = Array.from({ length: 9 }, () => el(down, '', '', `width:200px;height:200px;border-radius:50%;border:7px solid ${RED}`)), ball = M.disc(down, RED)
+const lands = Array.from({ length: 9 }, (_, i) => b(i)), at = (i) => [(i + .5) * SW, i * SH - R - 5]
+const walk = [{ t: -b(1), x: at(0)[0] - SW, y: at(0)[1] }, ...lands.map((t, i) => ({ t, x: at(i)[0], y: at(i)[1], h: 130 + i * 9 })), { t: 5.5, x: at(8)[0], y: at(8)[1], h: 26 }]
+/* ---- words */
+const line = (root, text, size, style = '') => { const e = el(root, 'say', '', (size ? `font-size:${size}px;` : '') + style); e.w = F.words(e, text); return e }
+const l1 = line(S, 'Fourteen stairs'), l2 = line(S, 'Your knee counts them', 94), l3 = line(S, 'So it stays upstairs:', 84), things = ['the charger', 'the book', 'the good scissors'].map((x) => el(S, 'say', x, `color:${RED}`)), ask = line(S, 'Where does it hurt?')
+/* ---- the page itself. Each ground holds what stands on it, so that the next one covers it all at once */
+const page = el(S, 'scene', '', 'background:#fff'), spots = P.shot(page, 'spots'), knee = P.shot(page, 'knee'), veil = el(page, 'scene', '', 'height:806px;background:linear-gradient(#fff 780px,#fff0 804px)'), dark = P.dark(page), ring = P.ring(page, RED, 8)
+const there = line(page, 'Right there'), said = line(page, 'Yes, that knee', 104), home = line(page, 'Homework you’ll do', 92, 'color:#fff'), dot = M.disc(page, RED), rip = document.createElement('canvas'); rip.width = W; rip.height = H; rip.className = 'a'; page.append(rip)
+const hour = el(S, 'scene', '', 'background:#121314'), rows = ['one', 'two', 'three', 'four'].map((n) => Object.assign(P.shot(hour, 'hour', { of: n }), { n }))
+const arc = (r) => `M540 ${470 - r}a${r} ${r} 0 1 1-.1 0`, rail = M.path(hour, arc(215), { w: 26, colour: '#25292b' }), run = M.path(hour, arc(215), { w: 26, colour: '#86c5c0' }), mins = el(hour, 'say num', '', 'font-size:190px;color:#fff'), unit = el(hour, 'tag', 'minutes, one person', 'color:#86c5c0')
+const fees = el(S, 'scene', '', 'background:#fff'), price = P.shot(fees, 'fees', { of: [0, 0, 390, 680] }), feeRing = P.ring(fees, RED, 8)
+const book = el(S, 'scene', '', 'background:#fff'), q1 = P.shot(book, 'running', { br: 0 }), q2 = P.shot(book, 'lifting', { br: 0 }), flood = M.disc(S, MAIN), hand = M.pointer(S, 'hand', 190)
+/* ---- up again */
+const lift = el(S, 'scene', '', `background:${MAIN}`), up = el(lift, 'scene'); stairs(up, true, '#07524f', '#fff')
+const two = line(lift, 'Two at a time', 0, 'color:#fff'), climb = [0, 2, 4, 6, 8, 10, 12, 14], ua = (i) => [(i + .5) * SW, -i * SH - R - 5]
+const title = M.word(lift, 'Stride', 210, { weight: 700, track: -.045, colour: '#fff' }), tag = line(lift, 'Physiotherapy in Hillside, Bulawayo', 44, 'color:#c6e5e2;font-weight:560;letter-spacing:-.015em'), last = M.disc(lift, '#ff8a75')
+
+/* ---- poses of the shots: a part of the screen, brought to a place on the stage */
+const A = { near: P.frame(spots, 'knee', { wide: .235, y: 1050 }), whole: P.frame(spots, undefined, { wide: 1, y: 1050 }) }
+const same = (q) => ({ ...q, y: q.y + (knee.shot.h - spots.shot.h) / 2 * q.s })                          // the same place for the taller shot
+const B = { near: same(A.near), whole: same(A.whole), says: P.frame(knee, 'says', { wide: .84, y: 1000 }), home: P.frame(knee, 'home', { wide: .84, y: 1040 }) }
+const spotOf = (t) => P.rect(spots, 'knee', poseA(t)), poseA = (t) => P.pose(t, [T.page + .1, A.near], [T.page + .95, A.whole]), poseB = (t) => P.pose(t, [T.page + .1, B.near], [T.page + .95, B.whole], [T.says - .55, B.whole], [T.says, B.says], [T.home - .5, B.says], [T.home, B.home])
+const QP = P.frame(q1, undefined, { wide: .96, y: 940 }), pickAt = P.rect(q1, 'pick', QP), goAt = P.rect(q2, 'go', QP), feeAt = P.frame(price, 'list', { wide: .84, y: 1040 })
+
+/* ---- heard */
+const low = ['E5', 'D5', 'C5', 'B4', 'A4', 'G4', 'F4', 'E4', 'D4']
+lands.forEach((t, i) => { if (t >= 0) { hear(t, 'knock', .5 + i * .04); hear(t, 'piz:' + low[i], .5); if (i > 2) hear(t, 'thump', .15 + i * .05); if (i > 4) hear(t + .03, 'wrong', .12 + (i - 5) * .06) } })
+hear(5.5, 'creak', .5); [6.1, 6.8, 7.5].forEach((t, i) => { hear(t, 'pop', .5, [-.3, .2, 0][i]); hear(t, 'vib:' + ['G4', 'A4', 'E4'][i], .35) })
+hear(T.push, 'down', .3); hear(T.page - .34, 'suck', .5); hear(T.page, 'bloom', .6)
+hear(T.press, 'click', .9); hear(T.press, 'land', .7); hear(T.press + .02, 'vib:C5', .6); hear(T.press + .02, 'vib:E5', .5)
+hear(T.says - .5, 'slide', .45); hear(T.says + .1, 'check', .45); hear(T.home - .45, 'slide', .4); hear(T.home + .05, 'long', .3)
+hear(T.hour - .1, 'whoosh', .4); [0, 1, 2, 3].forEach((i) => { const t = T.hour + .45 + i * .6; hear(t, 'paper', .4); hear(t, 'vib:' + ['C5', 'D5', 'E5', 'G5'][i], .5); for (let j = 1; j < 5; j++) hear(t + j * .08, 'tick', .22) })
+hear(T.fees, 'long', .35); hear(T.fees + .55, 'coin', .55)
+hear(T.book - .2, 'slide', .5); hear(T.pick, 'click', .8); hear(T.pick + .05, 'pop', .5); hear(T.go, 'click', .9); hear(T.go + .05, 'bloom', .9)
+climb.forEach((n, i) => { const t = T.up + .1 + i * .3; hear(t, 'knock', .6, -.3 + i * .08); hear(t, 'mar:' + ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'][i], .6, -.3 + i * .08) })
+hear(T.up + 2.3, 'zip', .4); [0, 1, 2, 3, 4, 5].forEach((i) => hear(T.name - .1 + i * .05, 'knock', .35)); hear(T.name + .6, 'land', .8); ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => hear(T.name + .6 + i * .07, 'vib:' + n, .5)); hear(T.name + .7, 'shimmer', .3)
+
+const come = (e, t, a, z, y, o = {}) => { put(e, { y, o: t > a - .05 && t < z + .4 ? 1 : 0 }); M.settle(e.w, t, a, { pale: '#bfe0dd', via: '#3c9a94', ink: INK, gap: .13, out: z, ...o }) }
+const onDark = { pale: '#4d6f6d', via: '#86c5c0', ink: '#ffffff' }
+
+function seek(t) {
+  /* 1. down the stairs: the camera hangs on the dot and comes a little late */
+  const o = M.hop(t, walk, R), lag = (u) => { let x = 0, y = 0; for (let j = 0; j < 10; j++) { const q = M.hop(u - j * .05, walk, R), i = Math.max(0, walk.findIndex((z) => z.t > u - j * .05) - 1), base = u - j * .05 >= walk.at(-1).t ? walk.at(-1).y : mix(walk[i].y, walk[Math.min(walk.length - 1, i + 1)].y, clamp((u - j * .05 - walk[i].t) / .6)); x += q.x / 10; y += base / 10 } return [x, y] }
+  const c = lag(t), close = k(t, [T.push, 1], [T.page, 120 / R, E.ioQuint]), hit = lands.reduce((s, a, i) => s + (t > a && i > 2 ? Math.exp(-(t - a) * 16) * Math.cos((t - a) * 60) * i * 1.3 : 0), 0)
+  const end = P.rect(spots, 'knee', A.near), target = k(t, [T.push, 0], [T.page, 1, E.ioQuint])
+  css(down, { display: t < T.page + .6 ? 'block' : 'none' })
+  M.camera(down, t, { x: () => mix(c[0] + 40, o.x + (540 - end.x) / close, target), y: () => mix(c[1] - 90, o.y + (960 - end.y) / close, target) + hit, s: () => close })
+  M.dot(ball, o, R)
+  count.forEach((e, i) => { const a = lands[i] ?? 99, u = p(t, a, a + .3, E.spring), on = t >= a ? 1 : 0; put(e, { x: (i + .5) * SW, y: i * SH + 88, s: on ? 1 + .35 * (1 - u) : 1 }); css(e, { color: on ? RED : '#86c5c0' }) })
+  waves.forEach((e, i) => { const u = clamp((t - lands[i]) / .5); put(e, { x: at(i)[0], y: at(i)[1] + R, sx: .4 + u * (1 + i * .1), sy: (.4 + u * (1 + i * .1)) * .3, o: u > 0 && u < 1 ? (1 - u) * (.35 + i * .07) : 0 }) })
+  come(l1, t, .1, 2.2, 330); come(l2, t, 2.5, 4.9, 330); come(l3, t, 5.25, 8.35, 290)
+  M.flash(things, t, [5.95, 6.7, 7.45, 8.45], { y: 410 }); come(ask, t, T.ask, T.page - .1, 400)
+
+  /* 2. the dot is the spot on the page */
+  const q = spotOf(t), onPage = t >= T.page && t < T.hour + .5
+  M.open(page, t, T.page, { x: end.x, y: end.y, r0: 120, d: .6 }); if (t >= T.hour + .5) css(page, { display: 'none' })
+  if (onPage) {
+    P.put(spots, t, poseA, { o: t < T.press + .2 ? 1 : 0 }); P.put(knee, t, poseB, { o: P.swap(knee, t, T.press) })
+    const pr = p(t, T.press - .08, T.press, E.out)
+    M.dot(dot, { x: q.x, y: q.y }, mix(120, 17 * poseA(t).s, k(t, [T.page + .1, 0], [T.page + .95, 1, E.ioQuint])) * (1 - .2 * pr) * (1 + .05 * Math.sin(t * 9)), 200, t < T.press ? 1 : 0)
+    M.ripple(rip, t, T.press, { x: q.x, y: q.y, R: 330, colour: RED, d: .8, cell: 22 })
+    put(veil, { x: W / 2, y: 403, o: p(t, T.says - .3, T.says) * (1 - p(t, T.home - .5, T.home - .35)) })
+    come(there, t, T.press + .1, T.says - .55, 330); come(said, t, T.says + .1, T.home - .6, 540); come(home, t, T.home + .2, T.hour - .15, 560, onDark)
+    P.around(ring, t, T.says + .25, T.home - .6, P.rect(knee, 'says', B.says), { pad: 42, br: 46 }); P.light(dark, t, T.home - .1, 99, P.rect(knee, 'home', B.home), { pad: 44, br: 48 }); css(dark, { boxShadow: `0 0 0 4000px rgba(18,19,20,${mix(.95, 1, p(t, T.hour - .3, T.hour)).toFixed(3)})` })
+  }
+  /* 3. the dark of that light is the ground of the hour */
+  css(hour, { display: t >= T.hour && t < T.fees + .6 ? 'block' : 'none' })
+  if (t >= T.hour && t < T.fees + .6) {
+    const part = [0, 10, 25, 50, 60], g = (i) => T.hour + .45 + i * .6, z = k(t, [g(0), 0], ...[0, 1, 2, 3].map((i) => [g(i) + .45, part[i + 1], E.out]))
+    M.draw(rail, t, T.hour, T.hour + .4); css(run, { strokeDasharray: `${z / 60} 2`, visibility: z > 0 ? 'visible' : 'hidden' }); mins.textContent = Math.round(z); put(mins, { y: 470, s: p(t, T.hour, T.hour + .5, E.spring) }); put(unit, { y: 770, o: p(t, T.hour + .3, T.hour + .7) })
+    rows.forEach((e, i) => { const s = 900 / e.cut[2], shut = (j) => (j < 3 ? p(t, g(j + 1) - .1, g(j + 1) + .35, E.ioQuint) : 0), high = (j) => mix(rows[j].cut[3], 58, shut(j)), u = p(t, g(i) - .05, g(i) + .5, E.spring); let y = 850; for (let j = 0; j < i; j++) y += high(j) * s + 30 * shut(j); css(e, { height: high(i) + 'px' }); put(e, { x: W / 2, y: y + high(i) * s / 2 + (1 - u) * 120, s, o: Math.min(1, u * 1.5) * mix(1, .6, shut(i)) }) })
+  }
+  /* 4. what it costs */
+  css(fees, { display: t >= T.fees && t < T.book + .6 ? 'block' : 'none' }); if (t >= T.fees && t < T.book + .6) { M.wipe(fees, E.sine(clamp((t - T.fees) / .5)), 0, 30); P.put(price, t, () => ({ ...feeAt, y: feeAt.y - 20 * (t - T.fees) * .4 })); const fq = P.rect(price, 'first', { ...feeAt, y: feeAt.y - 20 * (t - T.fees) * .4 }); P.around(feeRing, t, T.fees + .5, 99, fq, { pad: 34, br: 44 }) }
+  /* 5. what would you like to get back to */
+  const bx = p(t, T.book - .25, T.book + .35, E.outQuint); css(book, { display: t >= T.book - .25 && t < T.go + .6 ? 'block' : 'none', transform: `translateY(${((1 - bx) * H).toFixed(1)}px)`, borderRadius: '0' })
+  put(q1, { ...QP, o: 1 }); put(q2, { ...QP, o: t >= T.pick ? 1 : 0 })
+  const pressing = Math.max(...[T.pick, T.go].map((a) => p(t, a - .09, a, E.out) * (1 - p(t, a + .02, a + .25))))
+  M.point(hand, t, (u) => ({ x: k(u, [T.book + .1, 1180], [T.pick - .12, pickAt.x + 90, E.io], [T.pick + .35, pickAt.x + 90], [T.go - .12, goAt.x + 60, E.io], [T.go + .3, goAt.x + 60], [T.go + .8, 1250, E.io]), y: k(u, [T.book + .1, 1900], [T.pick - .12, pickAt.y + 6, E.io], [T.pick + .35, pickAt.y + 6], [T.go - .12, goAt.y + 8, E.io], [T.go + .3, goAt.y + 8], [T.go + .8, 2100, E.io]), o: u > T.book && u < T.go + .25 ? 1 : 0 }), pressing)
+  const fl = clamp((t - T.go - .03) / .5); M.dot(flood, { x: goAt.x, y: goAt.y }, mix(30, 1900, E.io(fl)), 200, t > T.go + .03 && t < T.up + .2 ? 1 : 0)
+
+  /* 6. up, two at a time */
+  css(lift, { display: t >= T.up - .07 ? 'block' : 'none' }); if (t < T.up - .07) return
+  const ut = climb.map((n, i) => ({ t: T.up + .1 + i * .3, x: ua(n)[0], y: ua(n)[1], h: 150 })), jump = [{ t: T.up - .2, x: ua(0)[0] - SW * 2, y: ua(0)[1] }, ...ut], uo = M.hop(t, jump, R)
+  let cx = 0, cy = 0; for (let j = 0; j < 8; j++) { const g = M.hop(t - j * .05, jump, R), u = clamp((t - j * .05 - ut[0].t) / (ut.at(-1).t - ut[0].t)); cx += g.x / 8; cy += mix(ut[0].y, ut.at(-1).y, u) / 8 }
+  const off = p(t, T.name - .55, T.name + .05, E.in); M.camera(up, t, { x: () => cx + 60, y: () => cy - 60 - off * 2100, s: () => 1 }); put(up, { x: W / 2, y: H / 2, o: 1 }); M.camera(up, t, { x: () => cx + 60, y: () => cy - 60 - off * 2100, s: () => 1 })
+  come(two, t, T.up + .25, T.name - .75, 380, onDark)
+  /* 7. the last leap ends as the full stop */
+  const ly = 900, dotAt = [W / 2 + title.W / 2 + 14, ly + 31], lr = mix(R, 21, p(t, T.name - .4, T.name + .5, E.io)), from = [540 + (ut.at(-1).x - cx - 60), 960 + (ut.at(-1).y - cy + 60)]
+  const fin = t < ut.at(-1).t + .05 ? { ...uo, x: 540 + uo.x - cx - 60, y: 960 + uo.y - cy + 60 } : M.hop(t, [{ t: ut.at(-1).t + .05, x: from[0], y: from[1] }, { t: T.name + .6, x: dotAt[0], y: dotAt[1], h: 520 }, { t: T.name + .85, x: dotAt[0], y: dotAt[1], h: 40 }], lr)
+  M.dot(last, fin, lr)
+  put(title, { x: W / 2 - 16, y: ly, o: t > T.name - .3 ? 1 : 0 }); title.sp.forEach((s, i) => { const u = p(t, T.name - .25 + i * .05, T.name + .35 + i * .05, E.spring); M.letter(s, { y: (1 - u) * 900, sy: 1 + (1 - clamp(u)) * .8, o: u > 0 ? 1 : 0 }) })
+  come(tag, t, T.name + .95, 99, 1068, { pale: '#2b807b', via: '#86c5c0', ink: '#d9efed', gap: .08 })
+}
+window.film = { length: T.end, ready: async () => { await Promise.all([document.fonts.load('700 40px Overpass'), document.fonts.load('560 40px Overpass')]); M.measure(title) }, seek }
+</script></body></html>

@@ -15,6 +15,7 @@ node scripts/build.mjs --check                                # is everything in
 python3 skills/sound-effects/scripts/studio.py doctor         # what the sound tools need
 node skills/graphic-design/scripts/poster.mjs doctor          # what the poster tools need
 node skills/frontend-design/scripts/check.mjs doctor          # what the page checker needs
+node skills/motion-design/scripts/film.mjs doctor             # what the film tools need
 ```
 
 To try your copy in Claude Code: `/plugin marketplace add /path/to/knowmotion`, then `/plugin install sound-effects@knowmotion`. For other agents: `npx skills add /path/to/knowmotion`.

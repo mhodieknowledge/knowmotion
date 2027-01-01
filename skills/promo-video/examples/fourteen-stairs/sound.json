@@ -1,0 +1,5 @@
+{
+  "bpm": 100,
+  "bed": { "name": "tiptoe", "start": 0, "drop": 12, "end": 30.6 },
+  "rest": [[8.55, 10.75]]
+}

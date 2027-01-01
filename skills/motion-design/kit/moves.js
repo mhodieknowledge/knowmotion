@@ -67,8 +67,7 @@ M.open = (e, t, a, { x = F.W / 2, y = F.H / 2, r0 = 0, d = 0.46, W = F.W, H = F.
 }
 /** A soft edge passes over an element and shows it. x 0..1; deg 0 = upwards, 90 = to the right. */
 M.wipe = (e, x, deg = 0, soft = 26) => {
-  if (x <= 0) return F.css(e, { visibility: 'hidden' })
-  const q = lerp(0, 100 + soft, x), m = x >= 1 ? 'none' : `linear-gradient(${deg}deg,#000 ${q - soft}%,transparent ${q}%)`
+  const q = lerp(0, 100 + soft, x), m = x >= 1 ? 'none' : x <= 0 ? 'linear-gradient(transparent,transparent)' : `linear-gradient(${deg}deg,#000 ${q - soft}%,transparent ${q}%)`
   F.css(e, { visibility: 'visible', maskImage: m, webkitMaskImage: m })
 }
 /** A second look of the same scene spreads from a point (a toggle, a tap), its edge blurred. */

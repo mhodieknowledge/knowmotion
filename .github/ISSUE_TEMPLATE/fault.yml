@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: dropdown
     id: skill
-    attributes: { label: "Which skill?", options: [frontend-design, graphic-design, sound-effects, installing, something else] }
+    attributes: { label: "Which skill?", options: [frontend-design, graphic-design, motion-design, promo-video, sound-effects, installing, something else] }
     validations: { required: true }
   - type: textarea
     id: asked

@@ -1,0 +1,12 @@
+{
+  "url": "https://example.com/stride/",
+  "width": 390, "height": 844, "scale": 4, "hide": [".bar"],
+  "shots": [
+    { "name": "spots", "do": [["scroll", "#hurt"], ["click", "#s2"]], "of": "#hurt .body", "pad": 18, "boxes": { "knee": "#s3" } },
+    { "name": "knee", "do": [["click", "#s3"]], "of": "#hurt .hurt", "pad": 18, "boxes": { "body": "#hurt .body", "knee": "#s3", "head": "#p3 h3", "says": "#p3 .lede", "start": "#p3 dl > div:nth-child(1)", "home": "#p3 dl > div:nth-child(2)", "most": "#p3 dl > div:nth-child(3)", "all": "#p3" } },
+    { "name": "hour", "do": [["scroll", "#hour"]], "of": "#hour", "boxes": { "one": "#hour li:nth-child(1)", "two": "#hour li:nth-child(2)", "three": "#hour li:nth-child(3)", "four": "#hour li:nth-child(4)", "list": "#hour ol", "head": "#hour h2" } },
+    { "name": "fees", "do": [["scroll", "#fees"]], "of": "#fees", "pad": 18, "boxes": { "first": "#fees .rows > div:nth-child(1)", "price": "#fees .num", "list": "#fees .rows" } },
+    { "name": "running", "do": [["scroll", "#book"]], "of": "#book .ask", "boxes": { "go": "#go", "pick": "#back button:nth-child(3)" } },
+    { "name": "lifting", "do": [["click", "#back button:nth-child(3)"]], "of": "#book .ask", "boxes": { "go": "#go", "pick": "#back button:nth-child(3)" } }
+  ]
+}
