@@ -1,0 +1,5 @@
+{
+  "bpm": 120,
+  "bed": { "name": "marimba", "start": 0.5, "drop": 7, "end": 14.55 },
+  "rest": [[3.4, 5.4]]
+}

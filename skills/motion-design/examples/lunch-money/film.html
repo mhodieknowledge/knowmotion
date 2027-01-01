@@ -1,0 +1,94 @@
+<!doctype html><html lang="en" data-size="1080x1920"><meta charset="utf-8"><title>Lunch money</title>
+<link rel="stylesheet" href="../../kit/base.css"><script src="../../kit/film.js"></script><script src="../../kit/moves.js"></script><script src="../../kit/player.js"></script>
+<!--
+  One sentence: a coin rolls away on the way to school; a card comes back.
+  Tuck is an invented card for school tuck shops. The food is four pictures from an image model.
+  One coin all through: it is the o in "money", it rolls out of the word and into a hole, comes back as a card,
+  pays for lunch, and ends as the full stop after the name.
+-->
+<style>
+.stage { background: #ffd95a; color: #17143a; font-family: Jakarta, sans-serif }
+.h { font-size: 112px; font-weight: 700; letter-spacing: -.05em; word-spacing: .07em; line-height: 1.02; white-space: nowrap }
+.coin { width: 200px; height: 200px; border-radius: 50%; background: #ff8f73; display: grid; place-items: center; font-size: 118px; font-weight: 760; color: #17143a; line-height: 1 } .coin::after { content: ''; position: absolute; inset: 14px; border-radius: 50%; border: 6px solid #17143a22 }
+.card { border-radius: 60px; overflow: hidden; background: #ff8f73 } .card > div { position: absolute; inset: 0; padding: 52px 56px; display: flex; flex-direction: column; justify-content: space-between } .card b { font-weight: 760; font-size: 84px; letter-spacing: -.06em; line-height: 1 }
+.card small { font-size: 38px; font-weight: 600; letter-spacing: -.03em } .card .sum { font-size: 168px; letter-spacing: -.07em } .row { display: flex; justify-content: space-between; align-items: center }
+.wh { height: 160px; overflow: hidden } .wh span { display: block; height: 160px; line-height: 150px }
+.tag { font-size: 46px; font-weight: 700; letter-spacing: -.04em; background: #fff; border-radius: 60px; padding: 14px 30px 17px; white-space: nowrap }
+.ring { width: 200px; height: 200px; border-radius: 50%; border: 7px solid #17143a }
+</style><body><div class="stage" id="S"></div><script>
+const S = document.getElementById('S'), { p, k, put, el, css, clamp, mix, hear, W, H } = F
+const INK = '#17143a', CORAL = '#ff8f73', b = M.beat(107), FLOOR = 1290, SHELF = 1230, CW = 820, CH = 500
+const T = { roll: b(1), hole: b(1, 4), drop: b(1, 12), day: b(2), open: b(3, 2), card: b(3, 10), turn: b(4, 8), tap: b(5, 8), one: b(7), back: b(8, 8), land: b(8, 14), end: 25 }
+const line = (root, text, style = '') => { const e = el(root, 'h', '', style); e.w = F.words(e, text); return e }
+const SOFT = { pale: '#b9962a', via: '#6b5a33', ink: INK }, DARK = { pale: '#3c3870', via: '#a79cf0', ink: '#fff' }, MINT = { pale: '#8fcfae', via: '#4c7a74', ink: INK }
+const say = (e, t, a, z, y, c) => { put(e, { y, o: t > a - .02 && t < z + .5 ? 1 : 0 }); M.settle(e.w, t, a, { ...c, gap: .13, out: z }) }
+
+/* 1. yellow: the word, the coin in it, the hole, the day */
+const day1 = el(S, 'scene'), lunch = M.word(day1, 'Lunch', 300, { weight: 760, track: -.06, colour: INK }), money = M.word(day1, 'money', 300, { weight: 760, track: -.06, colour: INK })
+const hole = el(day1, '', '', `width:270px;height:78px;border-radius:50%;background:${INK}`), rolls = line(day1, 'rolls away')
+const gone = el(day1, 'h', 'Gone by'), days = el(day1, 'h wh', `<div>${['Friday', 'Thursday', 'Wednesday', 'Tuesday'].map(d => `<span>${d}</span>`).join('')}</div>`, 'text-align:center;width:900px')
+/* 2. night: it comes back as a card. 3. mint: lunch. 4. yellow again: the name. Each ground holds its own scene, so the next one covers it whole */
+const night = el(S, 'scene', '', `background:${INK}`), lives = line(night, 'So put it on a card'), load = line(night, 'You load it', 'font-size:104px'), taps = line(night, 'Rudo taps it', 'font-size:104px')
+const mint = el(S, 'scene', '', 'background:#bdeed3'), shelf = el(mint, '', '', `width:1080px;height:${H - SHELF}px;background:#a5dfbf`)
+const food = [['apple', 230, 'Apple $0.40', .5], ['bun', 560, 'Bun $0.60', .58], ['juice', 880, 'Juice $0.80', .5]].map(([f, x, tag, s], i) => ({ x, s, at: b(5, 12 + i * 4), img: el(mint, '', `<img src="img/${f}.webp" style="display:block;height:420px">`), tag: el(mint, 'tag', tag) }))
+const sam = [0, 1].map(() => el(mint, '', '<img src="img/samoosa.webp" style="display:block;height:420px">')), ok = el(mint, 'tag', 'Samoosa $1.20'), lunchT = line(mint, 'Tap. Lunch.'), oneT = line(mint, 'One samoosa a day')
+const end = el(S, 'scene', '', 'background:#ffd95a'), name = M.word(end, 'Tuck', 380, { weight: 760, track: -.065, colour: INK }), tag = el(end, 'h', '', 'font-size:60px;letter-spacing:-.04em;font-weight:640'), tagW = F.words(tag, 'Lunch money that can’t get lost')
+/* the coin and the card stand over every ground */
+const ring = [0, 1].map(() => el(S, 'ring')), slab = el(S, 'card'), front = el(slab, '', `<div><div class="row"><b>Tuck</b><svg width="92" height="92" viewBox="0 0 28 28"><rect width="28" height="28" rx="10" fill="${INK}"/><path d="M6 10h16v2.500a8 8 0 0 1-16 0Z" fill="#ffd95a"/></svg></div><div class="row"><small>Good for one lunch a day</small></div></div>`.replace(/^<div>|<\/div>$/g, ''))
+const back = el(S, 'card', `<div><div class="row"><small>Rudo, Grade 4</small><small>Today</small></div><b class="sum num">$5.00</b></div>`, `width:${CW}px;height:${CH}px;background:#fff`), sum = back.querySelector('.sum')
+const coin = el(S, 'coin', '1')
+front.style.cssText = `position:absolute;inset:0;padding:52px 56px;display:flex;flex-direction:column;justify-content:space-between`
+
+/* heard */
+;[0, 1, 2, 3, 4].forEach(i => { hear(.14 + i * .05, 'knock', .55, -.3 + i * .15); i !== 1 && hear(.5 + i * .05, 'knock', .55, -.3 + i * .15) })
+hear(b(0, 10), 'land', .9, -.1); hear(b(0, 10), 'mar:G4', .5, -.1)
+hear(T.roll, 'creak', .4, -.1); hear(T.hole, 'pop', .5, .2); [[4, 'D5'], [8, 'C5']].forEach(([s, n], i) => { hear(b(1, s), 'knock', .7, -.3 + i * .3); hear(b(1, s), 'mar:' + n, .55, -.3 + i * .3) }); hear(T.drop, 'gulp', .9, .25); hear(T.drop + .1, 'down', .4, .2)
+hear(T.day, 'dropout', .5); M.clicks(T.day + .2, 1.1, 3).forEach((t, i) => hear(t, 'wheel', .5 + i * .1)); hear(T.day + 1.3, 'land', .7); hear(T.day + 1.3, 'wrong', .35)
+hear(T.open - .34, 'suck', .6); hear(T.open, 'bloom', .9); hear(b(3, 7), 'pop', .8); hear(T.card, 'stretch', .6); hear(T.card + .1, 'vib:G4', .5)
+hear(T.turn, 'paper', .7); hear(T.tap - .3, 'whoosh', .4); hear(T.tap, 'click', .9); hear(T.tap, 'ding', .6); hear(T.tap + .02, 'bloom', .6)
+food.forEach((f, i) => { hear(f.at, 'land', .75, -.3 + i * .3); hear(f.at, 'mar:' + ['C5', 'E5', 'G5'][i], .55, -.3 + i * .3); hear(f.at + .1, 'tick', .4, -.3 + i * .3) })
+hear(T.one - .2, 'slide', .5); hear(b(7, 6), 'land', .8); hear(b(7, 6), 'mar:C6', .5); hear(b(7, 6) + .12, 'tick', .4); hear(b(7, 14), 'bub', .8, .2); hear(b(7, 14) + .05, 'wrong', .7, .2); hear(b(8, 2), 'zip', .4, .4)
+hear(T.back - .1, 'shrink', .6); hear(T.land, 'land', .9); hear(T.land, 'bloom', .8); [0, 1, 2, 3].forEach(i => hear(b(9, i), 'knock', .6, -.3 + i * .15)); hear(b(9, 6), 'land', .8, .3); ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => hear(b(9, 6) + i * .14, 'mar:' + n, .6)); hear(b(9, 7), 'shimmer', .35)
+
+const LY = 560, MY = 850
+function seek(t) {
+  /* 1 */
+  css(day1, { display: t < T.open + .5 ? 'block' : 'none' })
+  const o = money.l[1], ox = W / 2 + o.x, oy = MY + 50, R = 82
+  put(lunch, { y: LY }); put(money, { y: MY }); M.fall(lunch, t, i => .14 + i * .05, { out: T.day }); M.fall(money, t, i => .5 + i * .05, { out: T.day + .05 }); css(money.sp[1], { opacity: '0' })
+  const hs = p(t, T.hole, T.hole + .4, E.spring); put(hole, { x: 800, y: t > T.open - .35 ? mix(FLOOR + R, H / 2, E.io(clamp((t - T.open + .35) / .35))) : FLOOR + R, s: hs, sy: hs * mix(1, 270 / 78, E.io(clamp((t - T.open + .35) / .35))), o: hs > .01 ? 1 : 0 })
+  say(rolls, t, b(1, 3), T.day - .1, 1560, SOFT)
+  const q = p(t, T.day + .1, T.day + .5); put(gone, { y: 700 + (1 - q) * 60, o: t < T.open + .5 ? q : 0 }); put(days, { y: 875 + (1 - q) * 60, o: t < T.open + .5 ? q : 0 }); M.wheel(days.firstChild, t, T.day + .2, 1.1, 160, 3)
+  /* 2 */
+  if (t < T.tap + .6) M.open(night, t, T.open, { x: 800, y: H / 2, r0: 135, d: .5 }); else css(night, { display: 'none' })
+  say(lives, t, T.card, T.turn - .3, 1400, DARK); say(load, t, T.turn + .1, T.tap - .35, 1370, DARK); say(taps, t, T.turn + .5, T.tap - .3, 1490, DARK)
+  /* 3 */
+  const over = t > T.land + .6; if (over) css(mint, { display: 'none' }); else M.open(mint, t, T.tap, { x: W / 2, y: 820, r0: 40, d: .55 })
+  put(shelf, { y: SHELF + (H - SHELF) / 2 }); say(lunchT, t, b(5, 11), T.one - .2, 1610, MINT); say(oneT, t, b(7, 4), T.back - .1, 1610, MINT)
+  food.forEach((f, i) => { const r = 210 * f.s, a = M.hop(t, [{ t: f.at - .4, x: f.x, y: -200 }, { t: f.at, x: f.x, y: SHELF - r + 14, h: 0 }, { t: f.at + .24, x: f.x, y: SHELF - r + 14, h: 34 }], r), z = Math.max(0, t - T.one + .2 - i * .06), g = -900 * z + 3600 * z * z; put(f.img, { x: a.x + 200 * z, y: a.y + g, sx: a.sx * f.s, sy: a.sy * f.s, r: 90 * z, o: t > f.at - .4 && g < 1500 ? 1 : 0 }); put(f.tag, { x: f.x, y: 1330, s: M.pop(t, f.at + .08, T.one - .2) }) })
+  const s1 = M.hop(t, [{ t: b(7, 6) - .4, x: 430, y: -200 }, { t: b(7, 6), x: 430, y: SHELF - 112, h: 0 }, { t: b(7, 6) + .24, x: 430, y: SHELF - 112, h: 40 }], 126), s2 = M.hop(t, [{ t: b(7, 14) - .42, x: 700, y: -200 }, { t: b(7, 14), x: 700, y: SHELF - 112, h: 0 }, { t: b(8, 2), x: 830, y: SHELF - 112, h: 130 }, { t: b(8, 6), x: 1320, y: SHELF + 200, h: 420 }], 126), goes = Math.max(0, t - T.back + .1)
+  put(sam[0], { x: s1.x, y: s1.y - 700 * goes + 3800 * goes * goes, sx: s1.sx * .6, sy: s1.sy * .6, r: -80 * goes, o: t > b(7, 6) - .4 && goes < .8 ? 1 : 0 }); put(sam[1], { x: s2.x, y: s2.y, sx: s2.sx * .6, sy: s2.sy * .6, r: 200 * p(t, b(7, 14), b(8, 6), x => x * x), o: t > b(7, 14) - .42 && t < b(8, 6) ? 1 : 0 }); put(ok, { x: 430, y: 1330, s: M.pop(t, b(7, 6) + .08, T.back - .1) })
+  /* 4 */
+  M.open(end, t, T.land, { x: W / 2, y: FLOOR, r0: 20, d: .55 }); put(name, { x: W / 2 - 46, y: 860, o: t > T.land ? 1 : 0 }); M.fall(name, t, i => b(9, i), { from: 1200 })
+  put(tag, { y: 1150, o: t > b(9, 8) ? 1 : 0 }); M.settle(tagW, t, b(9, 9), { ...SOFT, gap: .08 })
+
+  /* the coin: in the word, out of it, gone; back; the full stop */
+  const last = name.l[3], dotX = W / 2 - 46 + last.x + last.w / 2 + 42, dotY = 860 + 380 * .5 - 88, first = M.hop(t, [{ t: b(0, 10) - .45, x: ox, y: -200 }, { t: b(0, 10), x: ox, y: oy, h: 0 }, { t: b(0, 12), x: ox, y: oy, h: 60 }, { t: T.roll, x: ox, y: oy }, { t: b(1, 4), x: 250, y: FLOOR, h: 260 }, { t: b(1, 8), x: 530, y: FLOOR, h: 220 }, { t: T.drop, x: 800, y: FLOOR, h: 190 }], R)
+  const sink = p(t, T.drop, T.drop + .16, E.in), up = p(t, b(3, 7), b(3, 7) + .4, E.spring), low = T.back + .35
+  if (t < T.drop + .2) put(coin, { x: first.x, y: first.y + sink * 90, sx: first.sx * R / 100 * (1 - sink), sy: first.sy * R / 100 * (1 - sink), r: 360 * p(t, T.roll, T.drop, x => x) * 2, o: sink < 1 ? 1 : 0 })
+  else if (t < low) put(coin, { x: W / 2, y: 820, s: .9 * up, o: t > b(3, 7) && t < T.card + .05 ? 1 : 0, r: (1 - p(t, b(3, 7), b(3, 7) + .5)) * -120 })
+  else { const e = M.hop(t, [{ t: low, x: W / 2, y: 640 }, { t: T.land, x: W / 2, y: FLOOR - 90, h: 130 }, { t: b(9, 6), x: dotX, y: dotY, h: 700 }, { t: b(9, 8), x: dotX, y: dotY, h: 50 }], 90), size = mix(.9, .36, p(t, T.land, b(9, 6), E.io)); put(coin, { x: e.x, y: e.y, sx: e.sx * size, sy: e.sy * size, r: 360 * p(t, T.land, b(9, 6), E.io) }) }
+  coin.style.fontSize = '118px'
+
+  /* the card: the coin pulled wide; turned over; up to the till; and back to a coin */
+  const wide = E.spring(clamp((t - T.card) / .6)), lift = E.ioQuint(clamp((t - T.tap + .42) / .42)), no = t > b(7, 14) ? Math.exp(-(t - b(7, 14)) * 7) * Math.sin((t - b(7, 14)) * 46) * 34 : 0, shut = E.ioQuint(clamp((t - T.back) / .35)), fl = t > T.card + 1 ? F.drift(t, 2) * 7 : 0
+  const pose = { x: W / 2 + no, y: mix(820, 560, lift) + fl + (1 - M.press(t, T.tap, .3)) * 120 + 80 * shut, r: fl * .12 + no * .05 }
+  const turned = t > T.turn + .5
+  if (t < T.card || turned) put(slab, { o: 0 })
+  M.flip(slab, back, t, T.turn, { ...pose, o: t >= T.card && t < low ? 1 : 0, w: mix(180, CW, turned ? 1 - shut : wide), h: mix(180, CH, turned ? 1 - shut : wide), br: mix(90, 60, turned ? 1 - shut : wide) })
+  css(front, { opacity: String(p(t, T.card + .2, T.card + .45)) }); css(back.firstChild, { opacity: String(1 - clamp(shut * 4)) }); css(back, { background: F.color('#ffffff', CORAL, clamp(shut * 1.4)) })
+  const steps = [[food[0].at, 4.6], [food[1].at, 4], [food[2].at, 3.2], [b(7, 6), 2]], n = steps.findLast(x => t >= x[0] + .06), v = '$' + (n ? n[1] : 5).toFixed(2); if (sum.textContent !== v) sum.textContent = v; css(sum, { transformOrigin: '0 60%', transform: `scale(${n ? 1 + .09 * (1 - p(t, n[0] + .06, n[0] + .5)) : 1})` })
+  ring.forEach((e, i) => { const u = clamp((t - T.tap - i * .14) / .7); put(e, { x: W / 2, y: 820, s: .5 + 4 * E.out(u), o: u > 0 && u < 1 ? .5 * (1 - u) : 0 }) })
+}
+window.film = { length: T.end, ready: async () => { await document.fonts.load('700 40px Jakarta'); [lunch, money, name].forEach(M.measure) }, seek }
+</script></body></html>

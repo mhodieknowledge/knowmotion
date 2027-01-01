@@ -14,9 +14,10 @@ Free, open source design skills for coding agents such as Claude Code, Codex and
 |---|---|
 | [`frontend-design`](skills/frontend-design/SKILL.md) | Websites, landing pages, dashboards and app screens in one of four complete looks, checked in a real browser for overlaps, contrast, thumb sizes and the habits that make pages look generated |
 | [`graphic-design`](skills/graphic-design/SKILL.md) | Posters, flyers, social posts and adverts: a photoreal picture from an image maker, with live type, message cards, real screens and your logo set on top |
+| [`motion-design`](skills/motion-design/SKILL.md) | Motion graphics as exact 60 frames a second video: fifty ready moves, fourteen films taken apart scene by scene, and one tool that draws, scores and checks |
 | [`sound-effects`](skills/sound-effects/SKILL.md) | 49 sound effects, six music beds and a mixer, all worked out in code; gives a silent video its sound |
 
-On the way: `motion-design`, `promo-video` and `screen-guide`.
+On the way: `promo-video` and `screen-guide`.
 
 **One brand file for all of them.** The skills read and write [`brand.json`](shared/brand/brand.md) in your project: name, logo, colours, fonts, words, sound and what may be claimed. Say it once, and the page, the poster and the film belong together.
 
@@ -45,6 +46,7 @@ Then ask: "Make a landing page for my barber shop in Mutare", "Make a poster for
 |---|---|---|
 | `frontend-design` | Node 20 with Playwright and its Chromium, for the checker; an image maker for photographs (optional) | `node scripts/check.mjs doctor` |
 | `graphic-design` | Node 20 with Playwright and its Chromium; an image maker such as ChatGPT, connected or opened by you | `node scripts/poster.mjs doctor` |
+| `motion-design` | Node 20 with Playwright and its Chromium; ffmpeg; for sound the same as `sound-effects` | `node scripts/film.mjs doctor` |
 | `sound-effects` | Python 3.9 with numpy, scipy and soundfile; ffmpeg; a sound font for fuller instruments (optional) | `python3 scripts/studio.py doctor` |
 
 Your agent runs the check itself and tells you what is missing.

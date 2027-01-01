@@ -1,0 +1,78 @@
+<!doctype html><html lang="en" data-size="1920x1080"><meta charset="utf-8"><title>One missing</title>
+<link rel="stylesheet" href="../../kit/base.css"><script src="../../kit/film.js"></script><script src="../../kit/moves.js"></script><script src="../../kit/player.js"></script>
+<!--
+  One sentence: every night a dot lands; one night it doesn't, and the gap opens its eye.
+  Cronbird is an invented service that says when a nightly job didn't run.
+  Seven nights are a row of dots. The empty ring of the seventh becomes the eye of a bird, the bird sends a text,
+  its whole ground draws in to the missing dot, and that dot ends as the hole of the o in the name.
+-->
+<style>
+.stage { background: #fafafa; color: #0c0d10; font-family: Geist, sans-serif }
+.say { font-size: 104px; font-weight: 500; letter-spacing: -.045em; word-spacing: .04em; line-height: 1.04; white-space: nowrap }
+.day { font: 500 26px 'Geist Mono', monospace; color: #8a8f98 }
+.ring { width: 52px; height: 52px; border-radius: 50%; border: 4px solid #0c0d10 }
+.bub { border-radius: 44px; padding: 44px 52px; font-size: 54px; font-weight: 480; letter-spacing: -.03em; line-height: 1.2; white-space: pre }
+</style><body><div class="stage" id="S"></div><script>
+const S = document.getElementById('S'), { p, k, put, el, css, clamp, mix, hear, fly, W, H } = F
+const INK = '#0c0d10', AMBER = '#ffc53d', B = .5, b = beat => beat * B          // 120 beats a minute, half a second each
+const T = { gap: b(7), ring: b(8), push: b(11), eye: b(14), text: b(18), reply: b(21), home: b(24), name: b(28), end: 18.5 }
+const X = i => 360 + i * 200, Y = 640, R = 26
+
+/* the week */
+const week = el(S, 'scene'), line = el(week, '', '', `height:3px;background:#dcdee3;border-radius:2px;width:1560px`)
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => el(week, 'day', d)), dots = days.map((_, i) => M.disc(week, i < 6 ? INK : AMBER)), ring = el(week, 'ring')
+const word = (text, x = W / 2) => { const e = el(S, 'say', ''); e.w = F.words(e, text); return e }
+const every = word('Every night at two, the backup runs'), one = word('One night, it doesn’t'), nobody = word('Nobody notices'), fixed = word('Fixed by 02:11')
+/* the bird: its ground holds everything that stands on it, so the next ground covers it all at once */
+const night = el(S, 'scene', '', `background:${AMBER}`), bird = el(night, '', `<svg viewBox="0 0 28 28" width="28" height="28" style="display:block;overflow:visible"><path d="M7 20a8 8 0 0 1 8-13c3.4 0 5.600 2 6 4.600l3 1.900-3.100 1.200A8 8 0 0 1 13 20V30H7Z" fill="${INK}"/><ellipse id="eye" cx="16.600" cy="11.600" rx="1.300" ry="1.300" fill="${AMBER}"/></svg>`, 'width:28px;height:28px'), eye = bird.querySelector('#eye')
+const almost = el(night, 'say', '', `color:${AMBER};font-size:138px`), almostW = F.words(almost, 'Almost nobody')
+const text = el(night, 'bub', 'nightly-backup didn’t run.\nIt was due at 02:00.', `background:${INK};color:#fff;transform-origin:0 100%`), reply = el(night, 'bub', '<span id="r" style="display:inline-block;width:124px">On it</span>', 'background:#fff;color:#0c0d10'), rt = reply.querySelector('#r')
+/* the name */
+const name = M.word(S, 'Cronbird', 330, { weight: 600, track: -.055, colour: INK }), o = M.disc(S, AMBER), tag = el(S, 'say', '', 'font-size:58px;letter-spacing:-.035em;font-weight:440'), tagW = F.words(tag, 'It texts you when a job didn’t run')
+
+/* heard */
+const NOTE = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6'], keys = F.keys('On it', T.reply, 12, 3)
+NOTE.forEach((n, i) => { hear(b(i + 1), 'mar:' + n, .55, -.4 + i * .13); hear(b(i + 1), 'knock', .5, -.4 + i * .13) })
+hear(T.ring, 'unwind', .5, .4); hear(T.push, 'long', .25); hear(T.eye - .34, 'suck', .6); hear(T.eye, 'bloom', 1); hear(T.eye + .5, 'blink', .8); hear(T.eye + .6, 'vib:E5', .5)
+hear(T.text - .5, 'slide', .4, -.3); hear(T.text, 'bub', .8, .2); hear(T.text + .05, 'alert', .45, .2); keys.forEach((t, i) => hear(t, i === 2 ? 'click' : 'key', .4, .4)); hear(T.reply + .75, 'send', .6, .4)
+hear(T.home, 'shrink', .8, .2); hear(T.home + .6, 'mar:E6', .6, .4); hear(T.home + .6, 'knock', .7, .4); [0, 1, 2, 3, 4, 5, 6].forEach(i => hear(T.home + .8 + i * .06, 'tick', .35, -.4 + i * .13))
+hear(T.name, 'dropout', .45); hear(T.name + .55, 'land', .9); ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => hear(T.name + .55 + i * .125, 'mar:' + n, .6)); hear(T.name + .7, 'shimmer', .35); hear(T.name + 2.5, 'blink', .7)
+
+const wordsIn = (e, t, a, z, y) => { put(e, { y, o: t > a - .05 && t < z + .5 ? 1 : 0 }); M.settle(e.w, t, a, { pale: '#d5d8de', via: '#8a8f98', ink: INK, gap: .11, out: z }) }
+const blink = (t, a) => 1 - .92 * (p(t, a, a + .07, E.out) * (1 - p(t, a + .1, a + .22, E.out)))
+
+function seek(t) {
+  /* the camera goes to the gap, and is back at the whole when the bird's ground has gone */
+  const back = t > T.eye + 1, sun = [X(6), Y]
+  M.camera(week, t, { x: u => back ? W / 2 : k(u, [T.push, W / 2], [T.eye, sun[0], E.ioQuint]), y: u => back ? H / 2 : k(u, [T.push, H / 2], [T.eye, sun[1], E.ioQuint]), s: u => back ? 1 : k(u, [T.push, 1], [T.eye, 3.4, E.ioQuint]) })
+  const gone = E.in(clamp((t - T.name) / .4))
+  put(line, { y: Y, o: 1 - gone, sx: E.ioQuint(clamp((t + .35) / .8)) })
+  days.forEach((e, i) => put(e, { x: X(i), y: Y + 76 - 20 * (1 - p(t, b(i + 1) - .2, b(i + 1) + .3)), o: p(t, b(i + 1) - .2, b(i + 1) + .1, E.out) * (1 - gone) }))
+  /* six land, each on its beat */
+  dots.forEach((e, i) => {
+    if (i === 6) { const u = t - T.home - .6, wave = Math.sin(clamp((t - T.home - .8 - i * .06) / .34) * Math.PI); return M.dot(e, { x: X(6), y: Y - wave * 46, sx: 1 + .34 * Math.exp(-Math.max(0, u) * 13) * Math.cos(Math.max(0, u) * 26), sy: 1 - .34 * Math.exp(-Math.max(0, u) * 13) * Math.cos(Math.max(0, u) * 26) }, R, 200, u >= 0 && t < T.name ? 1 : 0) }
+    const a = b(i + 1), o1 = M.hop(t, [{ t: a - .42, x: X(i), y: -60 }, { t: a, x: X(i), y: Y, h: 0 }, { t: a + .22, x: X(i), y: Y, h: 30 }], R), wave = Math.sin(clamp((t - T.home - .8 - i * .06) / .34) * Math.PI), f = Math.max(0, t - T.name - i * .05)
+    M.dot(e, { ...o1, y: o1.y - wave * 46 + 2600 * f * f - 260 * f }, R, 200, t > a - .42 && f < .7 ? 1 : 0)
+  })
+  /* the seventh is only its edge */
+  const due = p(t, T.ring, T.ring + .45, E.spring); put(ring, { x: X(6), y: Y, s: due, o: t > T.ring && t < T.home + .6 ? 1 : 0 })
+  wordsIn(every, t, -.1, T.gap - .1, 380); wordsIn(one, t, T.ring, T.push - .1, 380); wordsIn(nobody, t, T.push + .35, T.eye - .3, 230); wordsIn(fixed, t, T.home + .7, T.name - .15, 380)
+
+  /* the ring opens into the ground of the bird; the ring is its eye */
+  if (t < T.home + .7) { M.open(night, t, T.eye, { x: W / 2, y: H / 2, r0: 80, d: .5 }); if (t >= T.home) M.shrink(night, t, T.home, { x: sun[0], y: sun[1], w: R * 2, h: R * 2, br: R, d: .6 }) } else css(night, { display: 'none' })
+  const away = E.ioQuint(clamp((t - T.text + .6) / .6)), q = mix(66, 64, away) * (1 + .01 * F.drift(t)), ex = mix(W / 2, 530, away), ey = mix(H / 2, 590, away) + F.drift(t, 3) * 6 + (1 - p(t, T.eye, T.eye + .5, E.out)) * 60
+  put(bird, { x: ex - (16.6 - 14) * q, y: ey - (11.6 - 14) * q, s: q, r: F.drift(t, 5) * .8 + 2.5 * Math.sin(clamp((t - T.text + .05) / .3) * Math.PI) })
+  eye.setAttribute('ry', (1.3 * mix(.1, 1, p(t, T.eye + .42, T.eye + .7, E.spring)) * blink(t, T.eye + 1.35) * blink(t, T.reply + .1)).toFixed(3))
+  put(almost, { x: 735, y: 810, o: t > T.eye + .5 && t < T.text ? 1 : 0 }); M.settle(almostW, t, T.eye + .6, { pale: '#6b5a2a', via: '#b38f3a', ink: AMBER, gap: .16, out: T.text - .6 })
+  const leave = p(t, T.home - .3, T.home, E.in), bx = p(t, T.text, T.text + .5, E.spring), rx = p(t, T.reply + .75, T.reply + 1.2, E.spring)
+  put(text, { x: mix(1060, 1440, bx), y: mix(560, 400, bx) - (rx > 0 ? 70 * E.out(clamp((t - T.reply - .7) / .4)) : 0) + F.drift(t, 1) * 5, s: Math.max(.01, bx) * (1 - leave * .3), o: t > T.text ? 1 - leave : 0 })
+  const typed = F.typed(keys, t); if (rt.textContent !== 'On it'.slice(0, typed)) rt.textContent = 'On it'.slice(0, typed)
+  put(reply, { x: 1690, y: mix(880, 590, E.ioQuint(clamp((t - T.reply - .65) / .45))) + F.drift(t, 2) * 5, s: p(t, T.reply - .25, T.reply + .1, E.spring) * (1 - leave * .3) * mix(.86, 1, clamp(rx)), o: t > T.reply - .25 ? 1 - leave : 0 })
+
+  /* the name: letters come down, the dot is the hole of the o */
+  const ny = 500, hole = M.at(name.holes.find(h => h.c === 'o'), W / 2, ny), L = T.name + .55; put(name, { x: W / 2, y: ny, o: t > T.name + .1 ? 1 : 0 }); M.fall(name, t, i => i === 2 ? L : L + .04 + Math.abs(i - 2) * .05, { from: 900 })
+  if (t < T.name) put(o, { o: 0 }); else { const a = M.arc(t, T.name, L, [X(6), Y], [hole.x, hole.y], 360), w = Math.max(0, t - L), q2 = t > L ? Math.exp(-w * 12) * Math.cos(w * 26) : 0, eyeShut = blink(t, T.name + 2.5) * blink(t, T.name + 2.85); M.dot(o, { ...a, sx: a.sx * (1 + .3 * q2), sy: a.sy * (1 - .3 * q2) * eyeShut }, mix(R, hole.rad * .8, clamp((t - T.name) / .5))) }
+  put(tag, { y: 760, o: t > T.name + 1 ? 1 : 0 }); M.settle(tagW, t, T.name + 1.05, { pale: '#d5d8de', via: '#8a8f98', ink: '#565c68', gap: .07 })
+}
+window.film = { length: T.end, ready: async () => { await document.fonts.load('600 40px Geist'); await document.fonts.load('500 20px "Geist Mono"'); M.measure(name) }, seek }
+</script></body></html>

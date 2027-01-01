@@ -1,0 +1,39 @@
+<!doctype html><html lang="en" data-size="1920x3400"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The moves</title>
+<link rel="stylesheet" href="../../kit/base.css"><script src="../../kit/film.js"></script><script src="../../kit/moves.js"></script><script src="moves.js"></script>
+<style>
+html, body { width: auto; height: auto; overflow: visible; background: #f4f5f7 }
+main { max-width: 1480px; margin: 0 auto; padding: clamp(28px, 5vw, 72px) clamp(16px, 3vw, 40px) 90px }
+h1 { font: 560 clamp(40px, 6vw, 76px)/1 Inter; letter-spacing: -.05em; text-align: center }
+header p { margin: 18px auto 0; max-width: 40em; font-size: 18px; line-height: 1.5; color: #59606d; text-align: center }
+h2 { margin: 64px 0 18px; font: 560 26px/1.2 Inter; letter-spacing: -.03em; text-align: center }
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px }
+.tile { display: block; width: 100%; padding: 0; border: 0; border-radius: 26px; background: #fff; overflow: hidden; text-align: left; font: inherit; color: inherit; cursor: pointer }
+.tile:focus-visible { outline: 3px solid #3f8cff; outline-offset: 3px }
+.view { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 26px }
+.room { position: absolute; left: 0; top: 0; width: 480px; height: 480px; overflow: hidden; background: #fbfbfc; transform-origin: 0 0 }
+.cap { display: block; padding: 12px 18px 16px }
+.cap b { display: block; font-weight: 560; font-size: 16px; letter-spacing: -.02em }
+.cap code { display: block; margin-top: 4px; font: 400 12px/1.45 'Geist Mono', monospace; color: #6b7280; overflow-wrap: anywhere; min-height: 2.9em }
+</style><body><main><header><h1>The moves</h1><p>Every move in the kit, running. Press one to copy its line. Each is a function of time, so any moment of it can be drawn alone.</p></header><div id="all"></div></main><script>
+const all = document.getElementById('all'), tiles = [], still = location.hash === '#still'
+if (still) { document.querySelector('header').remove(); document.querySelector('main').style.cssText = 'max-width:none;padding:20px' }
+let group, wall
+for (const [i, m] of MOVES.entries()) {
+  if (m.group !== group) { group = m.group; const h = document.createElement('h2'); h.textContent = group; if (still) h.style.margin = '14px 0'; wall = document.createElement('div'); wall.className = 'wall'; all.append(h, wall) }
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.innerHTML = '<span class="view" style="display:block"><span class="room"></span></span><span class="cap"><b></b><code></code></span>'
+  b.querySelector('b').textContent = m.name; b.querySelector('code').textContent = m.code; b.setAttribute('aria-label', `${m.name}: copy ${m.code}`); wall.append(b)
+  const c = b.querySelector('code'); b.onclick = async () => { try { await navigator.clipboard.writeText(m.code); c.textContent = 'Copied' } catch { c.textContent = m.code } setTimeout(() => (c.textContent = m.code), 900) }
+  tiles.push({ m, view: b.querySelector('.view'), room: b.querySelector('.room'), on: still })
+}
+const ready = Promise.all([document.fonts.load('600 40px Inter'), document.fonts.load("500 40px 'Geist Mono'")]).then(() => tiles.forEach((x) => (x.seek = x.m.make(x.room))))
+const fit = () => tiles.forEach((x) => (x.room.style.transform = `scale(${x.view.clientWidth / 480})`))
+addEventListener('resize', fit); fit()
+/* still: every tile at the same part of its own length, for the film tool's sheets */
+window.film = { length: 4, ready: () => ready, seek: (t) => { fit(); tiles.forEach((x) => x.seek((t / 4) * x.m.len)) } }
+if (!still) ready.then(() => {
+  const see = new IntersectionObserver((es) => es.forEach((e) => (tiles.find((x) => x.view === e.target).on = e.isIntersecting)), { rootMargin: '80px' }); tiles.forEach((x) => see.observe(x.view))
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const go = (ms) => { for (const x of tiles) if (x.on || calm) x.seek(calm ? x.m.len * 0.6 : ((ms / 1000) % (x.m.len + 0.5))); if (!calm) requestAnimationFrame(go) }
+  requestAnimationFrame(go)
+})
+</script></body></html>

@@ -1,0 +1,16 @@
+/* Every film: the fonts (all open, see fonts/OFL.txt), the frame, and things placed by transform alone. */
+@font-face { font-family: Inter; src: url(fonts/inter.woff2); font-weight: 100 900 }
+@font-face { font-family: Geist; src: url(fonts/geist.woff2); font-weight: 100 900 }
+@font-face { font-family: 'Geist Mono'; src: url(fonts/geist-mono.woff2); font-weight: 100 900 }
+@font-face { font-family: Jakarta; src: url(fonts/jakarta.woff2); font-weight: 200 800 }
+@font-face { font-family: Bricolage; src: url(fonts/bricolage.woff2); font-weight: 200 800 }
+@font-face { font-family: Overpass; src: url(fonts/overpass.woff2); font-weight: 100 900 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { width: var(--W); height: var(--H); overflow: hidden }
+body { font-family: Inter, sans-serif; font-optical-sizing: auto; font-kerning: normal; text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased; color: #111318; background: #fff }
+.a { position: absolute; left: 0; top: 0 }
+.stage { position: absolute; left: 0; top: 0; width: var(--W); height: var(--H); overflow: hidden }
+.scene { position: absolute; left: 0; top: 0; width: var(--W); height: var(--H) }
+canvas.full { position: absolute; left: 0; top: 0; width: var(--W); height: var(--H) }
+.one { white-space: nowrap }
+.num { font-variant-numeric: tabular-nums }

@@ -26,6 +26,15 @@
       ]
     },
     {
+      "name": "motion-design",
+      "description": "Design and make motion graphics as web pages in which every frame is worked out from the time alone, then turn them into an exact 60 frames a second MP4 with sound.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/motion-design"
+      ]
+    },
+    {
       "name": "sound-effects",
       "description": "Design, make and mix sound effects and music for videos, motion graphics, app interactions and web pages.",
       "source": "./",
@@ -42,6 +51,7 @@
       "skills": [
         "./skills/frontend-design",
         "./skills/graphic-design",
+        "./skills/motion-design",
         "./skills/sound-effects"
       ]
     }
