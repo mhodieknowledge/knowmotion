@@ -1,0 +1,15 @@
+name: An idea
+description: A new effect, layout, move or skill
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ask
+    attributes: { label: "What would someone ask their agent for?" }
+    validations: { required: true }
+  - type: textarea
+    id: get
+    attributes: { label: "What should they get?", description: Links or pictures of work you admire help a lot }
+    validations: { required: true }
+  - type: checkboxes
+    id: help
+    attributes: { label: "Would you like to make it?", options: [{ label: "Yes, I can work on this" }] }

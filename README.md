@@ -1,6 +1,10 @@
 # Knowmotion
 
-Design skills for coding agents. Install one, or all of them, and ask for a poster or a soundtrack in plain words.
+Free, open source design skills for coding agents such as Claude Code, Codex and Cursor. Install one, or all of them, and ask for a poster or a soundtrack in plain words.
+
+![Eight posters made with the graphic design skill](assets/posters.webp)
+
+*Made with `graphic-design`: an image maker makes the picture, and everything you read is real type set on top. Flame & Bun, Daybreak Solar, Makers' Night and Mukando Circle are invented. Each poster, with its prompt, is in [`examples`](skills/graphic-design/examples).*
 
 | Skill | What it makes |
 |---|---|
@@ -37,12 +41,14 @@ Then ask: "Make a poster for our opening night, 12 March, free entry", or "Give 
 
 Your agent runs the check itself and tells you what is missing.
 
-## Working on the skills
+## Contributing
 
-Every skill is complete by itself. Files that several skills use live once in `shared/`, and `node scripts/build.mjs` copies them into each skill and writes the plugin list. Edit them in `shared/`, build, and commit both. `node scripts/build.mjs --check` says whether everything is in step.
+New effects, layouts, moves and whole new skills are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to set up, where things live and what a skill here must keep to. Every skill is complete by itself; files that several skills use live once in `shared/`, and `node scripts/build.mjs` copies them into place.
+
+To report something unsafe, see [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-MIT. The fonts in `skills/graphic-design/fonts` are under the SIL Open Font License (`OFL.txt` beside them).
+[MIT](LICENSE), © Kuzikode Intelligent Technologies. Use it for your own work and for clients, paid or not. The fonts in `skills/graphic-design/fonts` are under the SIL Open Font License (`OFL.txt` beside them).
 
 Made by the makers of [Palsa](https://palsa.co.zw).

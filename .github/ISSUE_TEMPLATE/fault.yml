@@ -1,0 +1,22 @@
+name: Something does not work
+description: A tool fails, or a skill gives a bad result
+labels: [bug]
+body:
+  - type: dropdown
+    id: skill
+    attributes: { label: "Which skill?", options: [graphic-design, sound-effects, installing, something else] }
+    validations: { required: true }
+  - type: textarea
+    id: asked
+    attributes: { label: What did you ask for, description: The words you gave your agent, or the command you ran }
+    validations: { required: true }
+  - type: textarea
+    id: got
+    attributes: { label: What came back, description: The error or a picture. Please take out keys and private names first }
+    validations: { required: true }
+  - type: input
+    id: agent
+    attributes: { label: Agent and system, placeholder: "Claude Code on macOS" }
+  - type: textarea
+    id: doctor
+    attributes: { label: What the skill's doctor command says, render: text }
