@@ -71,6 +71,6 @@ To report something unsafe, see [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-[MIT](LICENSE), © Kuzikode Intelligent Technologies. Use it for your own work and for clients, paid or not. The fonts are under the SIL Open Font License, with its text beside them (`OFL.txt`). The pictures in the examples were made with an image model for this repo.
+[MIT](LICENSE), © Knowledge Mhodi. Use it for your own work and for clients, paid or not. The fonts are under the SIL Open Font License, with its text beside them (`OFL.txt`). The pictures in the examples were made with an image model for this repo.
 
-Made by the makers of [Palsa](https://palsa.co.zw).
+Made by [Knowledge Mhodi](https://knowledgemhodi.co.zw).
