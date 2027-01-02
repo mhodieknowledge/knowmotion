@@ -2,7 +2,7 @@
 
 Measured on real sites on 1 January 2027: Palsa, Spani and Kuzikode (all three by Knowledge Mhodi), and Stripe, Vercel, Resend and Cloudflare, whose proportions shaped the quiet look. Nothing of theirs is in the files but measurements.
 
-To make a look the company's own, change a few values in `brand.css` after the look. Each finished page shows it; Stride changes eight lines. Keep the rest: the proportions are the look.
+To make a look the company's own, change a few values in `brand.css` after the look. Stride shows how little it takes: nine colours at the top of its styles. Keep the rest: the proportions are the look.
 
 ## Quiet
 

@@ -10,10 +10,10 @@ Headline (what they get, 3 to 8 words), one sentence, one button, maybe a second
 
 | Build | Use when | Seen in |
 |---|---|---|
-| Words on the left, product below at full width | Software | Cronbird |
-| Centred words on a coloured stage, objects and a phone standing on its lower edge | Consumer apps | Tuck |
+| Centred words, the product below at full width, and something alive on its edge | Software | Cronbird |
+| Centred words, and under them the place where it is used, open for business | Consumer apps | Tuck |
 | Words low on a photograph that fills the screen | Places, food, events | Choto |
-| Words beside a person who steps out of a panel | Services | Stride |
+| Words beside a person in full movement, measured as they go | Services | Stride |
 | One line of type as wide as the screen, and nothing else | A name everyone knows, a launch | |
 | The tool itself, ready for use, with a headline over it | Calculators, search, converters | |
 
@@ -22,13 +22,15 @@ Leave out: a label over the headline, a row of grey customer logos that aren't c
 ## What it does, without three equal cards
 
 - **A night, a day, a journey:** a line with times on it, where one point is hot (Cronbird's five moments).
-- **One thing large, two small.** Sizes say what matters. The grid is 6 columns: 4 + 2, then 3 + 3 (Tuck).
-- **Rows between hairlines**: name, one line, one fact on the right (Stride, Choto).
+- **One thing large, two small.** Sizes say what matters. The grid is 5 columns: 3 + 2, then 2 + 3 (Cronbird).
+- **Time drawn to scale**: an hour as one bar, each part as long as it takes (Stride).
+- **The week as a shelf**: five tall shapes, each holding what was really bought that day (Tuck).
+- **Rows between hairlines**: name, one line, one fact on the right (Choto).
 - **A list in an order of its own**: by heat, by distance, by how long it takes, by price (Choto).
-- **The reader chooses**, and the rest of the page answers: a slider, a switch, a spot on a picture (Tuck, Stride).
+- **The reader chooses**, and the rest of the page answers: a slider, a switch, a spot on a picture, a table on the floor plan (all four pages).
 - **Before and after in one frame**, with the handle in the reader's hand.
 - **A sentence that fills the screen** and lights up as it is read (Choto). Once on a page.
-- **A grid of hairlines** for six small facts that are truly equal (Cronbird). Icons plain, 20 px, without boxes.
+- **A grid of hairlines** where every cell holds a small working piece of the product: the rota, the chart, the slider (Cronbird). An icon with two lines of text under it is not a section.
 
 ## Proof
 

@@ -36,10 +36,10 @@ If the project already has a look, keep it: read its tokens, take only the metho
 
 The product does its job in front of the reader, or the reader does it. Not an illustration of it, the thing itself, in the page:
 
-- A monitor for night jobs plays one bad night in fourteen seconds, until the text message arrives (Cronbird).
-- A school lunch card lets you set the rules as a parent, then stand behind the till, where your rules stop you (Tuck).
-- A wood-fire restaurant prints its menu in order of heat (Choto).
-- A physiotherapist asks where it hurts, and the picture of a man stretching is the control (Stride).
+- A monitor for night jobs plays one bad night in fourteen seconds, and a weaver bird on its edge speaks up when the job is late (Cronbird).
+- A school lunch card opens the tuck shop itself: buy from the counter, then change the rules as a parent and watch the shelf obey (Tuck).
+- A wood-fire restaurant lets you pull its fire through the day, and prints its menu in order of heat (Choto).
+- A physiotherapist asks where it hurts, and the picture of a man stretching is the control; then a knee bends further, week by week (Stride).
 
 Test it: could a competitor put this on their page by changing the logo? Then it is not the idea yet. Ask what the business counts, measures, sorts, hands over or hates, and let the page do that.
 
