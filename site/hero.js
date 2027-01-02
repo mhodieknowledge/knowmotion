@@ -1,4 +1,4 @@
-// The film in the window under the headline. One red ball and one burger bar go through all six skills. Every picture below is a function of t,
+// The film in the window under the headline. One red ball and one burger bar go through all the skills. Every picture below is a function of t,
 // drawn with the same kit that motion-design gives an agent (kit/film.js, kit/moves.js). It plays by itself while it can be seen and goes
 // round; the page scrolls as any page does. c is a second clock that never goes back, only for what floats and dances.
 const HERO = (() => {

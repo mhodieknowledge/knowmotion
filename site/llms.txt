@@ -1,6 +1,6 @@
 # Knowmotion
 
-> Six free agent skills (MIT) for design, motion and sound. They work with Claude Code, Codex, Cursor and any agent that reads skills (SKILL.md folders).
+> Free agent skills (MIT) for websites, posters, motion, films, guides and sound. They work with Claude Code, Codex, Cursor and any agent that reads skills (SKILL.md folders).
 
 Install all: npx skills add mhodieknowledge/knowmotion
 Install one: npx skills add mhodieknowledge/knowmotion --skill frontend-design

@@ -27,7 +27,7 @@ const short = s => s.match(/^.*?[.](?=\s|$)/)?.[0] ?? s;
 const info = Object.fromEntries(names.map(d => [d, head(readFileSync(at('skills', d, 'SKILL.md'), 'utf8'))]));
 put('.claude-plugin/marketplace.json', JSON.stringify({
   name: 'knowmotion', owner: { name: 'Knowledge Mhodi' },
-  metadata: { description: 'Design skills for coding agents: what they make looks made by an agency.' },
+  metadata: { description: 'Creative skills for coding agents: what they make looks made by an agency.' },
   plugins: [...names.map(d => plugin(d, short(info[d].description), [d])), plugin('everything', 'All the Knowmotion skills at once.', names)],
 }, null, 2) + '\n');
 

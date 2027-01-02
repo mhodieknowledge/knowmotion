@@ -1,6 +1,6 @@
 # Knowmotion
 
-Free, open source design skills for coding agents such as Claude Code, Codex and Cursor. Install one, or all of them, and ask for a website, a poster or a soundtrack in plain words.
+Free, open source creative skills for coding agents such as Claude Code, Codex and Cursor. Install one, or all of them, and ask for a website, a poster or a soundtrack in plain words.
 
 See them at work on [skills.knowledgemhodi.co.zw](https://skills.knowledgemhodi.co.zw).
 
