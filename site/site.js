@@ -1,4 +1,4 @@
-// Everything after the film: four pages in a browser, the poster in layers, fifty moves, a film on the desk, a page that runs itself, the
+// Everything after the film: four websites in a row, the poster in layers, fifty moves, a film on the desk, a page that runs itself, the
 // sound board, the commands, the star and the theme. Each part starts when it is near the screen and rests when it is away.
 (() => {
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], root = document.documentElement, { still, seen, live } = kit, { clamp, mix, p } = F, wait = ms => new Promise(r => setTimeout(r, ms));
@@ -36,16 +36,10 @@ const burst = () => { if (still) return; for (let i = 0; i < 14; i++) { const u 
 seen(big, () => { big.classList.add('on'); setTimeout(() => { burst(); SOUND.play('shimmer', .8); SOUND.play('pop', .6); }, still ? 0 : 760); }, '0px 0px -20% 0px');
 $('.gold-btn').addEventListener('pointerenter', burst);
 
-/* ---- four pages in a browser: the real ones, moving on by themselves from part to part */
-near($('#looks'), box => {
-  const tabs = $$('#pages [role=tab]'), addr = $('#addr'), open = $('#openit'), win = $('#window'); let cur, W, s, n = 0;
-  const size = () => { const phone = box.clientWidth < 760; W = phone ? 430 : 1440; s = box.clientWidth / W; for (const f of $$('iframe', box)) Object.assign(f.style, { width: W + 'px', height: box.clientHeight / s + 'px', transform: `scale(${s})` }); };
-  const show = tab => { const id = tab.dataset.page, mine = ++n, old = cur, f = make(`<iframe src="skills/frontend-design/examples/${id}/" title="${tab.dataset.say}" tabindex="-1" aria-hidden="true"></iframe>`); addr.textContent = id + '.example'; open.href = `skills/frontend-design/examples/${id}/`; win.setAttribute('aria-labelledby', tab.id); win.hidden = false; /* one window for all four tabs */ SOUND.play('slide', .6);
-    f.onload = () => { if (mine !== n) return f.remove(); const d = f.contentDocument; d.documentElement.style.scrollbarWidth = 'none'; f.classList.add('on'); setTimeout(() => old?.remove(), 380); }; cur = f; box.append(f); size(); };
-  new ResizeObserver(size).observe(box); for (const t of tabs) t.addEventListener('pick', () => show(t)); show(tabs.find(t => t.ariaSelected === 'true' || t.getAttribute('aria-selected') === 'true') ?? tabs[0]);
-  /* 2.6 s of rest, then on by most of a screen; from the end back to the top */
-  let a = 0, from = 0, to = 0, t0 = 0, mineOf; live(box, t => { const w = cur?.contentWindow, d = cur?.classList.contains('on') && cur.contentDocument?.documentElement; if (!d) return; if (mineOf !== cur) { mineOf = cur; a = from = to = 0; t0 = t; } const u = clamp((t - t0 - 2.4) / 1.3); if (u > 0 && from === to) { const max = d.scrollHeight - w.innerHeight; from = w.scrollY; to = from > max - 8 ? 0 : Math.min(max, from + w.innerHeight * .82); } if (u > 0) { w.scrollTo({ top: mix(from, to, E.ioQuint(u)), behavior: 'instant' }); if (u >= 1) { from = to = 0; t0 = t; } } });
-});
+/* ---- four websites in a row: swiped, or turned with the buttons; each opens in a new tab */
+{ const row = $('#sites'), turns = $$('#turn button'), step = () => row.children[1].offsetLeft - row.children[0].offsetLeft, ends = () => { turns[0].disabled = row.scrollLeft < 8; turns[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8; };
+  for (const b of turns) b.onclick = () => { row.scrollBy({ left: b.dataset.by * step(), behavior: still ? 'instant' : 'smooth' }); SOUND.play('slide', .6); };
+  row.addEventListener('scroll', ends, { passive: true }); new ResizeObserver(ends).observe(row); ends(); }
 
 /* ---- the poster in layers */
 const apart = $('#apart'), pull = $('#pull'); let x = 0, goal = 0, byHand = false, mx = 0, my = 0;
